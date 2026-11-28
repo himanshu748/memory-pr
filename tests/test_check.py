@@ -365,6 +365,24 @@ def test_the_shipped_memory_is_clean():
     assert {rule: rows for rule, rows in findings.items() if rows} == {}
 
 
+def test_review_rejects_a_vault_missing_from_both_refs(repo):
+    with pytest.raises(gitutil.GitError, match="vault directory 'memroy' is missing from both"):
+        review(repo.path, "main", "main", "memroy", default_rules())
+
+
+def test_review_accepts_a_vault_added_only_on_the_head(repo):
+    repo.branch("agent/new-vault")
+    team_vault = repo.path / "team" / "memory"
+    team_vault.parent.mkdir()
+    repo.vault.rename(team_vault)
+    repo.commit("Set up the team vault")
+
+    result = review(repo.path, "main", "agent/new-vault", "team/memory", default_rules())
+
+    assert not result.blocked
+    assert result.added
+
+
 def test_no_common_ancestor_is_a_clear_error(repo):
     repo.git("checkout", "-q", "--orphan", "agent/unrelated")
     repo.git("rm", "-q", "-rf", ".")
