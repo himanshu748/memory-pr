@@ -11,9 +11,9 @@ on the comment, and blocks the merge.
 ![Git says clean; the graph loses the fact's links; the check blocks the PR](docs/hero.gif)
 
 [Live page](https://memory-pr.vercel.app/) ·
-[Demo video](https://youtu.be/z1qjJQhkVJ0) ·
+[Demo video (1:57)](https://youtu.be/z1qjJQhkVJ0) ·
 [Devpost](https://devpost.com/software/memory-pr-pull-requests-for-agent-memory) ·
-Built for the [Relate by Neo4j hackathon](https://relate.devpost.com/)
+Built by [Himanshu Kumar](https://devpost.com/himanshu748) for the [Relate by Neo4j hackathon](https://relate.devpost.com/)
 
 ## Try it
 
@@ -71,8 +71,8 @@ properties. On `main`, the required check fails on the contradiction in
   [end-to-end test](docs/agents.md#read-from-the-reviewed-branch) follows one MCP
   session from a blocked contradiction through a corrected, merged fact.
 - **[Replay both agent trials in your browser](https://memory-pr.vercel.app/#agent-comparison).**
-  In the sequential Devin trial, the stale run chose `postgres:15` and the reviewed
-  run chose `mongo:8`. The first proposal failed graph review for missing provenance
+  One Devin session ran both arms in sequence. Its [stale-memory proposal](https://github.com/himanshu748/memory-pr-ab-fixture/pull/1)
+  chose `postgres:15`, and its [reviewed-memory proposal](https://github.com/himanshu748/memory-pr-ab-fixture/pull/2) chose `mongo:8`. The first proposal failed graph review for missing provenance
   and returned HTTP 503 when the app tried to use its PostgreSQL URL. The reviewed
   proposal passed graph review. In two independent Codex runs, recall differed and
   both agents chose `mongo:8` after checking the code. Both of those proposals passed
@@ -109,7 +109,9 @@ properties. On `main`, the required check fails on the contradiction in
 ## Disclosures
 
 - Built entirely during the contest (started Nov 20, 2026); no code reused from earlier projects.
-- Built with AI assistance (Devin and OpenAI Codex). The evidence includes
+- Built with AI assistance (Devin and OpenAI Codex). Separate Devin build sessions contributed the
+  [MCP server](https://github.com/himanshu748/memory-pr/pull/4) and the
+  [browser graph view](https://github.com/himanshu748/memory-pr/pull/5). The evidence includes
   recorded Devin and Codex agent runs. Third-party libraries and tools include Relate (`relate-db`,
   `@relate/relate-wasm`), PyYAML, the MCP Python SDK, Cytoscape.js, the Geist and Geist
   Mono fonts, pytest, ruff.
