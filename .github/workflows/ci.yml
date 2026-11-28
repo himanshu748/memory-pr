@@ -101,12 +101,12 @@ jobs:
           EOF
           git add memory
           git commit -qm 'Propose a contradictory derived value'
-      - uses: himanshu748/memory-pr@5c881355da5e595464ae5c15f61d56db783259fb
+      - uses: himanshu748/memory-pr@d0f26132f94919b0a5629ecaf0aca26a3ae29acd
         with:
           base: main
           head: main
           comment: "false"
-      - uses: himanshu748/memory-pr@5c881355da5e595464ae5c15f61d56db783259fb
+      - uses: himanshu748/memory-pr@d0f26132f94919b0a5629ecaf0aca26a3ae29acd
         id: derived-review
         continue-on-error: true
         with:
@@ -120,3 +120,17 @@ jobs:
           test "$REVIEW_OUTCOME" = failure
           grep -q 'multi-hop-contradiction' "$RUNNER_TEMP/mempr-comment.md"
           grep -q '3 step(s)' "$RUNNER_TEMP/mempr-comment.md"
+      - uses: ./source
+        id: missing-vault
+        continue-on-error: true
+        with:
+          base: main
+          head: main
+          vault: memroy
+          comment: "false"
+      - name: Confirm a misspelled vault fails without reusing the previous review
+        env:
+          REVIEW_OUTCOME: ${{ steps.missing-vault.outcome }}
+        run: |
+          test "$REVIEW_OUTCOME" = failure
+          test ! -e "$RUNNER_TEMP/mempr-comment.md"
