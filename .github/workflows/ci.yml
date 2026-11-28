@@ -101,12 +101,12 @@ jobs:
           EOF
           git add memory
           git commit -qm 'Propose a contradictory derived value'
-      - uses: himanshu748/memory-pr@d0f26132f94919b0a5629ecaf0aca26a3ae29acd
+      - uses: himanshu748/memory-pr@263452a1229cfd6d5f7c502a674d522dd881ebf9
         with:
           base: main
           head: main
           comment: "false"
-      - uses: himanshu748/memory-pr@d0f26132f94919b0a5629ecaf0aca26a3ae29acd
+      - uses: himanshu748/memory-pr@263452a1229cfd6d5f7c502a674d522dd881ebf9
         id: derived-review
         continue-on-error: true
         with:
