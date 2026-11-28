@@ -38,7 +38,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: himanshu748/memory-pr@5c881355da5e595464ae5c15f61d56db783259fb
+      - uses: himanshu748/memory-pr@d0f26132f94919b0a5629ecaf0aca26a3ae29acd
 ```
 
 The example pins the version exercised by the [consumer Action test](../.github/workflows/ci.yml).
@@ -75,7 +75,9 @@ the review is available in the job summary. No extra GitHub secret is needed.
 
 The CLI exits `0` for a passed review, `1` for blocking findings, and `2` when
 the review cannot run. If it cannot find the base, head, or common ancestor,
-check the refs and the checkout's `fetch-depth` before rerunning.
+check the refs and the checkout's `fetch-depth` before rerunning. If the review
+reports a missing vault directory, confirm that the configured path is committed
+on the base or the pull request branch.
 
 This project's [own workflow](../.github/workflows/memory-review.yml) also
 handles demo PRs opened by automation. Its extra steps are specific to that

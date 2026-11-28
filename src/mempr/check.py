@@ -188,6 +188,12 @@ def review(repo: Path, base: str, head: str, vault: str, rules: list[Rule]) -> R
     base_sha = gitutil.rev_parse(repo, base)
     head_sha = gitutil.rev_parse(repo, head)
     ancestor_sha = gitutil.merge_base(repo, base_sha, head_sha)
+    if not (
+        gitutil.has_directory(repo, base_sha, vault) or gitutil.has_directory(repo, head_sha, vault)
+    ):
+        raise gitutil.GitError(
+            f"vault directory {vault!r} is missing from both {base!r} and {head!r}"
+        )
     result = Review(base=base_sha, head=head_sha, merge_base=ancestor_sha)
 
     with tempfile.TemporaryDirectory(prefix="mempr-review-") as tmp:

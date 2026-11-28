@@ -60,11 +60,15 @@ def merge_tree(repo: Path, base: str, head: str) -> MergeResult:
     )
 
 
+def has_directory(repo: Path, treeish: str, subdir: str) -> bool:
+    listing = git(repo, "ls-tree", "-d", "--name-only", treeish, "--", subdir).stdout.strip()
+    return bool(listing)
+
+
 def export_tree(repo: Path, treeish: str, subdir: str, dest: Path) -> Path:
     """Write `subdir` as it is at `treeish` into `dest`; returns the exported vault path."""
     out = dest / subdir
-    listing = git(repo, "ls-tree", "-d", "--name-only", treeish, subdir).stdout.strip()
-    if not listing:
+    if not has_directory(repo, treeish, subdir):
         out.mkdir(parents=True, exist_ok=True)
         return out
     proc = subprocess.run(
