@@ -38,7 +38,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: himanshu748/memory-pr@d0f26132f94919b0a5629ecaf0aca26a3ae29acd
+      - uses: himanshu748/memory-pr@263452a1229cfd6d5f7c502a674d522dd881ebf9
 ```
 
 The example pins the version exercised by the [consumer Action test](../.github/workflows/ci.yml).
