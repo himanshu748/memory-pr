@@ -44,12 +44,14 @@ try {
     await search();
     await page.waitForFunction(() => document.querySelector('#timing')?.textContent.startsWith('5 matches'));
     assert.match(await page.locator('#target').innerText(), /shared memory on main/i);
+    assert.match(await page.locator('#target').innerText(), /run and reset this graph.*auditor-stale-clone/i);
     assert.match(await page.locator('#result').innerText(), /checkout-web\s+calls\s*=\s*ledger-worker/);
 
     await page.getByRole('button', { name: 'Reset memory' }).click();
     await search();
     await page.waitForFunction(() => document.querySelector('#timing')?.textContent.startsWith('4 matches'));
     assert.match(await page.locator('#target').innerText(), /shared memory on main/i);
+    assert.match(await page.locator('#target').innerText(), /run and reset this graph.*auditor-stale-clone/i);
     assert.doesNotMatch(await page.locator('#result').innerText(), /checkout-web\s+calls\s*=\s*ledger-worker/);
 
     await page.locator('#run').click();
