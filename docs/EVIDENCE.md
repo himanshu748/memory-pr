@@ -4,6 +4,18 @@
 
 The commands and reports below record the results cited in the README.
 
+## Independent replay on 29 November 2026
+
+A fresh shallow clone at [`1fc5308`](https://github.com/himanshu748/memory-pr/commit/1fc5308782e1789e8baf971f8e5b1d631fce307a) reproduced three results from the checked-in fixtures. The run used an empty Python 3.12.14 virtual environment, `pip install -e .`, Relate DB 1.4.0 and MCP 1.30.0. Each script created disposable local state.
+
+| Run from the repository root | Observed result |
+| --- | --- |
+| `python demo/ab/relationship_control.py` | Both vaults returned the same two keyword hits for `postgres`. With the dependency edge, recall also reached the restore drill two hops away and review blocked the backup retraction. Removing that one edge dropped the drill from recall and the same retraction passed. |
+| `python demo/ab/approved_ref_session.py` | With the proposal checked out, default MCP recall returned the approved FastAPI requirement `>=3.8`. Explicitly reading the proposal returned `>=3.11`. After the local fast-forward, default recall returned `>=3.11` in the same stdio session. |
+| `python bench/replay_real.py` | Across the 50 archived repositories, 154 of 328 earlier facts had changed with matching source pairs. Review found 154 blocking contradictions before supersession and zero afterward. |
+
+The JavaScript suite also passed all 34 tests on Node 24.22.3 (`node --test tests/js/*.test.mjs`). These runs verify graph and branch behavior for fixed inputs. Fresh model decisions and current upstream repository contents were outside the replay.
+
 ## One-command quickstart (deliverable: fresh clone)
 
 Command (the only prerequisite is Python 3.10+, for the bundled static server):
