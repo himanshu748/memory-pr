@@ -103,7 +103,7 @@ vector search. MCP is our agent interface to Relate, not a separate database.
   [Independent trial and CI runs](docs/EVIDENCE.md#fresh-independent-agent-trial) ·
   [Paired runtime handoff trial](demo/ab/runtime-handoff.md)
 - **Separate real-source scan: 50 public repositories.** Across the pinned commits,
-  154 of 328 values changed in 36 repositories. Reconstructed memory produced
+  154 of the 328 facts had changed values in 36 repositories. Reconstructed memory produced
   154 blocking findings and passed after supersession. **No Git merge baseline
   was run for this scan.** [Raw scan](https://github.com/himanshu748/memory-pr/blob/0610b9212543fa844a0566507c797d2ba9686f9d/docs/real-repos.json#L2-L14) ·
   [Replay the archived scan offline](docs/benchmarks.md#measured-on-50-real-repositories).
