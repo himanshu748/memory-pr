@@ -65,8 +65,9 @@ def test_the_starters_are_among_the_cases():
     assert [case["blocked"] for case in starters] == [True, True, True, False]
 
 
-def test_the_source_backed_ledger_worker_example_matches_its_fixture():
-    case = next(case for case in CASES if case["id"] == "unsourced-given-a-source")
+@pytest.mark.parametrize("case_id", ["unsourced-given-a-source", "clean"])
+def test_source_backed_playground_examples_match_their_fixtures(case_id):
+    case = next(case for case in CASES if case["id"] == case_id)
     sample = yaml.safe_load((ROOT / case["draft"]["source"]).read_text())
 
     assert sample["name"] == case["draft"]["entity"]
