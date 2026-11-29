@@ -22,6 +22,8 @@ let relate = null; // the Relate WebAssembly module, or null when it could not s
 let cy;
 let views = [];
 let view;
+let consoleView;
+let consolePurpose = 'query';
 let problem = null; // the problem drawn on the graph
 let nodeId = null; // the node shown in the detail card
 let engine = 'starting'; // 'starting', 'ready' or 'off'
@@ -824,10 +826,14 @@ function renderConsole() {
   if (!$('query').value) $('query').value = EXAMPLES[0][1];
 }
 
-function renderTarget() {
-  const what = view.pull ? `the graph after merging “${view.short}”` : 'the shared memory on main';
+function renderTarget(target = view, purpose = 'query') {
+  consoleView = target;
+  consolePurpose = purpose;
+  const what = target.pull ? `the graph after merging “${target.short}”` : 'the shared memory on main';
   $('target').textContent = relate
-    ? `Runs in Relate, in this page, on ${what}${view.edited ? ' (with your changes)' : ''}.`
+    ? purpose === 'search'
+      ? `Search results use ${what}. Run and Reset this graph still target ${view.pull ? `the graph after merging “${view.short}”` : 'the shared memory on main'}${view.edited ? ' (with your changes)' : ''}.`
+      : `Runs in Relate, in this page, on ${what}${target.edited ? ' (with your changes)' : ''}.`
     : engine === 'starting'
       ? 'Relate is loading. The console turns on when it is ready.'
       : 'Relate could not start in this browser, so the console is off.';
@@ -877,6 +883,7 @@ function runSearch(text) {
   // and that is the wrong place to ask what the agents know.
   const memoryView = views.find((v) => !v.pull) || view;
   openView(memoryView);
+  renderTarget(memoryView, 'search');
   if (!memoryView.db) {
     result.innerHTML = '<p class="outcome-empty">Relate is still loading. Try the search again in a moment.</p>';
     return;
@@ -919,6 +926,7 @@ function execQuery() {
   const query = $('query').value.trim();
   const result = $('result');
   let out;
+  renderTarget(view);
   try {
     out = run(view.db, query);
   } catch (err) {
@@ -2120,7 +2128,7 @@ async function main() {
     .catch(() => {}); // the starters are a convenience; the form works without them
   await starting;
   renderPlay();
-  if (!relate) return renderTarget();
+  if (!relate) return renderTarget(consoleView || view, consolePurpose);
   views.forEach((v) => openView(v));
   // The review now comes from Relate: point the graph at its finding, not the exported copy.
   const now = problem && problemsOf(view).find((p) => p.rule === problem.rule && p.severity === problem.severity);
@@ -2131,7 +2139,7 @@ async function main() {
   renderViews();
   renderReview();
   renderDetail();
-  renderTarget();
+  renderTarget(consoleView || view, consolePurpose);
 }
 
 main().catch((err) => {
