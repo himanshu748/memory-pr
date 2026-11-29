@@ -1638,6 +1638,8 @@ function wire() {
     if (!section) return;
     event.preventDefault();
     section.scrollIntoView();
+    section.tabIndex = -1;
+    section.focus({ preventScroll: true });
   });
   const searchForm = $('search-form');
   if (searchForm) searchForm.addEventListener('submit', (event) => {
