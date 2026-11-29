@@ -14,6 +14,7 @@ import subprocess
 from pathlib import Path
 
 import pytest
+import yaml
 
 from mempr.check import review, review_vaults
 from mempr.playground import apply, clean, review_request
@@ -62,6 +63,14 @@ def test_the_starters_are_among_the_cases():
     assert len(starters) == 4
     assert [case["id"] for case in starters][0] == "multi-hop"
     assert [case["blocked"] for case in starters] == [True, True, True, False]
+
+
+def test_the_source_backed_ledger_worker_example_matches_its_fixture():
+    case = next(case for case in CASES if case["id"] == "unsourced-given-a-source")
+    sample = yaml.safe_load((ROOT / case["draft"]["source"]).read_text())
+
+    assert sample["name"] == case["draft"]["entity"]
+    assert str(sample["facts"][case["draft"]["predicate"]]) == case["draft"]["value"]
 
 
 @pytest.mark.parametrize("case", CASES, ids=[case["id"] for case in CASES])
