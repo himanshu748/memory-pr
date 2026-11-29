@@ -1,6 +1,7 @@
 name: ledger-worker
 facts:
   runtime: go-1.23
+  retries: 5
   queue: kafka
   database: postgres-15
   owner: team-payments

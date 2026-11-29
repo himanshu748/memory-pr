@@ -2,6 +2,22 @@
 
 **Git calls the merge clean. The graph is not.**
 
+**[Inspect the blocked PR](https://github.com/himanshu748/memory-pr/pull/60) ·
+[Try the live playground](https://memory-pr.vercel.app/#walkthrough)**
+
+| Generated-PR simulation | Git alone | Git + Memory PR |
+| --- | ---: | ---: |
+| Wrong facts still active at the end, summed across five seeds | 21 | 1 |
+
+300 generated PR attempts per arm across five seeds, using actual local Git
+merges. These are final-state totals, **not per-PR accuracy or independent agent
+runs**. [Raw comparison](https://github.com/himanshu748/memory-pr/blob/0610b9212543fa844a0566507c797d2ba9686f9d/docs/benchmark.json#L1-L40) ·
+[Method and reproduction](docs/benchmarks.md#simulated-benchmark-300-pull-requests).
+
+Git reports no merge conflicts; the graph review reports **3 lost links and
+4 lost properties** in that PR. Inspect the check, then reproduce the review
+in your browser without an account or API key.
+
 Agents that share a project keep one memory: Markdown notes that Relate opens as a
 graph. A pull request can look perfect in the diff and still drop a fact's links,
 leave a fact attached to nothing, or contradict a fact six hops back along
@@ -11,7 +27,7 @@ on the comment, and blocks the merge.
 ![Git says clean; the graph loses the fact's links; the check blocks the PR](docs/hero.gif)
 
 [Live page](https://memory-pr.vercel.app/) ·
-[Demo video (1:57)](https://youtu.be/z1qjJQhkVJ0) ·
+[Demo video](https://youtu.be/z1qjJQhkVJ0) ·
 [Devpost](https://devpost.com/software/memory-pr-pull-requests-for-agent-memory) ·
 Built by [Himanshu Kumar](https://devpost.com/himanshu748) for the [Relate by Neo4j hackathon](https://relate.devpost.com/)
 
@@ -40,7 +56,7 @@ properties. On `main`, the required check fails on the contradiction in
 [PR #15](https://github.com/himanshu748/memory-pr/pull/15) and passes on
 [PR #6](https://github.com/himanshu748/memory-pr/pull/6).
 
-## What Relate does here
+## How we use Relate
 
 | Relate feature | The user-visible thing it enables | Implementation |
 | --- | --- | --- |
@@ -51,7 +67,13 @@ properties. On `main`, the required check fails on the contradiction in
 | Embedded Python (`relate-db`) | the CLI, the MCP server, the GitHub Action and the serverless backend all open the vault with the same engine | [`src/mempr/vault.py`](src/mempr/vault.py), [`api/`](api/) |
 | MCP | agents get `recall`/`search`/`query` reads and `propose_fact`/`retract_fact`/`review` writes on the Relate-backed memory — writes land on a branch for the check, never on `main` | [`src/mempr/mcp_server.py`](src/mempr/mcp_server.py), [docs/agents.md](docs/agents.md) |
 
+Search uses Cypher `CONTAINS` plus graph traversal, not a full-text index or
+vector search. MCP is our agent interface to Relate, not a separate database.
+
 ## Evidence
+
+**Limits:** the original Devin A/B trial used one session for both arms; the
+300-PR simulation uses generated proposals, not independent agent runs.
 
 - **Hand off reviewed repository changes.** In the [real-repository demo](https://memory-pr.vercel.app/#real),
   scan a public repository and apply any replacements. Open **Agent handoff** to copy
@@ -80,17 +102,16 @@ properties. On `main`, the required check fails on the contradiction in
   [Devin check transcripts](docs/EVIDENCE.md#real-agent-run-ab) ·
   [Independent trial and CI runs](docs/EVIDENCE.md#fresh-independent-agent-trial) ·
   [Paired runtime handoff trial](demo/ab/runtime-handoff.md)
-- **50 public repositories.** Across the recorded commits, 154 of the 328 facts
-  had changed values. The check caught all 154 contradictions and
-  passed after supersession. [Replay the archived scan offline](docs/benchmarks.md#measured-on-50-real-repositories).
+- **Separate real-source scan: 50 public repositories.** Across the pinned commits,
+  154 of the 328 facts had changed values in 36 repositories. Reconstructed memory produced
+  154 blocking findings and passed after supersession. **No Git merge baseline
+  was run for this scan.** [Raw scan](https://github.com/himanshu748/memory-pr/blob/0610b9212543fa844a0566507c797d2ba9686f9d/docs/real-repos.json#L2-L14) ·
+  [Replay the archived scan offline](docs/benchmarks.md#measured-on-50-real-repositories).
 
   | | |
   | --- | --- |
   | Repositories read | 50 |
   | Wrong facts blocked, then 0 once superseded | 154 |
-- **300-PR replay (simulated):** wrong facts left in memory 21 → 1, zero correct PRs
-  blocked — [docs/benchmark.json](docs/benchmark.json), details in
-  [docs/benchmarks.md](docs/benchmarks.md).
 - **303 pytest cases and 23 standalone JavaScript tests passed** on 27 Nov 2026.
   See the [test output](docs/EVIDENCE.md#test-count).
 
