@@ -10,8 +10,13 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<a class="skip-link" href="#walkthrough">Skip to the walkthrough</a>
 <header class="top">
   <a class="brand" href="#top"><span class="mark" aria-hidden="true"></span>memory-pr</a>
+  <nav class="top-nav" aria-label="Explore the project">
+    <a href="#walkthrough">Walkthrough</a>
+    <a href="#evidence">Evidence &amp; setup</a>
+  </nav>
   <div class="top-right">
     <span id="engine" class="engine" title="The graph database runs inside this page">Starting Relate</span>
     <a class="gh" href="https://github.com/himanshu748/memory-pr">GitHub</a>
@@ -27,11 +32,10 @@
     A diff cannot see a dropped link, a fact attached to nothing, or a contradiction six hops back.
     memory-pr reviews the pull request in Cypher and blocks it.</p>
   <div class="cta">
-    <a class="btn primary" href="#explorer" data-open="auditor-stale-clone">See a blocked pull request</a>
-    <a class="btn" href="#relationship-control">Test one graph edge</a>
-    <a class="btn" href="#agent-comparison">Compare the agent runs</a>
-    <a class="btn" href="#console">Ask the graph in Cypher</a>
+    <a class="btn primary" href="#walkthrough">Try the live walkthrough <span aria-hidden="true">↗</span></a>
+    <a class="btn" href="https://youtu.be/z1qjJQhkVJ0">Watch the demo <span class="duration">1:57</span></a>
   </div>
+  <p class="hero-note">Real Relate in your browser. No account, model, or API key.</p>
 </div>
 <a class="proof" href="#explorer" data-open="auditor-stale-clone" aria-label="Open the blocked pull request in the explorer">
   <div class="proof-head"><span>Pull request</span><code id="proof-who">agent/auditor-stale-clone</code></div>
@@ -53,6 +57,34 @@
     <li><span>2</span><div><strong>The problem</strong>A text diff looks fine while two facts contradict, a conclusion three hops away disagrees with its source, or a merge drops the links.</div></li>
     <li><span>3</span><div><strong>The proof</strong>Below, the review draws the problem on the graph. It runs live in this page.</div></li>
   </ol>
+</section>
+
+<section class="walkthrough" id="walkthrough" aria-labelledby="walkthrough-title" tabindex="-1">
+  <div class="guide-head">
+    <div><p class="eyebrow">Start here</p><h2 id="walkthrough-title">Don’t take the graph’s word for it.</h2></div>
+    <p>Inspect a failure. Repair a change. Remove one edge.<br>Three ways to see what the review actually knows.</p>
+  </div>
+  <ol class="guide-steps">
+    <li>
+      <span class="step-number" aria-hidden="true">01 / Inspect</span>
+      <h3>A clean merge. A broken memory.</h3>
+      <p>Open the stale-clone proposal. Git sees no conflict; the graph review finds three lost links and four lost properties.</p>
+      <a href="#explorer" data-open="auditor-stale-clone">Inspect the blocked review <span aria-hidden="true">↗</span></a>
+    </li>
+    <li>
+      <span class="step-number" aria-hidden="true">02 / Repair</span>
+      <h3>Make the next fact safe to share.</h3>
+      <p>Choose “Say payments-api uses mysql-8”, open the draft, then follow the review’s fixes until it passes.</p>
+      <a href="#write">Write and repair a memory <span aria-hidden="true">↗</span></a>
+    </li>
+    <li>
+      <span class="step-number" aria-hidden="true">03 / Verify</span>
+      <h3>One edge makes the difference.</h3>
+      <p>Run the one-edge check. Keyword hits stay the same, but connected recall and the retraction verdict change.</p>
+      <a href="#relationship-control">Test the relationship <span aria-hidden="true">↗</span></a>
+    </li>
+  </ol>
+  <p class="guide-note">The walkthrough uses a fictional project in this tab. <a href="#real">Try a public repository</a> to review real source files, or <a href="#console">query the graph yourself</a>.</p>
 </section>
 
 <section class="agent-comparison" id="relationship-control" aria-labelledby="relationship-control-title">
@@ -287,6 +319,33 @@
   </section>
 </main>
 
+<section class="evidence" id="evidence" aria-labelledby="evidence-title" tabindex="-1">
+  <div class="guide-head">
+    <div><p class="eyebrow">Beyond the demo</p><h2 id="evidence-title">Follow the proof. Run it yourself.</h2></div>
+    <p>The browser is the starting point. Inspect the real pull requests, replay the measurements, or bring the review to your own repository.</p>
+  </div>
+  <div class="evidence-grid">
+    <div class="evidence-links">
+      <a href="https://github.com/himanshu748/memory-pr/pull/60"><span class="eyebrow">Graph-native review</span><h3>A Git-clean merge, blocked in CI <span aria-hidden="true">↗</span></h3><p>The public pull request shows the lost relationships and properties behind the verdict.</p></a>
+      <a href="#agent-comparison"><span class="eyebrow">Agent evidence</span><h3>Recorded trials, not a promise <span aria-hidden="true">↗</span></h3><p>Replay both trials and inspect their proposals. Both fresh Codex agents chose the right database after checking the code.</p></a>
+      <a href="https://github.com/himanshu748/memory-pr/blob/main/docs/benchmarks.md"><span class="eyebrow">Reproducible measurements</span><h3>Real repositories. Separate simulations. <span aria-hidden="true">↗</span></h3><p>50 public repository scans and a separate 300-PR simulation, with methods, raw results, and limits.</p></a>
+    </div>
+    <div class="setup">
+      <p class="eyebrow">Local playground</p>
+      <h3>Your machine. The same graph.</h3>
+      <p>Python 3.10+ and Git. No Docker, credentials, or package install.</p>
+      <pre aria-label="Commands to run the local playground"><code>git clone https://github.com/himanshu748/memory-pr.git
+cd memory-pr
+./quickstart.sh</code></pre>
+      <p class="setup-note">Opens the browser playground locally. The live repository scan needs network access; GitHub publishing is a separate, configured integration.</p>
+      <nav aria-label="Setup guides">
+        <a href="https://github.com/himanshu748/memory-pr/blob/main/docs/action-setup.md">Require the GitHub check <span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/himanshu748/memory-pr/blob/main/docs/agents.md">Connect an agent through MCP <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </div>
+</section>
+
 <footer class="foot" data-reveal>
   <div class="foot-about">
     <a class="brand" href="#top"><span class="mark" aria-hidden="true"></span>memory-pr</a>
@@ -299,6 +358,8 @@
   </div>
   <nav class="foot-links" aria-label="Project links">
     <a href="https://github.com/himanshu748/memory-pr">Source on GitHub</a>
+    <a href="https://youtu.be/z1qjJQhkVJ0">Demo video · 1:57</a>
+    <a href="https://devpost.com/software/memory-pr-pull-requests-for-agent-memory">Devpost submission</a>
     <a href="https://github.com/himanshu748/memory-pr/pull/15">A blocked pull request</a>
     <a href="https://github.com/himanshu748/memory-pr/pull/6">A passing pull request</a>
     <a href="https://relatedb.ai">Relate</a>
