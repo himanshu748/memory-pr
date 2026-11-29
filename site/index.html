@@ -36,6 +36,11 @@
     <a class="btn" href="#walkthrough">Try the live playground <span aria-hidden="true">↗</span></a>
   </div>
   <p class="hero-note">Real Relate in your browser. No account, model, or API key. <a href="https://youtu.be/z1qjJQhkVJ0">Watch the demo</a></p>
+  <div class="baseline-proof">
+    <p class="eyebrow">Generated-PR simulation · not an agent trial</p>
+    <p><strong>21 → 1 wrong facts left active.</strong> Git alone → Git + Memory PR.</p>
+    <p class="baseline-scope">Final-state totals across five seeds, with 300 generated PR attempts per arm and actual local Git merges. Not per-PR accuracy. <a href="https://github.com/himanshu748/memory-pr/blob/0610b9212543fa844a0566507c797d2ba9686f9d/docs/benchmark.json#L1-L40">Read the raw comparison</a>.</p>
+  </div>
 </div>
 <a class="proof" href="#explorer" data-open="auditor-stale-clone" aria-label="Open the blocked pull request in the explorer">
   <div class="proof-head"><span>Pull request</span><code id="proof-who">agent/auditor-stale-clone</code></div>
@@ -257,20 +262,22 @@
   <p class="eyebrow">Measured on 50 popular public GitHub repositories, a year apart</p>
   <ul class="figures">
     <li><b data-count="50" data-from="0">50</b><strong>Repositories read from GitHub</strong><small>real files, at two commits</small></li>
-    <li><b data-count="154" data-from="0">154</b><strong>Of 328 facts learned a year ago are wrong today</strong><small>in 36 of the 50 repositories</small></li>
-    <li><b data-count="154" data-from="0">154</b><strong>Wrong facts blocked by the check</strong><small>each one linked to both files</small></li>
+    <li><b data-count="154" data-from="0">154</b><strong>Of 328 values changed between pinned commits</strong><small>in 36 of the 50 repositories</small></li>
+    <li><b data-count="154" data-from="0">154</b><strong>Blocking findings in reconstructed memory</strong><small>each one linked to both files</small></li>
     <li><b data-count="0" data-from="154">0</b><strong>Blocked once the new facts supersede the old</strong><small>the review passes</small></li>
   </ul>
+  <p class="evidence-limits">This real-source scan did not run a Git merge baseline. <a href="https://github.com/himanshu748/memory-pr/blob/0610b9212543fa844a0566507c797d2ba9686f9d/docs/real-repos.json#L2-L14">Read the pinned scan results</a>.</p>
 </section>
 
 <section class="measured" id="measured" data-reveal aria-label="Measured result">
-  <p class="eyebrow">Measured on 300 simulated pull requests, with the check on</p>
+  <p class="eyebrow">Separate simulation · 300 generated PR attempts per arm across five seeds</p>
   <ul class="figures">
     <li><b data-count="1" data-from="21">1</b><strong>Wrong facts left in memory</strong><small>21 without the check</small></li>
     <li><b data-count="0" data-from="25">0</b><strong>Contradictions in memory</strong><small>25 without the check</small></li>
     <li><b data-count="160" data-from="139">160</b><strong>Questions answered correctly, of 240</strong><small>139 without the check</small></li>
     <li><b data-count="0" data-from="46">0</b><strong>Correct pull requests blocked</strong><small>46 pull requests blocked, none by mistake</small></li>
   </ul>
+  <p class="evidence-limits">Actual local Git merges; final-state counts are summed across seeds, not per-PR accuracy. Generated proposals, not independent agent runs. <a href="https://github.com/himanshu748/memory-pr/blob/0610b9212543fa844a0566507c797d2ba9686f9d/docs/benchmark.json#L1-L40">Read the raw comparison</a>.</p>
 </section>
 
 <section class="how" data-reveal aria-label="How it works">

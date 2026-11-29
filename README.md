@@ -5,6 +5,15 @@
 **[Inspect the blocked PR](https://github.com/himanshu748/memory-pr/pull/60) ·
 [Try the live playground](https://memory-pr.vercel.app/#walkthrough)**
 
+| Generated-PR simulation | Git alone | Git + Memory PR |
+| --- | ---: | ---: |
+| Wrong facts still active at the end, summed across five seeds | 21 | 1 |
+
+300 generated PR attempts per arm across five seeds, using actual local Git
+merges. These are final-state totals, **not per-PR accuracy or independent agent
+runs**. [Raw comparison](https://github.com/himanshu748/memory-pr/blob/0610b9212543fa844a0566507c797d2ba9686f9d/docs/benchmark.json#L1-L40) ·
+[Method and reproduction](docs/benchmarks.md#simulated-benchmark-300-pull-requests).
+
 Git reports no merge conflicts; the graph review reports **3 lost links and
 4 lost properties** in that PR. Inspect the check, then reproduce the review
 in your browser without an account or API key.
@@ -93,17 +102,16 @@ vector search. MCP is our agent interface to Relate, not a separate database.
   [Devin check transcripts](docs/EVIDENCE.md#real-agent-run-ab) ·
   [Independent trial and CI runs](docs/EVIDENCE.md#fresh-independent-agent-trial) ·
   [Paired runtime handoff trial](demo/ab/runtime-handoff.md)
-- **50 public repositories.** Across the recorded commits, 154 of the 328 facts
-  had changed values. The check caught all 154 contradictions and
-  passed after supersession. [Replay the archived scan offline](docs/benchmarks.md#measured-on-50-real-repositories).
+- **Separate real-source scan: 50 public repositories.** Across the pinned commits,
+  154 of 328 values changed in 36 repositories. Reconstructed memory produced
+  154 blocking findings and passed after supersession. **No Git merge baseline
+  was run for this scan.** [Raw scan](https://github.com/himanshu748/memory-pr/blob/0610b9212543fa844a0566507c797d2ba9686f9d/docs/real-repos.json#L2-L14) ·
+  [Replay the archived scan offline](docs/benchmarks.md#measured-on-50-real-repositories).
 
   | | |
   | --- | --- |
   | Repositories read | 50 |
   | Wrong facts blocked, then 0 once superseded | 154 |
-- **300-PR replay (simulated):** wrong facts left in memory 21 → 1, zero correct PRs
-  blocked — [docs/benchmark.json](docs/benchmark.json), details in
-  [docs/benchmarks.md](docs/benchmarks.md).
 - **303 pytest cases and 23 standalone JavaScript tests passed** on 27 Nov 2026.
   See the [test output](docs/EVIDENCE.md#test-count).
 

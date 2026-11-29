@@ -113,6 +113,10 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
 .relate-usage th:first-child { width: 22%; }
 .relate-usage td:last-child { width: 22%; padding-right: 0; }
 .evidence-limits { color: var(--muted); font-size: 14px; margin: var(--s3) 0; max-width: 75ch; }
+.baseline-proof { margin-top: var(--s4); padding-top: var(--s3); border-top: 1px solid var(--rule); max-width: 62ch; }
+.baseline-proof > p + p { margin-top: var(--s2); }
+.baseline-proof strong { font-weight: 600; }
+.baseline-scope { font-size: 14px; color: var(--muted); }
 @media (max-width: 700px) {
   .relate-usage table { font-size: 13px; }
   .relate-usage th, .relate-usage td { padding: 12px 8px 12px 0; overflow-wrap: anywhere; }
