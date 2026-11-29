@@ -32,10 +32,10 @@
     A diff cannot see a dropped link, a fact attached to nothing, or a contradiction six hops back.
     memory-pr reviews the pull request in Cypher and blocks it.</p>
   <div class="cta">
-    <a class="btn primary" href="#walkthrough">Try the live walkthrough <span aria-hidden="true">↗</span></a>
-    <a class="btn" href="https://youtu.be/z1qjJQhkVJ0">Watch the demo <span class="duration">1:57</span></a>
+    <a class="btn primary" href="https://github.com/himanshu748/memory-pr/pull/60">Inspect the blocked PR <span aria-hidden="true">↗</span></a>
+    <a class="btn" href="#walkthrough">Try the live playground <span aria-hidden="true">↗</span></a>
   </div>
-  <p class="hero-note">Real Relate in your browser. No account, model, or API key.</p>
+  <p class="hero-note">Real Relate in your browser. No account, model, or API key. <a href="https://youtu.be/z1qjJQhkVJ0">Watch the demo <span class="duration">1:57</span></a></p>
 </div>
 <a class="proof" href="#explorer" data-open="auditor-stale-clone" aria-label="Open the blocked pull request in the explorer">
   <div class="proof-head"><span>Pull request</span><code id="proof-who">agent/auditor-stale-clone</code></div>
@@ -57,6 +57,20 @@
     <li><span>2</span><div><strong>The problem</strong>A text diff looks fine while two facts contradict, a conclusion three hops away disagrees with its source, or a merge drops the links.</div></li>
     <li><span>3</span><div><strong>The proof</strong>Below, the review draws the problem on the graph. It runs live in this page.</div></li>
   </ol>
+</section>
+
+<section class="relate-usage" aria-labelledby="relate-usage-title">
+  <h2 id="relate-usage-title">How we use Relate</h2>
+  <table>
+    <thead><tr><th scope="col">In the project</th><th scope="col">What Relate runs</th><th scope="col">Read the code</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Shared memory</th><td>Markdown notes opened as a graph by embedded Python <code>relate-db</code>.</td><td><a href="https://github.com/himanshu748/memory-pr/blob/main/src/mempr/vault.py">Vault loader</a></td></tr>
+      <tr><th scope="row">Merge review</th><td>Cypher checks for contradictions, missing provenance and stale dependencies, including paths up to six hops.</td><td><a href="https://github.com/himanshu748/memory-pr/blob/main/src/mempr/default_rules.yaml">Review rules</a></td></tr>
+      <tr><th scope="row">Connected recall</th><td>Keyword matching with <code>CONTAINS</code>, then <code>DERIVED_FROM</code> traversal. No full-text index or vector search.</td><td><a href="https://github.com/himanshu748/memory-pr/blob/main/src/mempr/search.py">Search queries</a></td></tr>
+      <tr><th scope="row">Live playground</th><td>Relate WebAssembly runs review queries and the editable Cypher console in this tab.</td><td><a href="https://github.com/himanshu748/memory-pr/blob/main/site/app.js">Browser implementation</a></td></tr>
+    </tbody>
+  </table>
+  <p class="guide-note">Our <a href="https://github.com/himanshu748/memory-pr/blob/main/src/mempr/mcp_server.py">MCP server</a> exposes this same Relate-backed memory to agents.</p>
 </section>
 
 <section class="walkthrough" id="walkthrough" aria-labelledby="walkthrough-title" tabindex="-1">
@@ -324,6 +338,7 @@
     <div><p class="eyebrow">Beyond the demo</p><h2 id="evidence-title">Follow the proof. Run it yourself.</h2></div>
     <p>The browser is the starting point. Inspect the real pull requests, replay the measurements, or bring the review to your own repository.</p>
   </div>
+  <p class="evidence-limits"><strong>Limits:</strong> the original Devin A/B trial used one session for both arms; the 300-PR simulation uses generated proposals, not independent agent runs.</p>
   <div class="evidence-grid">
     <div class="evidence-links">
       <a href="https://github.com/himanshu748/memory-pr/pull/60"><span class="eyebrow">Graph-native review</span><h3>A Git-clean merge, blocked in CI <span aria-hidden="true">↗</span></h3><p>The public pull request shows the lost relationships and properties behind the verdict.</p></a>

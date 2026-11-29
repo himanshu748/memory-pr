@@ -2,6 +2,13 @@
 
 **Git calls the merge clean. The graph is not.**
 
+**[Inspect the blocked PR](https://github.com/himanshu748/memory-pr/pull/60) ·
+[Try the live playground](https://memory-pr.vercel.app/#walkthrough)**
+
+Git reports no merge conflicts; the graph review reports **3 lost links and
+4 lost properties** in that PR. Inspect the check, then reproduce the review
+in your browser without an account or API key.
+
 Agents that share a project keep one memory: Markdown notes that Relate opens as a
 graph. A pull request can look perfect in the diff and still drop a fact's links,
 leave a fact attached to nothing, or contradict a fact six hops back along
@@ -40,7 +47,7 @@ properties. On `main`, the required check fails on the contradiction in
 [PR #15](https://github.com/himanshu748/memory-pr/pull/15) and passes on
 [PR #6](https://github.com/himanshu748/memory-pr/pull/6).
 
-## What Relate does here
+## How we use Relate
 
 | Relate feature | The user-visible thing it enables | Implementation |
 | --- | --- | --- |
@@ -51,7 +58,13 @@ properties. On `main`, the required check fails on the contradiction in
 | Embedded Python (`relate-db`) | the CLI, the MCP server, the GitHub Action and the serverless backend all open the vault with the same engine | [`src/mempr/vault.py`](src/mempr/vault.py), [`api/`](api/) |
 | MCP | agents get `recall`/`search`/`query` reads and `propose_fact`/`retract_fact`/`review` writes on the Relate-backed memory — writes land on a branch for the check, never on `main` | [`src/mempr/mcp_server.py`](src/mempr/mcp_server.py), [docs/agents.md](docs/agents.md) |
 
+Search uses Cypher `CONTAINS` plus graph traversal, not a full-text index or
+vector search. MCP is our agent interface to Relate, not a separate database.
+
 ## Evidence
+
+**Limits:** the original Devin A/B trial used one session for both arms; the
+300-PR simulation uses generated proposals, not independent agent runs.
 
 - **Hand off reviewed repository changes.** In the [real-repository demo](https://memory-pr.vercel.app/#real),
   scan a public repository and apply any replacements. Open **Agent handoff** to copy
