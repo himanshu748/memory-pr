@@ -18,7 +18,7 @@ on the comment, and blocks the merge.
 ![Git says clean; the graph loses the fact's links; the check blocks the PR](docs/hero.gif)
 
 [Live page](https://memory-pr.vercel.app/) ·
-[Demo video (1:57)](https://youtu.be/z1qjJQhkVJ0) ·
+[Demo video](https://youtu.be/z1qjJQhkVJ0) ·
 [Devpost](https://devpost.com/software/memory-pr-pull-requests-for-agent-memory) ·
 Built by [Himanshu Kumar](https://devpost.com/himanshu748) for the [Relate by Neo4j hackathon](https://relate.devpost.com/)
 
