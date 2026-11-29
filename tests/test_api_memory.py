@@ -101,6 +101,12 @@ def test_query_returns_rows_and_takes_parameters(query_url):
     assert body == {"rows": [{"value": "postgres-15"}], "row_count": 1, "truncated": False}
 
 
+def test_query_returns_a_constant_value(query_url):
+    status, body = fetch(query_url, {"cypher": "RETURN 1 AS n"})
+    assert status == 200
+    assert body == {"rows": [{"n": 1}], "row_count": 1, "truncated": False}
+
+
 @pytest.mark.parametrize(
     "cypher",
     [

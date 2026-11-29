@@ -26,7 +26,7 @@ MAX_QUERY = 2000  # characters
 MAX_ROWS = 200
 MAX_RESULT = 256 * 1024  # bytes of JSON
 TIME_LIMIT = 3.0  # seconds
-MEMORY_LIMIT = 512 * 2**20  # bytes of address space for the process that runs a query
+MEMORY_LIMIT = 640 * 2**20  # bytes of address space for the process that runs a query
 PARAM_TYPES = (str, int, float, bool, type(None))
 
 
