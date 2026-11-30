@@ -1,7 +1,7 @@
 import { apiBase, fetchRepoReview, fetchServerReview, repoCoverage, serverLine, serverRequest } from './server-check.js';
 import { again, prLine, submitPullRequest, watchPullRequest, whyNot } from './github-pr.js';
 import { LEXICAL, NEIGHBORHOOD } from './search.js';
-import { runRelationshipControl } from './relationship-control.js';
+import { relationshipReceipt, runRelationshipControl } from './relationship-control.js';
 import { importGraph, run } from './relate-runtime.js';
 import { repoHandoff } from './repo-handoff.js';
 
@@ -1780,11 +1780,16 @@ function wireRelationshipControl(starting) {
   const results = $('relationship-control-results');
   const status = $('relationship-control-status');
   const rule = data.rules.find(({ id }) => id === 'stale-derivation');
+  const receipt = $('relationship-control-receipt');
+  const download = $('relationship-control-download');
+  let receiptUrl;
   button.disabled = false;
   button.addEventListener('click', async () => {
     button.disabled = true;
     results.hidden = true;
     $('relationship-control-rules').hidden = true;
+    receipt.hidden = true;
+    if (receiptUrl) URL.revokeObjectURL(receiptUrl);
     status.textContent = 'Running both copies in Relate.';
     try {
       await starting;
@@ -1802,11 +1807,35 @@ function wireRelationshipControl(starting) {
         const finding = field('finding');
         finding.hidden = result.blockers.length === 0;
         finding.textContent = result.blockers.map((blocker) => blocker.rule).join(', ');
+        const witness = field('path');
+        const paths = result.blockers.map((blocker) => blocker.path).filter(Boolean);
+        witness.textContent = paths.join('\n');
+        witness.hidden = paths.length === 0;
       }
       $('relationship-control-cypher').textContent = rule.cypher;
       $('relationship-control-rules').hidden = false;
       results.hidden = false;
       const sameHits = JSON.stringify(linked.keywordHits) === JSON.stringify(detached.keywordHits);
+      const hits = document.createDocumentFragment();
+      for (const [label, result] of [['Edge intact', linked], ['Edge removed', detached]]) {
+        const group = document.createElement('section');
+        const heading = document.createElement('h3');
+        heading.textContent = label;
+        const list = document.createElement('ul');
+        for (const hit of result.keywordHits) {
+          const item = document.createElement('li');
+          item.textContent = `${hit.fact}: ${hit.value}`;
+          list.append(item);
+        }
+        group.append(heading, list);
+        hits.append(group);
+      }
+      $('relationship-control-matches').replaceChildren(hits);
+      receiptUrl = URL.createObjectURL(new Blob([
+        JSON.stringify(relationshipReceipt(linked, detached), null, 2),
+      ], { type: 'application/json' }));
+      download.href = receiptUrl;
+      receipt.hidden = false;
       status.textContent = sameHits
         ? 'Both copies returned the same keyword matches.'
         : 'The keyword matches differed between copies.';

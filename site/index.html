@@ -32,8 +32,8 @@
     A diff cannot see a dropped link, a fact attached to nothing, or a contradiction six hops back.
     memory-pr reviews the pull request in Cypher and blocks it.</p>
   <div class="cta">
-    <a class="btn primary" href="https://github.com/himanshu748/memory-pr/pull/60">Inspect the blocked PR <span aria-hidden="true">↗</span></a>
-    <a class="btn" href="#walkthrough">Try the live playground <span aria-hidden="true">↗</span></a>
+    <a class="btn primary" href="#relationship-control">Run the one-edge proof <span aria-hidden="true">↓</span></a>
+    <a class="btn" href="https://github.com/himanshu748/memory-pr/pull/60">Inspect the blocked PR <span aria-hidden="true">↗</span></a>
   </div>
   <p class="hero-note">Real Relate in your browser. No account, model, or API key. <a href="https://youtu.be/z1qjJQhkVJ0">Watch the demo</a></p>
   <div class="baseline-proof">
@@ -125,6 +125,7 @@
         <dt>Backup retraction</dt><dd data-result="review"></dd>
       </dl>
       <p data-result="finding" class="agent-recall" hidden></p>
+      <pre data-result="path" class="control-path" hidden></pre>
     </article>
     <article class="agent-run control-result" data-control="detached">
       <h3>Edge removed</h3>
@@ -134,7 +135,15 @@
         <dt>Backup retraction</dt><dd data-result="review"></dd>
       </dl>
       <p data-result="finding" class="agent-recall" hidden></p>
+      <pre data-result="path" class="control-path" hidden></pre>
     </article>
+  </div>
+  <div class="control-receipt" id="relationship-control-receipt" hidden>
+    <details class="agent-query">
+      <summary>Inspect the actual keyword matches in both copies</summary>
+      <div id="relationship-control-matches"></div>
+    </details>
+    <a id="relationship-control-download" download="memory-pr-one-edge.json">Download the run receipt (JSON)</a>
   </div>
   <details class="agent-query" id="relationship-control-rules" hidden>
     <summary>View the Cypher used to find stale derivations</summary>

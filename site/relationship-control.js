@@ -41,3 +41,18 @@ export function runRelationshipControl({ graph, rules, run, loadDb, linked }) {
     db.free();
   }
 }
+
+/** Share the actual results, including the witness and both keyword rows. */
+export function relationshipReceipt(linked, detached) {
+  return {
+    experiment: 'Same backup retraction; remove only the restore dependency.',
+    removedRelationship: {
+      source: 'Fact/' + RESTORE,
+      type: 'DERIVED_FROM',
+      target: 'Fact/' + BACKUP,
+    },
+    proposal: { fact: BACKUP, from: 'active', to: 'retracted' },
+    linked,
+    detached,
+  };
+}

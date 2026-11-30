@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { runRelationshipControl } from '../../site/relationship-control.js';
+import { relationshipReceipt, runRelationshipControl } from '../../site/relationship-control.js';
 import { importGraph, run } from '../../site/relate-runtime.js';
 import { initSync, RelateDb } from '../../site/vendor/relate/relate.js';
 
@@ -31,6 +31,21 @@ test('a query error frees the private database and propagates', () => {
     run() { throw new Error('Failed to query'); },
   }), /Failed to query/);
   assert.equal(freed, true);
+});
+
+test('the download receipt attributes the live blocker to the exact changed edge', () => {
+  const common = { graph, rules, run, loadDb: (value) => importGraph(RelateDb, value) };
+  const linked = runRelationshipControl({ ...common, linked: true });
+  const detached = runRelationshipControl({ ...common, linked: false });
+  const receipt = JSON.parse(JSON.stringify(relationshipReceipt(linked, detached)));
+  const edge = receipt.removedRelationship;
+  assert.deepEqual([edge.source, edge.type, edge.target], replay.removed_relationship.slice(1, 4));
+  assert.equal(receipt.linked.blockers[0].path, `${edge.source} -[:${edge.type}]-> ${edge.target}`);
+  assert.deepEqual(receipt.detached.blockers, []);
+  assert.deepEqual(receipt.linked.keywordHits, receipt.detached.keywordHits);
+  assert.deepEqual(receipt.proposal, {
+    fact: 'payments-api--backup-job--nightly-pg-dump', from: 'active', to: 'retracted',
+  });
 });
 
 test('an import query error frees the database before the browser can use it', () => {

@@ -415,6 +415,10 @@ td { font-family: var(--mono); font-size: 13px; }
 }
 .control-result dt { color: var(--muted); }
 .control-result dd { margin: 0; font-weight: 600; }
+.control-result .control-path { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.control-receipt:not([hidden]) { display: grid; gap: var(--s2); }
+#relationship-control-matches { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s4); overflow-wrap: anywhere; }
+#relationship-control-matches section { min-width: 0; padding: var(--s2) 0; }
 #agent-recall-status:not(:empty), .agent-query { margin-top: var(--s2); }
 .agent-query pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 .starters { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: var(--s2); min-height: 44px; }
