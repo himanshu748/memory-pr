@@ -181,14 +181,16 @@ def _run_child(request: str, time_limit: float) -> tuple[int | str, bytes]:
         while not finished.wait(0.1):
             if child.poll() is not None:
                 return
-            probe = subprocess.run(
-                ["ps", "-o", "rss=", "-p", str(child.pid)],
-                capture_output=True,
-                text=True,
-                env={"PATH": "/usr/bin:/bin"},
-            )
             try:
+                probe = subprocess.run(
+                    ["ps", "-o", "rss=", "-p", str(child.pid)],
+                    capture_output=True,
+                    text=True,
+                    env={"PATH": "/usr/bin:/bin"},
+                )
                 rss = int(probe.stdout.strip()) * 1024
+            except OSError:
+                return
             except ValueError:
                 continue
             if rss > memory_limit:
@@ -198,7 +200,8 @@ def _run_child(request: str, time_limit: float) -> tuple[int | str, bytes]:
     reader = threading.Thread(target=read, daemon=True)
     watcher = threading.Thread(target=watch_memory, daemon=True)
     reader.start()
-    watcher.start()
+    if sys.platform == "darwin":
+        watcher.start()
     try:
         child.stdin.write(request.encode("utf-8"))
         child.stdin.close()
