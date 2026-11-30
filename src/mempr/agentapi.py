@@ -174,8 +174,31 @@ def _run_child(request: str, time_limit: float) -> tuple[int | str, bytes]:
                 return
             output.extend(chunk)
 
+    finished = threading.Event()
+    memory_limit = int(json.loads(request)["memory"])
+
+    def watch_memory() -> None:
+        while not finished.wait(0.1):
+            if child.poll() is not None:
+                return
+            probe = subprocess.run(
+                ["ps", "-o", "rss=", "-p", str(child.pid)],
+                capture_output=True,
+                text=True,
+                env={"PATH": "/usr/bin:/bin"},
+            )
+            try:
+                rss = int(probe.stdout.strip()) * 1024
+            except ValueError:
+                continue
+            if rss > memory_limit:
+                child.kill()
+                return
+
     reader = threading.Thread(target=read, daemon=True)
+    watcher = threading.Thread(target=watch_memory, daemon=True)
     reader.start()
+    watcher.start()
     try:
         child.stdin.write(request.encode("utf-8"))
         child.stdin.close()
@@ -185,6 +208,7 @@ def _run_child(request: str, time_limit: float) -> tuple[int | str, bytes]:
     except BrokenPipeError:
         code = 1
     finally:
+        finished.set()
         child.kill()
         child.wait()
         reader.join(timeout=5)
@@ -207,7 +231,10 @@ if __name__ == "__main__":
 
     asked = json.loads(sys.stdin.read())
     # A runaway match is stopped here, in the child, before it can take the server with it.
-    resource.setrlimit(resource.RLIMIT_AS, (asked["memory"], asked["memory"]))
+    try:
+        resource.setrlimit(resource.RLIMIT_AS, (asked["memory"], asked["memory"]))
+    except (OSError, ValueError):
+        pass
     resource.setrlimit(resource.RLIMIT_CPU, (asked["cpu"], asked["cpu"]))
     json.dump(
         _answer(Path(asked["vault"]), asked["cypher"], asked["params"]),

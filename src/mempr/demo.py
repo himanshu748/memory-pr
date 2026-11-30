@@ -1,0 +1,154 @@
+"""Terminal demo: run one scripted memory change in a disposable clone."""
+
+from __future__ import annotations
+
+import re
+import shutil
+import subprocess
+import tempfile
+from dataclasses import dataclass
+from pathlib import Path
+
+from .check import review
+from .memory import fact_name
+from .report import render
+from .rules import load_rules
+from .scenarios import SCENARIOS, run_scenario
+
+DEMO_AGENT = "demo"
+STALE_SETUP_TAG = "mempr-demo-stale-base"
+
+
+class DemoError(RuntimeError):
+    pass
+
+
+@dataclass(frozen=True)
+class DemoRun:
+    output: str
+    scenario: str
+    blocked: bool
+    merge_clean: bool
+    clone: Path
+    kept: bool
+
+
+def _git(repo: Path, *args: str, check: bool = True) -> subprocess.CompletedProcess[str]:
+    proc = subprocess.run(["git", "-C", str(repo), *args], capture_output=True, text=True)
+    if check and proc.returncode != 0:
+        raise DemoError(f"git {' '.join(args)} failed: {proc.stderr.strip()}")
+    return proc
+
+
+def _commit(repo: Path, message: str) -> None:
+    _git(repo, "add", "-A")
+    _git(
+        repo,
+        "-c",
+        "user.name=memory-pr-demo",
+        "-c",
+        "user.email=memory-pr-demo@localhost",
+        "commit",
+        "-q",
+        "--allow-empty",
+        "--no-gpg-sign",
+        "-m",
+        message,
+    )
+
+
+def _prepare_stale_base(repo: Path) -> None:
+    note = repo / "memory" / "Fact" / f"{fact_name('payments-api', 'database', 'postgres-15')}.md"
+    if not note.exists():
+        raise DemoError("the stale-clone scenario needs the payments-api Postgres memory note")
+    current = note.read_text()
+    stripped = re.sub(r"^verified: .*\n", "", current, flags=re.M)
+    canonical = stripped.replace(
+        "value: postgres-15\n", "value: postgres-15\nverified: by-auditor\n", 1
+    )
+    if canonical == stripped:
+        raise DemoError("the payments-api Postgres memory note has no value line")
+    note.write_text(stripped)
+    _commit(repo, "memory: demo base before database verification")
+    _git(repo, "tag", STALE_SETUP_TAG)
+    note.write_text(canonical)
+    _commit(repo, "memory: verify the payments-api database fact")
+
+
+def _clone_repo(source: Path, clone: Path) -> str:
+    proc = subprocess.run(
+        ["git", "clone", "--local", "--no-hardlinks", str(source), str(clone)],
+        capture_output=True,
+        text=True,
+    )
+    if proc.returncode != 0:
+        raise DemoError(f"git clone failed: {proc.stderr.strip()}")
+    head = _git(source, "rev-parse", "HEAD").stdout.strip()
+    _git(clone, "checkout", "-q", "-B", "main", head)
+    return head
+
+
+def run_demo(source: Path, scenario: str = "stale-clone", keep: bool = False) -> DemoRun:
+    if scenario not in SCENARIOS:
+        choices = ", ".join(sorted(SCENARIOS))
+        raise DemoError(f"unknown scenario {scenario!r}; choose one of: {choices}")
+    source = source.resolve()
+    root = Path(tempfile.mkdtemp(prefix="mempr-demo-"))
+    clone = root / "repo"
+    kept = keep
+    try:
+        _clone_repo(source, clone)
+        if scenario == "stale-clone":
+            _prepare_stale_base(clone)
+
+        branch = f"demo/{scenario}"
+        start = STALE_SETUP_TAG if scenario == "stale-clone" else "main"
+        _git(clone, "checkout", "-q", "-B", branch, start)
+        summary = run_scenario(scenario, clone / "memory", DEMO_AGENT)
+        _commit(clone, f"memory: {summary}")
+
+        _git(clone, "checkout", "-q", "main")
+        merge = _git(clone, "merge", "--no-commit", "--no-ff", branch, check=False)
+        merge_clean = merge.returncode == 0
+        merge_detail = (merge.stdout + merge.stderr).strip()
+
+        result = review(clone, "main", branch, "memory", load_rules(None))
+        review_text = render(result)
+
+        lines = [
+            f"Scenario {scenario}: {SCENARIOS[scenario]}. Agent: {summary}",
+            "git: merge is clean" if merge_clean else "git: merge conflict",
+        ]
+        if not merge_clean and merge_detail:
+            lines.extend(f"git: {line}" for line in merge_detail.splitlines())
+        lines.append(review_text.rstrip("\n"))
+        lines.append(
+            f"Temp clone: kept at {clone}" if kept else "Temp clone: deleted after the run"
+        )
+        if merge_clean:
+            verdict = (
+                "Result: git would merge this. The graph review blocks it."
+                if result.blocked
+                else "Result: git would merge this. The graph review passes it."
+            )
+        else:
+            verdict = (
+                "Result: git would not merge this cleanly. The graph review blocks it."
+                if result.blocked
+                else "Result: git would not merge this cleanly. The graph review passes it."
+            )
+        lines.append(verdict)
+        return DemoRun(
+            output="\n".join(lines) + "\n",
+            scenario=scenario,
+            blocked=result.blocked,
+            merge_clean=merge_clean,
+            clone=clone,
+            kept=kept,
+        )
+    except Exception:
+        kept = False
+        raise
+    finally:
+        if not kept:
+            shutil.rmtree(root, ignore_errors=True)

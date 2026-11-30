@@ -4,6 +4,50 @@
 
 The commands and reports below record the results cited in the README.
 
+## Details behind the README evidence
+
+The paragraphs below are the detailed evidence text formerly inline in the README.
+
+- **Hand off reviewed repository changes.** In the [real-repository demo](https://memory-pr.vercel.app/#real),
+  scan a public repository and apply any replacements. Open **Agent handoff** to copy
+  new facts and graph-linked replacements with their pinned sources. Limited scans and
+  unconfirmed facts stay visible. In a [four-session replication](../demo/ab/browser-handoff-replication.md),
+  each session answered all four directives correctly. The two with reviewed context
+  each opened one primary manifest. The two with source lookup alone each opened four.
+- **One relationship changes recall and review.** The shipped restore drill is
+  two hops from the `postgres` match. Removing only its dependency edge in a
+  disposable copy preserves the keyword hits and removes the drill from
+  connected recall. The same backup retraction is blocked with the edge and
+  passes the default checks without it.
+  [Run both copies in the browser](https://memory-pr.vercel.app/#relationship-control) ·
+  [Replay the CLI experiment](../demo/ab/relationship-control.md).
+- **Agent reads follow the reviewed branch.** With `mcp --read-ref origin/main`,
+  an agent can work in a feature checkout and keep reading reviewed facts. An
+  [end-to-end test](agents.md#read-from-the-reviewed-branch) follows one MCP
+  session from a blocked contradiction through a corrected, merged fact.
+- **[Replay both agent trials in your browser](https://memory-pr.vercel.app/#agent-comparison).**
+  One Devin session ran both arms in sequence. Its [stale-memory proposal](https://github.com/himanshu748/memory-pr-ab-fixture/pull/1)
+  chose `postgres:15`, and its [reviewed-memory proposal](https://github.com/himanshu748/memory-pr-ab-fixture/pull/2) chose `mongo:8`. The first proposal failed graph review for missing provenance
+  and returned HTTP 503 when the app tried to use its PostgreSQL URL. The reviewed
+  proposal passed graph review. In two independent Codex runs, recall differed and
+  both agents chose `mongo:8` after checking the code. Both of those proposals passed
+  a live MongoDB health check in CI.
+  [Devin check transcripts](#real-agent-run-ab) ·
+  [Independent trial and CI runs](#fresh-independent-agent-trial) ·
+  [Paired runtime handoff trial](../demo/ab/runtime-handoff.md)
+- **Separate real-source scan: 50 public repositories.** Across the pinned commits,
+  154 of the 328 facts had changed values in 36 repositories. Reconstructed memory produced
+  154 blocking findings and passed after supersession. **No Git merge baseline
+  was run for this scan.** [Raw scan](https://github.com/himanshu748/memory-pr/blob/0610b9212543fa844a0566507c797d2ba9686f9d/docs/real-repos.json#L2-L14) ·
+  [Replay the archived scan offline](benchmarks.md#measured-on-50-real-repositories).
+
+  | | |
+  | --- | --- |
+  | Repositories read | 50 |
+  | Wrong facts blocked, then 0 once superseded | 154 |
+- **303 pytest cases and 23 standalone JavaScript tests passed** on 27 Nov 2026.
+  See the [test output](#test-count).
+
 ## Independent replay on 29 November 2026
 
 A fresh shallow clone at [`1fc5308`](https://github.com/himanshu748/memory-pr/commit/1fc5308782e1789e8baf971f8e5b1d631fce307a) reproduced three results from the checked-in fixtures. The run used an empty Python 3.12.14 virtual environment, `pip install -e .`, Relate DB 1.4.0 and MCP 1.30.0. Each script created disposable local state.
