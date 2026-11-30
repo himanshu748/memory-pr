@@ -1,12 +1,22 @@
 # memory-pr
 
+## One edge changes the result
+
+Relate finds the same two `postgres` keyword matches in both copies of the sample vault. With the restore drill's `DERIVED_FROM` edge to the nightly backup, the drill also appears two hops away in connected recall, and review blocks retracting the backup. Remove just that edge: the drill drops out of connected recall, and the identical retraction passes the default review.
+
+[Run the one-edge check in your browser](https://memory-pr.vercel.app/#relationship-control), or run this from the repo root after [setup](#setup-and-run):
+
+```sh
+python demo/ab/relationship_control.py
+```
+
 **Git calls the merge clean. The graph is not.**
 
 [![Watch the 90-second demo](docs/browser-view.png)](https://youtu.be/z1qjJQhkVJ0)
 
 **[Inspect the blocked PR](https://github.com/himanshu748/memory-pr/pull/60) ·
 [Try the live playground](https://memory-pr.vercel.app/#walkthrough) ·
-[Judge guide (3 commands)](JUDGES.md)**
+[Judge guide](JUDGES.md)**
 
 ![Git says clean; the graph loses the fact's links; the check blocks the PR](docs/hero.gif)
 
@@ -118,9 +128,8 @@ Built by [Himanshu Kumar](https://devpost.com/himanshu748) for the [Relate by Ne
 **Limits:** the original Devin A/B trial used one session for both arms; the 300-PR simulation uses generated proposals, not independent agent runs.
 
 - **Hand off reviewed repository changes.** In a four-session replication, each session answered all four directives correctly; reviewed-context sessions opened one primary manifest each. [Details](docs/EVIDENCE.md#details-behind-the-readme-evidence)
-- **One relationship changes recall and review.** Removing one dependency edge removes the restore drill from connected recall and lets the same backup retraction pass. [Run both copies](https://memory-pr.vercel.app/#relationship-control) · [CLI experiment](demo/ab/relationship-control.md)
 - **Agent reads follow the reviewed branch.** An end-to-end MCP test follows one session from a blocked contradiction through a corrected, merged fact. [Details](docs/agents.md#read-from-the-reviewed-branch)
-- **Agent trials.** The sequential Devin proposals differed; independent Codex sessions recalled different facts and both chose MongoDB after checking the code. [Transcripts and CI runs](docs/EVIDENCE.md#details-behind-the-readme-evidence)
+- **Agent trials.** The sequential Devin proposals differed. In the [fresh A/B trial (#63)](https://github.com/himanshu748/memory-pr/issues/63), independent Codex sessions recalled different facts but both chose MongoDB after checking the code; both passed the service probe and graph review. No outcome advantage was observed in that trial. [Transcripts and CI runs](docs/EVIDENCE.md#fresh-independent-agent-trial)
 - **Real-source scan.** Across 50 public repositories, 154 of the 328 facts had changed values; reconstructed memory produced 154 blocking findings and passed after supersession. [Replay](docs/benchmarks.md#measured-on-50-real-repositories)
 
   | | |

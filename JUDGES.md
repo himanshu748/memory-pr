@@ -1,8 +1,16 @@
-# Judge guide: three commands
+# Judge guide
 
-Run these after the README setup. No network, model or credentials are needed.
+## 1. One edge changes recall and review
 
-## 1. `mempr demo`
+Both sample vaults return the same two `postgres` keyword matches. With the restore drill's `DERIVED_FROM` edge to the nightly backup, Relate finds the drill two hops away and blocks the backup retraction. Remove only that edge: the drill drops out of connected recall, and the same retraction passes the default review.
+
+[Try the one-edge check in your browser](https://memory-pr.vercel.app/#relationship-control), or run it from the repo root after [setup](README.md#setup-and-run). The local replay checks both outcomes without network access, a model, or credentials.
+
+```sh
+python demo/ab/relationship_control.py
+```
+
+## 2. `mempr demo`
 
 Proves git merges a change the graph review blocks. The demo runs in a disposable clone and prints the review exactly as `mempr check` renders it.
 
@@ -16,7 +24,7 @@ WHERE NOT (f)-[:ASSERTED_BY]->(:Agent)
 Result: git would merge this. The graph review blocks it.
 ```
 
-## 2. `mempr search postgres`
+## 3. `mempr search postgres`
 
 Proves connected recall. The restore drill never says postgres, but is returned two hops along `DERIVED_FROM`.
 
@@ -25,7 +33,7 @@ Proves connected recall. The restore drill never says postgres, but is returned 
   follows   payments-api restore-drill = quarterly-pg-restore  (2 hop(s))
 ```
 
-## 3. Inspect the persistent `memory/` store
+## 4. Inspect the persistent `memory/` store
 
 ```bash
 mempr query "MATCH (f:Fact)-[:ABOUT]->(e:Entity) RETURN e.name, f.predicate, f.value LIMIT 3"

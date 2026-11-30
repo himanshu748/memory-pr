@@ -224,6 +224,9 @@ def _child_env() -> dict[str, str]:
     import os
 
     keep = {k: v for k, v in os.environ.items() if k in {"PATH", "HOME", "TMPDIR", "LANG"}}
+    if sys.platform == "linux":
+        # Per-thread glibc arenas can exhaust RLIMIT_AS before Relate maps its query stack.
+        keep["MALLOC_ARENA_MAX"] = "1"
     here = str(Path(__file__).resolve().parent.parent)
     keep["PYTHONPATH"] = os.pathsep.join([here, *sys.path[1:]])
     return keep
