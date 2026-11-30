@@ -4,6 +4,108 @@
 
 The commands and reports below record the results cited in the README.
 
+## Fresh-clone judge path on 30 November 2026
+
+A `git clone --no-local` of `feat/judge-path` at `b16055b` used Python 3.13.15 and Node 24.22.1. After `mempr demo`, the clone was still at the same commit with only `feat/judge-path` as a local branch, no tags and no working-tree changes.
+
+Terminal path:
+
+```bash
+git clone --no-local /Users/himanshujha/.t3/projects/hack16/memory-pr /tmp/mempr-judge-clone-RQT9/repo
+cd /tmp/mempr-judge-clone-RQT9/repo
+git checkout -q feat/judge-path
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -e .
+mempr demo
+```
+
+Output:
+
+````text
+Scenario stale-clone: works from an old clone; git merges cleanly but the graph loses a note. Agent: Re-verified the payments-api database fact and stamped it.
+git: merge is clean
+<!-- mempr-review -->
+## Memory review: blocked (3 problems)
+
+This pull request adds **1 property** and removes **nothing** in the memory graph.
+
+### 1. Both branches changed the same property
+`Fact/payments-api--database--postgres-15`.verified is `by-auditor` on the base branch and `by-demo` in this pull request. Git merges this without a conflict, but the graph can hold only one value.
+
+Rebase and keep one value.
+
+### 2. This merge would silently drop 3 links, 3 properties
+Git reports a clean merge, but these facts exist before the merge and are gone after it, although neither branch removed them:
+- lost `Fact/payments-api--database--postgres-15` -[:ABOUT]-> `Entity/payments-api`
+- lost `Fact/payments-api--database--postgres-15` -[:ASSERTED_BY]-> `Agent/scout`
+- lost `Fact/payments-api--database--postgres-15` -[:SOURCE]-> `Source/demo-project-services-payments-api-service-yaml`
+- lost `Fact/payments-api--database--postgres-15`.predicate = `database`
+- lost `Fact/payments-api--database--postgres-15`.status = `active`
+- lost `Fact/payments-api--database--postgres-15`.value = `postgres-15`
+
+### 3. Broken note `Fact/payments-api--database--postgres-15.md`
+Key `verified` is set twice (lines 3 and 8); Relate reads this note as empty.
+
+### Warnings
+- Fact has no author: Fact/payments-api--database--postgres-15 has no `ASSERTED_BY` link.
+
+<details><summary>Cypher for the rules that fired</summary>
+
+### `unattributed-fact`
+
+```cypher
+MATCH (f:Fact)
+WHERE NOT (f)-[:ASSERTED_BY]->(:Agent)
+RETURN f.name AS fact
+ORDER BY fact
+```
+
+</details>
+
+<details><summary>Graph changes in this pull request</summary>
+
+- added `Fact/payments-api--database--postgres-15`.verified = `by-demo`
+
+</details>
+
+<sub>Checked by mempr with Relate: base `e25b011`, head `4b6876c`, common ancestor `a406ee9`. Each rule is a Cypher query over the merged graph.</sub>
+Temp clone: deleted after the run
+Result: git would merge this. The graph review blocks it.
+````
+
+The two other judge-guide commands also ran in that clone:
+
+```text
+$ mempr search postgres
+2 match(es), 3 connected fact(s) for 'postgres'.
+  match     ledger-worker database = postgres-15  [demo/project/services/ledger-worker/service.yaml]
+  match     payments-api database = postgres-15  [demo/project/services/payments-api/service.yaml]
+  follows   payments-api backup-job = nightly-pg-dump  (1 hop(s))
+  follows   payments-api migration-tool = pg-migrate  (1 hop(s))
+  follows   payments-api restore-drill = quarterly-pg-restore  (2 hop(s))
+The Cypher is in `mempr search --json`.
+
+$ mempr query "MATCH (f:Fact)-[:ABOUT]->(e:Entity) RETURN e.name, f.predicate, f.value LIMIT 3"
+{"e.name": "checkout-web", "f.predicate": "runtime", "f.value": "node-22"}
+{"e.name": "checkout-web", "f.predicate": "port", "f.value": "3000"}
+{"e.name": "checkout-web", "f.predicate": "owner", "f.value": "team-storefront"}
+```
+
+Browser path:
+
+```bash
+BROWSER=true ./quickstart.sh 8991
+```
+
+`curl` returned HTTP 200 for `/` and for `/data/demo.json`; the server was then stopped. Test path in the same clone:
+
+```text
+$ ./test.sh
+JavaScript: tests 34, pass 34, fail 0
+Python: 343 passed in 424.20s (0:07:04)
+```
+
 ## Details behind the README evidence
 
 The paragraphs below are the detailed evidence text formerly inline in the README.
@@ -102,6 +204,8 @@ visible in the first screen, everything else in the second. Screenshot captured
 25 Nov 2026.
 
 ## Test count
+
+On 30 November 2026, the fresh-clone judge-path run passed 343 pytest cases and 34 JavaScript tests. The full output is in the dated entry above.
 
 On 27 Nov 2026, [CI on main at `967fa5c`](https://github.com/himanshu748/memory-pr/actions/runs/45981092956/job/140444877589) reported:
 
