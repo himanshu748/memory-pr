@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+import os
 import shutil
+import subprocess
 
 import pytest
 
@@ -39,6 +41,54 @@ def test_demo_scenario(repo, scenario: str, blocked: bool) -> None:
     assert not result.clone.exists()
     assert "Temp clone: deleted after the run" in result.output
     assert snapshot(repo) == before
+
+
+@pytest.mark.parametrize("scenario", ["stale-clone", "clean"])
+def test_demo_from_shallow_detached_clone_without_identity(
+    repo, tmp_path, monkeypatch, scenario: str
+) -> None:
+    home = tmp_path / "home"
+    home.mkdir()
+    monkeypatch.setenv("HOME", str(home))
+    monkeypatch.setenv("XDG_CONFIG_HOME", str(home / ".config"))
+    monkeypatch.setenv("GIT_CONFIG_GLOBAL", os.devnull)
+    monkeypatch.setenv("GIT_CONFIG_SYSTEM", os.devnull)
+    monkeypatch.setenv("GIT_CONFIG_NOSYSTEM", "1")
+    monkeypatch.setenv("GIT_CONFIG_COUNT", "1")
+    monkeypatch.setenv("GIT_CONFIG_KEY_0", "user.useConfigOnly")
+    monkeypatch.setenv("GIT_CONFIG_VALUE_0", "true")
+    monkeypatch.delenv("EMAIL", raising=False)
+    for name in (
+        "GIT_AUTHOR_NAME",
+        "GIT_AUTHOR_EMAIL",
+        "GIT_COMMITTER_NAME",
+        "GIT_COMMITTER_EMAIL",
+    ):
+        monkeypatch.delenv(name, raising=False)
+
+    shallow = tmp_path / "shallow"
+    subprocess.run(
+        ["git", "clone", "--depth", "1", f"file://{repo.path}", str(shallow)],
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    subprocess.run(
+        ["git", "-C", str(shallow), "checkout", "-q", "--detach", "HEAD"],
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    subprocess.run(
+        ["git", "-C", str(shallow), "branch", "-D", "main"],
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+
+    result = run_demo(shallow, scenario)
+    assert "git: merge is clean" in result.output
+    assert result.merge_clean
 
 
 def test_demo_keep_leaves_clone(repo) -> None:

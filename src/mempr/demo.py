@@ -16,7 +16,8 @@ from .rules import load_rules
 from .scenarios import SCENARIOS, run_scenario
 
 DEMO_AGENT = "demo"
-STALE_SETUP_TAG = "mempr-demo-stale-base"
+BASE_BRANCH = "mempr-demo-base"
+DEMO_IDENTITY = ("memory-pr-demo", "memory-pr-demo@localhost")
 
 
 class DemoError(RuntimeError):
@@ -40,14 +41,16 @@ def _git(repo: Path, *args: str, check: bool = True) -> subprocess.CompletedProc
     return proc
 
 
+def _identity_args() -> list[str]:
+    name, email = DEMO_IDENTITY
+    return ["-c", f"user.name={name}", "-c", f"user.email={email}"]
+
+
 def _commit(repo: Path, message: str) -> None:
     _git(repo, "add", "-A")
     _git(
         repo,
-        "-c",
-        "user.name=memory-pr-demo",
-        "-c",
-        "user.email=memory-pr-demo@localhost",
+        *_identity_args(),
         "commit",
         "-q",
         "--allow-empty",
@@ -57,7 +60,7 @@ def _commit(repo: Path, message: str) -> None:
     )
 
 
-def _prepare_stale_base(repo: Path) -> None:
+def _prepare_stale_base(repo: Path) -> str:
     note = repo / "memory" / "Fact" / f"{fact_name('payments-api', 'database', 'postgres-15')}.md"
     if not note.exists():
         raise DemoError("the stale-clone scenario needs the payments-api Postgres memory note")
@@ -70,9 +73,10 @@ def _prepare_stale_base(repo: Path) -> None:
         raise DemoError("the payments-api Postgres memory note has no value line")
     note.write_text(stripped)
     _commit(repo, "memory: demo base before database verification")
-    _git(repo, "tag", STALE_SETUP_TAG)
+    stale = _git(repo, "rev-parse", "HEAD").stdout.strip()
     note.write_text(canonical)
     _commit(repo, "memory: verify the payments-api database fact")
+    return stale
 
 
 def _clone_repo(source: Path, clone: Path) -> str:
@@ -84,7 +88,7 @@ def _clone_repo(source: Path, clone: Path) -> str:
     if proc.returncode != 0:
         raise DemoError(f"git clone failed: {proc.stderr.strip()}")
     head = _git(source, "rev-parse", "HEAD").stdout.strip()
-    _git(clone, "checkout", "-q", "-B", "main", head)
+    _git(clone, "checkout", "-q", "-B", BASE_BRANCH, head)
     return head
 
 
@@ -98,21 +102,23 @@ def run_demo(source: Path, scenario: str = "stale-clone", keep: bool = False) ->
     kept = keep
     try:
         _clone_repo(source, clone)
+        start = BASE_BRANCH
         if scenario == "stale-clone":
-            _prepare_stale_base(clone)
+            start = _prepare_stale_base(clone)
 
         branch = f"demo/{scenario}"
-        start = STALE_SETUP_TAG if scenario == "stale-clone" else "main"
         _git(clone, "checkout", "-q", "-B", branch, start)
         summary = run_scenario(scenario, clone / "memory", DEMO_AGENT)
         _commit(clone, f"memory: {summary}")
 
-        _git(clone, "checkout", "-q", "main")
-        merge = _git(clone, "merge", "--no-commit", "--no-ff", branch, check=False)
+        _git(clone, "checkout", "-q", BASE_BRANCH)
+        merge = _git(
+            clone, *_identity_args(), "merge", "--no-commit", "--no-ff", branch, check=False
+        )
         merge_clean = merge.returncode == 0
         merge_detail = (merge.stdout + merge.stderr).strip()
 
-        result = review(clone, "main", branch, "memory", load_rules(None))
+        result = review(clone, BASE_BRANCH, branch, "memory", load_rules(None))
         review_text = render(result)
 
         lines = [
