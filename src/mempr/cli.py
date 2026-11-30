@@ -11,6 +11,7 @@ from . import __version__, export, gitutil, memory, search
 from .check import review
 from .report import render
 from .rules import RuleConfigError, load_rules
+from .scenarios import SCENARIOS
 from .vault import open_vault, rows
 
 
@@ -42,6 +43,18 @@ def cmd_check(args: argparse.Namespace) -> int:
     else:
         sys.stdout.write(text)
     return 1 if result.blocked else 0
+
+
+def cmd_demo(args: argparse.Namespace) -> int:
+    from .demo import DemoError, run_demo
+
+    try:
+        result = run_demo(_repo(args), args.scenario, args.keep)
+    except DemoError as err:
+        sys.stderr.write(f"mempr demo: {err}\n")
+        return 2
+    sys.stdout.write(result.output)
+    return 0
 
 
 def cmd_query(args: argparse.Namespace) -> int:
@@ -145,6 +158,11 @@ def build_parser() -> argparse.ArgumentParser:
     check.add_argument("--out", help="write the Markdown comment to this file")
     check.add_argument("--json", help="write the review as JSON to this file")
     check.set_defaults(func=cmd_check)
+
+    demo = sub.add_parser("demo", help="run one scripted memory change in a disposable clone")
+    demo.add_argument("--scenario", default="stale-clone", choices=sorted(SCENARIOS))
+    demo.add_argument("--keep", action="store_true", help="keep the disposable clone")
+    demo.set_defaults(func=cmd_demo)
 
     query = sub.add_parser("query", help="run a Cypher query on the vault")
     query.add_argument("cypher")

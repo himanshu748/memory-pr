@@ -4,6 +4,152 @@
 
 The commands and reports below record the results cited in the README.
 
+## Fresh-clone judge path on 30 November 2026
+
+A `git clone --no-local` of `feat/judge-path` at `b16055b` used Python 3.13.15 and Node 24.22.1. After `mempr demo`, the clone was still at the same commit with only `feat/judge-path` as a local branch, no tags and no working-tree changes.
+
+Terminal path:
+
+```bash
+git clone --no-local /Users/himanshujha/.t3/projects/hack16/memory-pr /tmp/mempr-judge-clone-RQT9/repo
+cd /tmp/mempr-judge-clone-RQT9/repo
+git checkout -q feat/judge-path
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -e .
+mempr demo
+```
+
+Output:
+
+````text
+Scenario stale-clone: works from an old clone; git merges cleanly but the graph loses a note. Agent: Re-verified the payments-api database fact and stamped it.
+git: merge is clean
+<!-- mempr-review -->
+## Memory review: blocked (3 problems)
+
+This pull request adds **1 property** and removes **nothing** in the memory graph.
+
+### 1. Both branches changed the same property
+`Fact/payments-api--database--postgres-15`.verified is `by-auditor` on the base branch and `by-demo` in this pull request. Git merges this without a conflict, but the graph can hold only one value.
+
+Rebase and keep one value.
+
+### 2. This merge would silently drop 3 links, 3 properties
+Git reports a clean merge, but these facts exist before the merge and are gone after it, although neither branch removed them:
+- lost `Fact/payments-api--database--postgres-15` -[:ABOUT]-> `Entity/payments-api`
+- lost `Fact/payments-api--database--postgres-15` -[:ASSERTED_BY]-> `Agent/scout`
+- lost `Fact/payments-api--database--postgres-15` -[:SOURCE]-> `Source/demo-project-services-payments-api-service-yaml`
+- lost `Fact/payments-api--database--postgres-15`.predicate = `database`
+- lost `Fact/payments-api--database--postgres-15`.status = `active`
+- lost `Fact/payments-api--database--postgres-15`.value = `postgres-15`
+
+### 3. Broken note `Fact/payments-api--database--postgres-15.md`
+Key `verified` is set twice (lines 3 and 8); Relate reads this note as empty.
+
+### Warnings
+- Fact has no author: Fact/payments-api--database--postgres-15 has no `ASSERTED_BY` link.
+
+<details><summary>Cypher for the rules that fired</summary>
+
+### `unattributed-fact`
+
+```cypher
+MATCH (f:Fact)
+WHERE NOT (f)-[:ASSERTED_BY]->(:Agent)
+RETURN f.name AS fact
+ORDER BY fact
+```
+
+</details>
+
+<details><summary>Graph changes in this pull request</summary>
+
+- added `Fact/payments-api--database--postgres-15`.verified = `by-demo`
+
+</details>
+
+<sub>Checked by mempr with Relate: base `e25b011`, head `4b6876c`, common ancestor `a406ee9`. Each rule is a Cypher query over the merged graph.</sub>
+Temp clone: deleted after the run
+Result: git would merge this. The graph review blocks it.
+````
+
+The two other judge-guide commands also ran in that clone:
+
+```text
+$ mempr search postgres
+2 match(es), 3 connected fact(s) for 'postgres'.
+  match     ledger-worker database = postgres-15  [demo/project/services/ledger-worker/service.yaml]
+  match     payments-api database = postgres-15  [demo/project/services/payments-api/service.yaml]
+  follows   payments-api backup-job = nightly-pg-dump  (1 hop(s))
+  follows   payments-api migration-tool = pg-migrate  (1 hop(s))
+  follows   payments-api restore-drill = quarterly-pg-restore  (2 hop(s))
+The Cypher is in `mempr search --json`.
+
+$ mempr query "MATCH (f:Fact)-[:ABOUT]->(e:Entity) RETURN e.name, f.predicate, f.value LIMIT 3"
+{"e.name": "checkout-web", "f.predicate": "runtime", "f.value": "node-22"}
+{"e.name": "checkout-web", "f.predicate": "port", "f.value": "3000"}
+{"e.name": "checkout-web", "f.predicate": "owner", "f.value": "team-storefront"}
+```
+
+Browser path:
+
+```bash
+BROWSER=true ./quickstart.sh 8991
+```
+
+`curl` returned HTTP 200 for `/` and for `/data/demo.json`; the server was then stopped. Test path in the same clone:
+
+```text
+$ ./test.sh
+JavaScript: tests 34, pass 34, fail 0
+Python: 343 passed in 424.20s (0:07:04)
+```
+
+## Details behind the README evidence
+
+The paragraphs below are the detailed evidence text formerly inline in the README.
+
+- **Hand off reviewed repository changes.** In the [real-repository demo](https://memory-pr.vercel.app/#real),
+  scan a public repository and apply any replacements. Open **Agent handoff** to copy
+  new facts and graph-linked replacements with their pinned sources. Limited scans and
+  unconfirmed facts stay visible. In a [four-session replication](../demo/ab/browser-handoff-replication.md),
+  each session answered all four directives correctly. The two with reviewed context
+  each opened one primary manifest. The two with source lookup alone each opened four.
+- **One relationship changes recall and review.** The shipped restore drill is
+  two hops from the `postgres` match. Removing only its dependency edge in a
+  disposable copy preserves the keyword hits and removes the drill from
+  connected recall. The same backup retraction is blocked with the edge and
+  passes the default checks without it.
+  [Run both copies in the browser](https://memory-pr.vercel.app/#relationship-control) ·
+  [Replay the CLI experiment](../demo/ab/relationship-control.md).
+- **Agent reads follow the reviewed branch.** With `mcp --read-ref origin/main`,
+  an agent can work in a feature checkout and keep reading reviewed facts. An
+  [end-to-end test](agents.md#read-from-the-reviewed-branch) follows one MCP
+  session from a blocked contradiction through a corrected, merged fact.
+- **[Replay both agent trials in your browser](https://memory-pr.vercel.app/#agent-comparison).**
+  One Devin session ran both arms in sequence. Its [stale-memory proposal](https://github.com/himanshu748/memory-pr-ab-fixture/pull/1)
+  chose `postgres:15`, and its [reviewed-memory proposal](https://github.com/himanshu748/memory-pr-ab-fixture/pull/2) chose `mongo:8`. The first proposal failed graph review for missing provenance
+  and returned HTTP 503 when the app tried to use its PostgreSQL URL. The reviewed
+  proposal passed graph review. In two independent Codex runs, recall differed and
+  both agents chose `mongo:8` after checking the code. Both of those proposals passed
+  a live MongoDB health check in CI.
+  [Devin check transcripts](#real-agent-run-ab) ·
+  [Independent trial and CI runs](#fresh-independent-agent-trial) ·
+  [Paired runtime handoff trial](../demo/ab/runtime-handoff.md)
+- **Separate real-source scan: 50 public repositories.** Across the pinned commits,
+  154 of the 328 facts had changed values in 36 repositories. Reconstructed memory produced
+  154 blocking findings and passed after supersession. **No Git merge baseline
+  was run for this scan.** [Raw scan](https://github.com/himanshu748/memory-pr/blob/0610b9212543fa844a0566507c797d2ba9686f9d/docs/real-repos.json#L2-L14) ·
+  [Replay the archived scan offline](benchmarks.md#measured-on-50-real-repositories).
+
+  | | |
+  | --- | --- |
+  | Repositories read | 50 |
+  | Wrong facts blocked, then 0 once superseded | 154 |
+- **303 pytest cases and 23 standalone JavaScript tests passed** on 27 Nov 2026.
+  See the [test output](#test-count).
+
 ## Independent replay on 29 November 2026
 
 A fresh shallow clone at [`1fc5308`](https://github.com/himanshu748/memory-pr/commit/1fc5308782e1789e8baf971f8e5b1d631fce307a) reproduced three results from the checked-in fixtures. The run used an empty Python 3.12.14 virtual environment, `pip install -e .`, Relate DB 1.4.0 and MCP 1.30.0. Each script created disposable local state.
@@ -58,6 +204,8 @@ visible in the first screen, everything else in the second. Screenshot captured
 25 Nov 2026.
 
 ## Test count
+
+On 30 November 2026, the fresh-clone judge-path run passed 343 pytest cases and 34 JavaScript tests. The full output is in the dated entry above.
 
 On 27 Nov 2026, [CI on main at `967fa5c`](https://github.com/himanshu748/memory-pr/actions/runs/45981092956/job/140444877589) reported:
 

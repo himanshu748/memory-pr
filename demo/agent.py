@@ -1,10 +1,11 @@
-"""Scripted demo agents. They read the generated sample project under demo/project and
-write what they learn into the shared memory through mempr, on a branch, as a pull request.
+"""Scripted agents for the live pull-request demo (see docs/demo.md).
 
-No model is called: the agents are deterministic so that anyone can rerun the demo.
+Each scenario makes one memory edit the way a careless coding agent would. The
+interesting logic lives in mempr.scenarios so `mempr demo` can run it in a disposable
+clone; this module keeps the repository-local branch and pull-request workflow.
 
-  python demo/agent.py seed                       # write the starting memory (used once)
-  python demo/agent.py run --scenario contradiction --push
+  python demo/agent.py seed
+  python demo/agent.py run --scenario contradiction --agent builder --push
 """
 
 from __future__ import annotations
@@ -16,161 +17,50 @@ import sys
 import time
 from pathlib import Path
 
-import yaml
-
-from mempr import memory
-from mempr.memory import fact_name
-
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "src"))
+
+from mempr.scenarios import SCENARIOS, run_scenario  # noqa: E402
+from mempr.scenarios import seed as seed_vault  # noqa: E402
+
 PROJECT = ROOT / "demo" / "project"
 VAULT = ROOT / "memory"
-STALE_BASE = "demo-stale-base"  # tag: an older commit of main, as a stale clone would have
-
-SCENARIOS = {
-    "clean": "learns one new, sourced fact; the check passes",
-    "contradiction": "trusts an outdated design note and contradicts memory",
-    "supersede": "records a database move but forgets the facts derived from the old one",
-    "stale-clone": "works from an old clone; git merges cleanly but the graph loses a note",
-    "unsourced": "writes a fact by hand with no source and a link to a missing note",
-    "hop": "derives a mysql fact, three hops away, from the postgres fact",
-}
+STALE_BASE = "demo-stale-base"
 
 
-def sh(*args: str, check: bool = True) -> str:
+def sh(*args: str) -> str:
     proc = subprocess.run(args, cwd=ROOT, capture_output=True, text=True)
-    if check and proc.returncode != 0:
-        sys.exit(f"$ {' '.join(args)}\n{proc.stdout}{proc.stderr}")
+    if proc.returncode != 0:
+        sys.exit(f"{' '.join(args)} failed:\n{proc.stderr}")
     return proc.stdout.strip()
 
 
-def learn_service(path: Path, agent: str) -> None:
-    spec = yaml.safe_load(path.read_text())
-    source = path.relative_to(ROOT).as_posix()
-    entity = spec["name"]
-    for predicate, value in spec["facts"].items():
-        memory.add_fact(
-            VAULT, entity=entity, predicate=predicate, value=str(value), agent=agent, source=source
-        )
-    values = {**spec["facts"]}
-    for item in spec.get("derived", []):
-        values[item["predicate"]] = item["value"]
-        memory.add_fact(
-            VAULT,
-            entity=entity,
-            predicate=item["predicate"],
-            value=item["value"],
-            agent=agent,
-            source=source,
-            derived_from=[fact_name(entity, p, str(values[p])) for p in item["from"]],
-        )
-
-
 def seed() -> None:
-    for path in sorted(PROJECT.glob("services/*/service.yaml")):
-        learn_service(path, "scout")
-    memory_many = VAULT / "Predicate"
-    memory_many.mkdir(exist_ok=True)
-    (memory_many / "owner.md").write_text(
-        "---\ntype: Predicate\nname: owner\ncardinality: many\n---\n"
-    )
+    seed_vault(ROOT, VAULT)
 
 
 def scenario_clean(agent: str) -> str:
-    memory.add_fact(
-        VAULT,
-        entity="checkout-web",
-        predicate="calls",
-        value="payments-api",
-        agent=agent,
-        source="demo/project/services/checkout-web/service.yaml",
-        statement="checkout-web calls payments-api to take payments.",
-    )
-    return "Learned that checkout-web calls payments-api."
+    return run_scenario("clean", VAULT, agent)
 
 
 def scenario_contradiction(agent: str) -> str:
-    memory.add_fact(
-        VAULT,
-        entity="payments-api",
-        predicate="database",
-        value="mysql-8",
-        agent=agent,
-        source="demo/project/docs/legacy/payments-api.md",
-        statement="payments-api keeps its data in MySQL 8.",
-    )
-    return "Read the payments-api design note and recorded its database."
+    return run_scenario("contradiction", VAULT, agent)
 
 
 def scenario_supersede(agent: str) -> str:
-    memory.add_fact(
-        VAULT,
-        entity="payments-api",
-        predicate="database",
-        value="cockroachdb-24",
-        agent=agent,
-        source="demo/project/docs/migration-2026.md",
-        statement="payments-api moves to CockroachDB 24.",
-        supersedes=[fact_name("payments-api", "database", "postgres-15")],
-    )
-    return "Recorded that payments-api moves to CockroachDB, replacing the Postgres fact."
+    return run_scenario("supersede", VAULT, agent)
 
 
 def scenario_stale_clone(agent: str) -> str:
-    note = VAULT / "Fact" / f"{fact_name('payments-api', 'database', 'postgres-15')}.md"
-    text = note.read_text()
-    note.write_text(text.replace("type: Fact\n", f"type: Fact\nverified: by-{agent}\n", 1))
-    return "Re-verified the payments-api database fact and stamped it."
-
-
-def scenario_hop(agent: str) -> str:
-    """A note about a different entity, derived three hops from a fact it contradicts.
-
-    Git merges the three new notes cleanly. They do not give one entity two values, so
-    the direct contradiction rule does not fire. The path does.
-    """
-    root = fact_name("payments-api", "database", "postgres-15")
-    cadence = fact_name("backup-policy", "cadence", "nightly")
-    window = fact_name("backup-policy", "window", "sunday")
-    memory.add_fact(
-        VAULT,
-        entity="backup-policy",
-        predicate="cadence",
-        value="nightly",
-        agent=agent,
-        source="demo/project/services/payments-api/service.yaml",
-        derived_from=[root],
-    )
-    memory.add_fact(
-        VAULT,
-        entity="backup-policy",
-        predicate="window",
-        value="sunday",
-        agent=agent,
-        source="demo/project/services/payments-api/service.yaml",
-        derived_from=[cadence],
-    )
-    memory.add_fact(
-        VAULT,
-        entity="backup-policy",
-        predicate="database",
-        value="mysql-8",
-        agent=agent,
-        source="demo/project/docs/legacy/payments-api.md",
-        statement="backup-policy database: mysql-8, derived from the payments-api database.",
-        derived_from=[window],
-        preserve_value=True,
-    )
-    return "Derived a mysql database for backup-policy from the postgres fact, three hops away."
+    return run_scenario("stale-clone", VAULT, agent)
 
 
 def scenario_unsourced(agent: str) -> str:
-    name = fact_name("ledger-worker", "retries", "5")
-    (VAULT / "Fact" / f"{name}.md").write_text(
-        f'---\ntype: Fact\nname: {name}\npredicate: retries\nstatus: active\nvalue: "5"\n'
-        f'ABOUT:\n  - "[[Entity/ledger-worker]]"\nASSERTED_BY:\n  - "[[Agent/{agent}]]"\n'
-        'SOURCE:\n  - "[[Source/a-chat-i-half-remember]]"\n---\n\nledger-worker retries 5 times.\n'
-    )
-    return "Wrote down the ledger-worker retry count from memory."
+    return run_scenario("unsourced", VAULT, agent)
+
+
+def scenario_hop(agent: str) -> str:
+    return run_scenario("hop", VAULT, agent)
 
 
 def run(scenario: str, agent: str, push: bool, base: str) -> None:
