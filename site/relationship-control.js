@@ -53,8 +53,35 @@ export function runRelationshipControl({ graph, rules, run, loadDb, linked, reti
   }
 }
 
-/** Share the actual results, including the witness and both keyword rows. */
-export function relationshipReceipt(linked, detached, retired) {
+export function relationshipObservations(common) {
+  return {
+    linked: runRelationshipControl({ ...common, linked: true }),
+    detached: runRelationshipControl({ ...common, linked: false }),
+    retired: runRelationshipControl({ ...common, linked: true, retireDrill: true }),
+  };
+}
+
+export function relationshipFixture(graph, hits) {
+  const ids = new Set([BACKUP, RESTORE, ...hits.map(({ fact }) => fact)].map((id) => 'Fact/' + id));
+  let size;
+  do {
+    size = ids.size;
+    for (const { source, target } of graph.rels) {
+      if (ids.has(source)) ids.add(target);
+    }
+  } while (ids.size !== size);
+  return {
+    nodes: graph.nodes.filter(({ id }) => ids.has(id)).map(({ id, label, props, stub }) =>
+      ({ id, label, props, ...(stub ? { stub: true } : {}) })),
+    rels: graph.rels.filter(({ source, target }) => ids.has(source) && ids.has(target)),
+  };
+}
+
+export function relationshipReceipt(common, observations) {
+  const fixture = relationshipFixture(common.graph, observations.linked.keywordHits);
+  if (JSON.stringify(relationshipObservations({ ...common, graph: fixture })) !== JSON.stringify(observations)) {
+    throw new Error('The reduced fixture did not reproduce the full-vault observations.');
+  }
   return {
     experiment: 'Same backup retraction; remove only the restore dependency.',
     removedRelationship: {
@@ -64,8 +91,7 @@ export function relationshipReceipt(linked, detached, retired) {
     },
     proposal: { fact: BACKUP, from: 'active', to: 'retracted' },
     additionalRetirement: { fact: RESTORE, from: 'active', to: 'retracted' },
-    linked,
-    detached,
-    retired,
+    fixture,
+    ...observations,
   };
 }
