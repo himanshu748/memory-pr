@@ -283,7 +283,7 @@ def build_server(cfg: Settings) -> FastMCP:
     @server.tool()
     def recall(entity: str, ref: str | None = None) -> dict[str, Any]:
         """Current facts about one entity (a service, a tool, a person), each with the
-        sources and agents behind it. Retracted and replaced facts are left out.
+        source URLs, source IDs and agents behind it. Retracted and replaced facts are left out.
 
         `ref` overrides the server's default with a git revision such as `origin/main`.
         """
@@ -301,7 +301,8 @@ def build_server(cfg: Settings) -> FastMCP:
             }
         lines = [
             f"{entity} {f['predicate']} = {f['value']} "
-            f"[source: {', '.join(f['sources']) or 'none'}; by {', '.join(f['agents']) or '?'}]"
+            f"[source: {', '.join(f['source_urls'] or f['sources']) or 'none'}; "
+            f"by {', '.join(f['agents']) or '?'}]"
             for f in facts
         ]
         return {"entity": entity, "known": True, "facts": facts, "answer": "\n".join(lines)}

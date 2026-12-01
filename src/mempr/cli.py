@@ -82,7 +82,7 @@ def cmd_recall(args: argparse.Namespace) -> int:
         print(f"No facts about {args.entity}. Do not guess: check the source and add one.")
         return 0
     for f in facts:
-        sources = ", ".join(f["sources"]) or "no source"
+        sources = ", ".join(f["source_urls"] or f["sources"]) or "no source"
         agents = ", ".join(f["agents"]) or "unknown"
         print(f"{args.entity} {f['predicate']} = {f['value']}  [{sources}; by {agents}]")
     return 0

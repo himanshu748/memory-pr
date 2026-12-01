@@ -47,7 +47,9 @@ WHERE f.status = 'active'
 OPTIONAL MATCH (f)-[:SOURCE]->(s:Source)
 OPTIONAL MATCH (f)-[:ASSERTED_BY]->(a:Agent)
 RETURN f.name AS fact, f.predicate AS predicate, f.value AS value, f.body AS statement,
-       collect(DISTINCT s.name) AS sources, collect(DISTINCT a.name) AS agents
+       collect(DISTINCT s.name) AS sources,
+       collect(DISTINCT CASE WHEN s.uri <> '' THEN s.uri END) AS source_urls,
+       collect(DISTINCT a.name) AS agents
 ORDER BY predicate, value
 """
 

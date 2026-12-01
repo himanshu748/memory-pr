@@ -99,7 +99,7 @@ def recall_for_edit(vault: Path, payload: dict[str, Any]) -> dict[str, Any] | No
     lines = []
     for entity in hits:
         for f in memory.recall(vault, entity):
-            sources = ", ".join(f["sources"]) or "no source"
+            sources = ", ".join(f["source_urls"] or f["sources"]) or "no source"
             lines.append(f"- {entity} {f['predicate']} = {f['value']} [{sources}]")
     if not lines:
         return None

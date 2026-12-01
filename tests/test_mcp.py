@@ -99,8 +99,9 @@ def test_recall_returns_current_facts_with_sources(agent, repo):
     facts = {f["predicate"]: f for f in out["facts"]}
     assert facts["database"]["value"] == "postgres-15"
     assert facts["database"]["sources"] == ["docs-payments-api-md"]
+    assert facts["database"]["source_urls"] == ["docs/payments-api.md"]
     assert facts["database"]["agents"] == ["scout"]
-    assert "payments-api database = postgres-15 [source: docs-payments-api-md" in out["answer"]
+    assert "payments-api database = postgres-15 [source: docs/payments-api.md" in out["answer"]
     assert state(repo) == before  # reading leaves no Relate files behind
 
 
@@ -265,6 +266,8 @@ def test_reviewed_ref_controls_agent_reads_through_a_merge(agent, repo):
         current = await read(session, "recall", entity=entity)
         assert databases(current) == {"mysql-8"}
         assert current["facts"][0]["sources"] == ["docs-migration-md"]
+        assert current["facts"][0]["source_urls"] == ["docs/migration.md"]
+        assert "docs/migration.md" in current["answer"]
         assert (await read(session, "query", cypher=cypher))["rows"] == [{"value": "mysql-8"}]
 
     reviewed.session(through_merge)

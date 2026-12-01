@@ -15,6 +15,7 @@ def test_recall_returns_current_facts_with_sources(repo):
         ("migration-tool", "pg-migrate"),
     }
     assert all(f["sources"] == ["docs-payments-api-md"] for f in facts)
+    assert all(f["source_urls"] == ["docs/payments-api.md"] for f in facts)
 
 
 def test_recall_hides_superseded_and_retracted_facts(repo):
@@ -31,6 +32,20 @@ def test_recall_of_unknown_entity_is_empty_and_writes_nothing(repo, capsys):
     assert main(["--repo", str(repo.path), "recall", "nope"]) == 0
     assert "Do not guess" in capsys.readouterr().out
     assert repo.git("status", "--porcelain") == before
+
+
+def test_recall_preserves_exact_url_of_current_source(repo):
+    url = "https://example.com/Releases/v2?asset=README.md#Python"
+    repo.add(
+        "payments-api",
+        "database",
+        "mysql-8",
+        source=url,
+        supersedes=["payments-api--database--postgres-15"],
+    )
+    current = next(f for f in recall(repo.vault, "payments-api") if f["predicate"] == "database")
+    assert current["source_urls"] == [url]
+    assert current["sources"] == [memory.slug(url)]
 
 
 def test_retract_unknown_fact_fails(repo):
