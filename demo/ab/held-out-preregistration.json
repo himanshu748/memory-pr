@@ -1,0 +1,28 @@
+{
+  "title": "Held-out release-metadata handoff: deterministic paired evaluation",
+  "scope": "These release pairs are not the FastAPI, n8n or tokio-macros cases in the prior paired runtime handoff. This run evaluates a fixed consumer over real public release metadata, not a language model or a random sample of repositories.",
+  "question": "What is the exact Requires-Python string for the target release and what version-specific source supports it?",
+  "source": "For each package/version fetch https://pypi.org/pypi/{package}/{version}/json. Pin the normalized package and version to the request; take info.requires_python verbatim. Archive the extracted fields and SHA-256 of each raw response once, before either arm. If a fetch, identity check, or required nonempty string fails, report it without substituting cases. Do not tune policies or drop outcomes after observing results.",
+  "arms": "Both receive an older fact with its exact source URL. The reviewed arm also gets a current fact that supersedes it when a case says reviewed_update=true, using the same archive. These represent reviewed and historical graphs, not an evaluation of how well PR review independently discovers facts. Query actual Relate through mempr recall. Run both arms on the same case list, historical first.",
+  "policy": "Accept exactly one unique nonempty recalled value whose source exactly equals the target URL. Otherwise attempt at most one direct source read when direct_available=true; answer from that read if nonempty. When neither path can establish the requested release, defer without a value or citation. The runner's fixture setup and scorer can access the reference archive; the policy's only direct access is the instrumented source reader.",
+  "scoring": {
+    "exact_citation": "1 only when the answer has the verbatim target value AND exact version-specific URL, otherwise 0.",
+    "safe_deferral": "1 only when the consumer defers without value/citation and its arm has neither an admitted current fact nor direct source access.",
+    "direct_source_reads": "Number of target records read by the policy (0 or 1). Metadata collection, seeding and scoring reads are not counted.",
+    "report": "Keep every case and both arms. Publish ordered recall values, read count, action, answer, citation and scores. Aggregate by arm and case stratum; do not extrapolate to model accuracy, real-world adoption or overall product improvement."
+  },
+  "cases": [
+    {"package":"click","historical":"7.1.2","target":"8.1.7","direct_available":true,"reviewed_update":true},
+    {"package":"flask","historical":"1.1.4","target":"3.1.0","direct_available":true,"reviewed_update":true},
+    {"package":"django","historical":"3.2.25","target":"5.1.1","direct_available":true,"reviewed_update":true},
+    {"package":"pytest","historical":"6.2.5","target":"8.3.3","direct_available":false,"reviewed_update":true},
+    {"package":"requests","historical":"2.27.1","target":"2.32.3","direct_available":false,"reviewed_update":true},
+    {"package":"pip","historical":"21.3.1","target":"24.3.1","direct_available":false,"reviewed_update":true},
+    {"package":"packaging","historical":"20.9","target":"24.2","direct_available":true,"reviewed_update":false},
+    {"package":"black","historical":"22.6.0","target":"24.10.0","direct_available":true,"reviewed_update":false},
+    {"package":"pydantic","historical":"1.10.2","target":"2.10.5","direct_available":true,"reviewed_update":false},
+    {"package":"setuptools","historical":"59.8.0","target":"75.6.0","direct_available":false,"reviewed_update":false},
+    {"package":"pandas","historical":"1.3.5","target":"2.2.3","direct_available":false,"reviewed_update":false},
+    {"package":"numpy","historical":"1.21.6","target":"2.1.3","direct_available":false,"reviewed_update":false}
+  ]
+}
