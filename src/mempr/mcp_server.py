@@ -310,7 +310,13 @@ def build_server(cfg: Settings) -> FastMCP:
             f"by {', '.join(f['agents']) or '?'}]"
             for f in facts
         ]
-        return {"entity": entity, "known": True, "facts": facts, "answer": "\n".join(lines), **provenance}
+        return {
+            "entity": entity,
+            "known": True,
+            "facts": facts,
+            "answer": "\n".join(lines),
+            **provenance,
+        }
 
     @server.tool()
     def search(text: str, ref: str | None = None) -> dict[str, Any]:
