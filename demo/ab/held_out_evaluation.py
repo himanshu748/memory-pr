@@ -40,12 +40,12 @@ def collect(cases):
     return records
 
 
-def consume(facts, target_url, read_source):
+def consume(facts, target_url, read_source, source_field="sources"):
     values = sorted(
         {
             fact["value"]
             for fact in facts
-            if fact["predicate"] == PREDICATE and fact["value"] and target_url in fact["sources"]
+            if fact["predicate"] == PREDICATE and fact["value"] and target_url in fact[source_field]
         }
     )
     if len(values) == 1:
@@ -56,7 +56,7 @@ def consume(facts, target_url, read_source):
     return "defer", None, None
 
 
-def run(cases, records):
+def run(cases, records, source_field="sources"):
     by_version = {(r["package"], r["version"]): r for r in records}
     outcomes = []
     with tempfile.TemporaryDirectory(prefix="mempr-held-out-") as tmp:
@@ -88,6 +88,10 @@ def run(cases, records):
                         supersedes=[old_id],
                     )
                 facts = recall(vault, name)
+                if source_field == "sources":
+                    facts = [
+                        {k: v for k, v in fact.items() if k != "source_urls"} for fact in facts
+                    ]
                 reads = []
 
                 def read_target(eligible=eligible, reads=reads, url=url, target=target):
@@ -96,7 +100,7 @@ def run(cases, records):
                     reads.append(url)
                     return target["requires_python"]
 
-                action, answer, citation = consume(facts, url, read_target)
+                action, answer, citation = consume(facts, url, read_target, source_field)
                 outcomes.append(
                     {
                         **case,
@@ -131,11 +135,13 @@ def summarize(outcomes):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--round", type=int, choices=(1, 2), default=1)
     parser.add_argument("--archive", type=Path, required=True)
     parser.add_argument("--collect", action="store_true", help="Archive metadata before pairing")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    cases = json.loads(PLAN.read_text())["cases"]
+    plan = PLAN if args.round == 1 else HERE / "held-out-round-2-preregistration.json"
+    cases = json.loads(plan.read_text())["cases"]
     if args.collect:
         archive = collect(cases)
         with args.archive.open("x") as handle:
@@ -143,7 +149,7 @@ def main():
             handle.write("\n")
     else:
         archive = json.loads(args.archive.read_text())
-    outcomes = run(cases, archive)
+    outcomes = run(cases, archive, "sources" if args.round == 1 else "source_urls")
     totals = summarize(outcomes)
     with args.output.open("x") as handle:
         json.dump({"totals": totals, "outcomes": outcomes}, handle, indent=2)
