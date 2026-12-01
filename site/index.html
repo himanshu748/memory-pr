@@ -32,14 +32,14 @@
     A diff cannot see a dropped link, a fact attached to nothing, or a contradiction six hops back.
     memory-pr reviews the pull request in Cypher and blocks it.</p>
   <div class="cta">
-    <a class="btn primary" href="#relationship-control">Run the one-edge proof <span aria-hidden="true">↓</span></a>
+    <a class="btn primary" href="#walkthrough">Start the 60-second judge walkthrough <span aria-hidden="true">↓</span></a>
     <a class="btn" href="https://github.com/himanshu748/memory-pr/pull/60">Inspect the blocked PR <span aria-hidden="true">↗</span></a>
   </div>
   <p class="hero-note">Real Relate in your browser. No account, model, or API key. <a href="https://youtu.be/z1qjJQhkVJ0">Watch the demo</a></p>
   <div class="baseline-proof">
-    <p class="eyebrow">Generated-PR simulation · not an agent trial</p>
-    <p><strong>21 → 1 wrong facts left active.</strong> Git alone → Git + Memory PR.</p>
-    <p class="baseline-scope">Final-state totals across five seeds, with 300 generated PR attempts per arm and actual local Git merges. Not per-PR accuracy. <a href="https://github.com/himanshu748/memory-pr/blob/0610b9212543fa844a0566507c797d2ba9686f9d/docs/benchmark.json#L1-L40">Read the raw comparison</a>.</p>
+    <p class="eyebrow">Held-out citation replay · not an agent trial</p>
+    <p><strong>Round 1: 6 → 6 exact citations. Round 2: 6 → 9.</strong> Historical → reviewed memory, out of 12 cases per arm.</p>
+    <p class="baseline-scope"><a href="#held-out-eval">See both rounds and the raw case records</a>.</p>
   </div>
 </div>
 <a class="proof" href="#explorer" data-open="auditor-stale-clone" aria-label="Open the blocked pull request in the explorer">
@@ -80,9 +80,33 @@
 
 <section class="walkthrough" id="walkthrough" aria-labelledby="walkthrough-title" tabindex="-1">
   <div class="guide-head">
-    <div><p class="eyebrow">Start here</p><h2 id="walkthrough-title">Don’t take the graph’s word for it.</h2></div>
-    <p>Inspect a failure. Repair a change. Remove one edge.<br>Three ways to see what the review actually knows.</p>
+    <div><p class="eyebrow">Judge walkthrough · 60 seconds</p><h2 id="walkthrough-title">Try a clean merge the graph rejects.</h2></div>
+    <p>Check Git, then check the graph, then replay the repair. The held-out results below show what changed in the citation test—and what didn’t.</p>
   </div>
+  <section class="history-challenge pane" aria-labelledby="history-challenge-title" id="history-challenge" hidden>
+    <h3 id="history-challenge-title">Can this database migration merge?</h3>
+    <p>Compare Git and Relate on the same proposal, then replay a repair. No changes are applied to your repository.</p>
+    <div class="agent-run-actions" id="history-challenge-actions"></div>
+    <div id="history-challenge-result" aria-live="polite"></div>
+  </section>
+  <section id="held-out-eval" class="held-out-eval" aria-labelledby="held-out-title">
+    <h3 id="held-out-title">Held-out citations: one null round, one improvement</h3>
+    <p>Historical → reviewed memory, 12 cases per arm in each round.</p>
+    <dl>
+      <div data-round="1">
+        <dt>Round 1 · source IDs</dt>
+        <dd><span data-score="exact_citation">6 → 6</span> exact citations · <span data-score="direct_source_reads">6 → 6</span> direct reads.
+          <a href="https://github.com/himanshu748/memory-pr/blob/5afa7ad1ab4c2600d06ef3096a555de864f56165/demo/ab/held-out-results.json">Round 1 raw cases</a></dd>
+      </div>
+      <div data-round="2">
+        <dt>Round 2 · exact source URLs</dt>
+        <dd><span data-score="exact_citation">6 → 9</span> exact citations · <span data-score="direct_source_reads">6 → 3</span> direct reads.
+          <a href="https://github.com/himanshu748/memory-pr/blob/5afa7ad1ab4c2600d06ef3096a555de864f56165/demo/ab/held-out-round-2-results.json">Round 2 raw cases</a></dd>
+      </div>
+    </dl>
+    <p>Deterministic citation-policy replays with seeded updates and controlled source access, not agent trials. The rounds used different packages; compare arms within each round.
+      <a href="https://github.com/himanshu748/memory-pr/blob/5afa7ad1ab4c2600d06ef3096a555de864f56165/demo/ab/held-out-round-2.md">Read the method and limits</a>.</p>
+  </section>
   <ol class="guide-steps">
     <li>
       <span class="step-number" aria-hidden="true">01 / Inspect</span>
@@ -112,12 +136,6 @@
     <h2 id="history-title">Follow a fact through Git.</h2>
     <p>Step through the bundled demo’s baseline and agent proposals. Each snapshot comes from Relate reading that exact Git tree. Proposals are on separate branches, not a single merged timeline.</p>
   </div>
-  <section class="history-challenge pane" aria-labelledby="history-challenge-title" id="history-challenge" hidden>
-    <h3 id="history-challenge-title">Can this database migration merge?</h3>
-    <p>Compare Git and Relate on the same proposal, then replay a repair. No changes are applied to your repository.</p>
-    <div class="agent-run-actions" id="history-challenge-actions"></div>
-    <div id="history-challenge-result" aria-live="polite"></div>
-  </section>
   <div class="history-controls">
     <button type="button" id="history-prev" disabled>Previous</button>
     <label>Demo commit <select id="history-rev" disabled></select></label>

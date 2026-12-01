@@ -1,5 +1,10 @@
 # Judge guide
 
+## First 60 seconds
+
+1. **0–35 seconds:** Open the [merge challenge](https://memory-pr.vercel.app/#walkthrough). Select **Check Git merge**, **Check the graph**, then **Replay the repair**. Git finds no text conflict; Relate blocks the proposed migration until the outdated procedures are retired while keeping their historical edges.
+2. **35–60 seconds:** Read the two held-out rows below the challenge. Round 1’s reviewed arm had **6/12 exact citations and 6 direct reads**, matching the historical arm. In round 2, reviewed memory had **9/12 exact citations and 3 direct reads** versus historical memory’s **6/12 and 6**. [Round 1 raw results](demo/ab/held-out-results.json) · [Round 2 raw results](demo/ab/held-out-round-2-results.json). These were seeded deterministic replays, not agent trials; compare arms within each round, not packages across rounds.
+
 ## 1. One edge changes recall and review
 
 Both sample vaults return the same two `postgres` keyword matches. With the restore drill's `DERIVED_FROM` edge to the nightly backup, Relate finds the drill two hops away and blocks the backup retraction. Remove only that edge: the drill drops out of connected recall, and the same retraction passes the default review.
