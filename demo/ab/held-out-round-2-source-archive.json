@@ -1,0 +1,170 @@
+[
+  {
+    "package": "sqlalchemy",
+    "version": "1.3.24",
+    "url": "https://pypi.org/pypi/sqlalchemy/1.3.24/json",
+    "requires_python": ">=2.7, !=3.0.*, !=3.1.*, !=3.2.*, !=3.3.*",
+    "response_sha256": "86332f0b199bdac1414e9def92dfa89e5b3709123a11002ac078c82dd889c201"
+  },
+  {
+    "package": "sqlalchemy",
+    "version": "2.0.36",
+    "url": "https://pypi.org/pypi/sqlalchemy/2.0.36/json",
+    "requires_python": ">=3.7",
+    "response_sha256": "6ead52eebe7325b70c89dfd9792dd32386d7eb401cc8969d70c1a6bd25f74290"
+  },
+  {
+    "package": "attrs",
+    "version": "19.3.0",
+    "url": "https://pypi.org/pypi/attrs/19.3.0/json",
+    "requires_python": ">=2.7, !=3.0.*, !=3.1.*, !=3.2.*, !=3.3.*",
+    "response_sha256": "707214d9ddadca669281723460d2fd1b7b92d360145f3c2eb0af1e171d342d4c"
+  },
+  {
+    "package": "attrs",
+    "version": "24.2.0",
+    "url": "https://pypi.org/pypi/attrs/24.2.0/json",
+    "requires_python": ">=3.7",
+    "response_sha256": "15e4d61a4c03f001930f204aa63802462e93d0715a13ecfcdc9634b8eac05b55"
+  },
+  {
+    "package": "jinja2",
+    "version": "2.11.3",
+    "url": "https://pypi.org/pypi/jinja2/2.11.3/json",
+    "requires_python": ">=2.7, !=3.0.*, !=3.1.*, !=3.2.*, !=3.3.*, !=3.4.*",
+    "response_sha256": "c41bf3c6556d9b3a2113338f2f08becba24c498f5aa2f291084e104e2404b74f"
+  },
+  {
+    "package": "jinja2",
+    "version": "3.1.4",
+    "url": "https://pypi.org/pypi/jinja2/3.1.4/json",
+    "requires_python": ">=3.7",
+    "response_sha256": "384f9c736c4bf698574fa3af575430ed34253afd53ac58d7bddf8070076527e1"
+  },
+  {
+    "package": "sphinx",
+    "version": "3.5.4",
+    "url": "https://pypi.org/pypi/sphinx/3.5.4/json",
+    "requires_python": ">=3.5",
+    "response_sha256": "f25b24884fe8b3b97f64042c8106a19c85711a10b66e4130ae60fba39960130e"
+  },
+  {
+    "package": "sphinx",
+    "version": "8.1.3",
+    "url": "https://pypi.org/pypi/sphinx/8.1.3/json",
+    "requires_python": ">=3.10",
+    "response_sha256": "b346d051e0771f5bcd5c97c1ed685a4520009a489844c3170a18a27f6fc9feec"
+  },
+  {
+    "package": "urllib3",
+    "version": "1.26.18",
+    "url": "https://pypi.org/pypi/urllib3/1.26.18/json",
+    "requires_python": ">=2.7, !=3.0.*, !=3.1.*, !=3.2.*, !=3.3.*, !=3.4.*, !=3.5.*",
+    "response_sha256": "b58da0b164f59fd0c71553c4453e53cdb15238cd46aaa834b7cc5436b72f10bc"
+  },
+  {
+    "package": "urllib3",
+    "version": "2.2.3",
+    "url": "https://pypi.org/pypi/urllib3/2.2.3/json",
+    "requires_python": ">=3.8",
+    "response_sha256": "3d03c22eec5a9abf33603c8c654e81e2cf8a810b30717a3e5fa80282cb9f33d0"
+  },
+  {
+    "package": "werkzeug",
+    "version": "1.0.1",
+    "url": "https://pypi.org/pypi/werkzeug/1.0.1/json",
+    "requires_python": ">=2.7, !=3.0.*, !=3.1.*, !=3.2.*, !=3.3.*, !=3.4.*",
+    "response_sha256": "ca992d66c43d965b57a28a9ffc2afbbaf8df8f91c9e82e32557489567f0d0b1f"
+  },
+  {
+    "package": "werkzeug",
+    "version": "3.1.3",
+    "url": "https://pypi.org/pypi/werkzeug/3.1.3/json",
+    "requires_python": ">=3.9",
+    "response_sha256": "14436dad53a6c3a3b6de2c1c54f080d6c482ea267ebd48262b7307ab6de6c179"
+  },
+  {
+    "package": "httpx",
+    "version": "0.18.2",
+    "url": "https://pypi.org/pypi/httpx/0.18.2/json",
+    "requires_python": ">=3.6",
+    "response_sha256": "5c7dea712c14fc07db0e877bea75a455c959fe0a867f0faea4e8ce5a58beff65"
+  },
+  {
+    "package": "httpx",
+    "version": "0.28.1",
+    "url": "https://pypi.org/pypi/httpx/0.28.1/json",
+    "requires_python": ">=3.8",
+    "response_sha256": "d0094038aa98955687867227cf32fc640f2ea0644a505d7741a1e1b77b751038"
+  },
+  {
+    "package": "rich",
+    "version": "10.16.2",
+    "url": "https://pypi.org/pypi/rich/10.16.2/json",
+    "requires_python": ">=3.6.2,<4.0.0",
+    "response_sha256": "610c3cd4f45968e9d87bf44d441b5b53eebc3f729e93109ac8e70a5635cde685"
+  },
+  {
+    "package": "rich",
+    "version": "13.9.4",
+    "url": "https://pypi.org/pypi/rich/13.9.4/json",
+    "requires_python": ">=3.8.0",
+    "response_sha256": "cd453fdf803d9549a2d1fa973fa397dfc1d1918fdc07a7218762a7a00c469d92"
+  },
+  {
+    "package": "typer",
+    "version": "0.4.2",
+    "url": "https://pypi.org/pypi/typer/0.4.2/json",
+    "requires_python": ">=3.6",
+    "response_sha256": "392dafca8ac7728682e8feab9ed14b864518b26ca9e1e7b76c8b2cb90b94caa7"
+  },
+  {
+    "package": "typer",
+    "version": "0.15.1",
+    "url": "https://pypi.org/pypi/typer/0.15.1/json",
+    "requires_python": ">=3.7",
+    "response_sha256": "ed564a7d17f56190a2e3d7da746a1d0475950c84151ab3ccc2c124c3acdd11f7"
+  },
+  {
+    "package": "mypy",
+    "version": "0.910",
+    "url": "https://pypi.org/pypi/mypy/0.910/json",
+    "requires_python": ">=3.5",
+    "response_sha256": "c426dff758fef28038abf00301501ce39f41730fc023771047989cb3c596cbdb"
+  },
+  {
+    "package": "mypy",
+    "version": "1.13.0",
+    "url": "https://pypi.org/pypi/mypy/1.13.0/json",
+    "requires_python": ">=3.8",
+    "response_sha256": "ccddf25c9acd8896740d791d49941e3ad62b873c2b94ba47ef82a8a851b6f9eb"
+  },
+  {
+    "package": "isort",
+    "version": "5.9.3",
+    "url": "https://pypi.org/pypi/isort/5.9.3/json",
+    "requires_python": ">=3.6.1,<4.0",
+    "response_sha256": "9ee4315acae24539aa32edad847aaa702b2c9d7e61d8ab3f0d7b417015f81e88"
+  },
+  {
+    "package": "isort",
+    "version": "5.13.2",
+    "url": "https://pypi.org/pypi/isort/5.13.2/json",
+    "requires_python": ">=3.8.0",
+    "response_sha256": "77df9721e65b84136b734ae953a416fcddf305c6664be169dba51c0128112730"
+  },
+  {
+    "package": "boto3",
+    "version": "1.20.54",
+    "url": "https://pypi.org/pypi/boto3/1.20.54/json",
+    "requires_python": ">= 3.6",
+    "response_sha256": "5742e6ce0be3e0343ab99651f4a4e2a2fae6f92f31d5072a8ca137f558a8ccd9"
+  },
+  {
+    "package": "boto3",
+    "version": "1.35.90",
+    "url": "https://pypi.org/pypi/boto3/1.35.90/json",
+    "requires_python": ">=3.8",
+    "response_sha256": "766dc27e337a2f1edc6035c181acdfa8c31d1d8d7f87f3ee62bb6d41745b865e"
+  }
+]
