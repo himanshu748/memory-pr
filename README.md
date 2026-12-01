@@ -92,6 +92,11 @@ Prerequisites: Python 3.10+ and git. Node.js 22+ is needed only for the JavaScri
 
 2. **Explore the graph in the browser.**
 
+   [Commit explorer](https://memory-pr.vercel.app/#history) lets you step
+   through eight Relate snapshots from the demo's Git history. Start with
+   the CockroachDB proposal and compare the replacement fact's source with
+   the stale derivations flagged by the proposed-merge review.
+
    ```bash
    ./quickstart.sh
    ```
