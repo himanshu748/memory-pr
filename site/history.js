@@ -1,3 +1,5 @@
+import { witnessColumns } from './witness.js';
+
 const $ = (id) => document.getElementById(`history-${id}`);
 const rev = $('rev');
 const fact = $('fact');
@@ -160,7 +162,15 @@ function installChallenge(challenge, proposal, showCommit) {
     query.open = true;
     query.append(text('summary', `Exact Cypher witness · ${findings[0].rule}`), text('pre', findings[0].cypher));
     const rows = text('ol', '');
-    rows.append(...findings.map(finding => text('li', finding.row.path ?? JSON.stringify(finding.row))));
+    rows.append(...findings.map(({ row }) => {
+      const item = text('li', '');
+      const columns = text('dl', '');
+      for (const [name, value] of witnessColumns(row)) {
+        columns.append(text('dt', name), text('dd', value));
+      }
+      item.append(columns);
+      return item;
+    }));
     query.append(text('h5', 'Rows returned by Relate'), rows);
     result.append(query);
   }
