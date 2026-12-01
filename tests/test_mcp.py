@@ -249,6 +249,10 @@ def test_reviewed_ref_controls_agent_reads_through_a_merge(agent, repo):
 
     async def through_merge(session, _init):
         assert databases(await read(session, "recall", entity=entity)) == {"postgres-15"}
+        first = await read(session, "recall", entity="unknown-entity")
+        recorded = first["snapshot"]["commit"]
+        assert first["known"] is False
+        assert first["snapshot"] == {"ref": "main", "commit": repo.git("rev-parse", "main")}
         draft = await read(session, "recall", entity=entity, ref=branch)
         assert databases(draft) == {"postgres-15", "mysql-8"}
         assert (await read(session, "search", text="mysql-8"))["hits"] == []
@@ -269,6 +273,14 @@ def test_reviewed_ref_controls_agent_reads_through_a_merge(agent, repo):
         assert current["facts"][0]["source_urls"] == ["docs/migration.md"]
         assert "docs/migration.md" in current["answer"]
         assert (await read(session, "query", cypher=cypher))["rows"] == [{"value": "mysql-8"}]
+        assert current["snapshot"] == {"ref": "main", "commit": accepted["commit"]}
+        recheck = await read(session, "recall", entity=entity, ref=recorded)
+        assert databases(recheck) == {"postgres-15"}
+        assert recheck["snapshot"] == {"ref": recorded, "commit": recorded}
+        pinned_search = await read(session, "search", text="mysql-8", ref=recorded)
+        pinned_query = await read(session, "query", cypher=cypher, ref=recorded)
+        assert pinned_search["snapshot"] == pinned_query["snapshot"] == recheck["snapshot"]
+        assert pinned_search["hits"] == pinned_query["rows"] == []
 
     reviewed.session(through_merge)
 
