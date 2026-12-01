@@ -37,7 +37,42 @@ Proves connected recall. The restore drill never says postgres, but is returned 
   follows   payments-api restore-drill = quarterly-pg-restore  (2 hop(s))
 ```
 
-## 4. Inspect the persistent `memory/` store
+## 4. Explain the backup fact before changing it
+
+From the repository root after [setup](README.md#setup-and-run), call the same
+`explain_fact` MCP tool an agent would call:
+
+```bash
+python demo/explain_fact.py --ref f1928a8852c60dafcc648f708c7892469f7cce27
+```
+
+The script asks for `payments-api--backup-job--nightly-pg-dump`. Selected fields
+from the actual `detail` response:
+
+```json
+{
+  "status": "active",
+  "source_urls": ["demo/project/services/payments-api/service.yaml"],
+  "derived_from": [
+    {"fact": "payments-api--database--postgres-15", "status": "active"}
+  ],
+  "used_by": [
+    {"fact": "payments-api--restore-drill--quarterly-pg-restore", "status": "active"}
+  ],
+  "returned_by_recall": true
+}
+```
+
+The backup cites the bundled service manifest and depends on the database
+fact. The restore drill depends on the backup, so its note is worth checking
+before you propose a replacement. The full response prints `snapshot.commit`;
+reuse it as `ref` for another read of the same vault. This is a local read of
+the bundled example, not live source verification or a new agent trial.
+`explain_fact` shows only direct links; the [one-edge replay](#1-one-edge-changes-recall-and-review)
+above demonstrates the multi-hop check. If your clone is shallow and lacks
+the example commit, omit `--ref` to read your checked-out revision instead.
+
+## 5. Inspect the persistent `memory/` store
 
 ```bash
 mempr query "MATCH (f:Fact)-[:ABOUT]->(e:Entity) RETURN e.name, f.predicate, f.value LIMIT 3"
@@ -47,7 +82,7 @@ mempr query "MATCH (f:Fact)-[:ABOUT]->(e:Entity) RETURN e.name, f.predicate, f.v
 {"e.name": "checkout-web", "f.predicate": "runtime", "f.value": "node-22"}
 ```
 
-## 5. Replay the held-out evaluation
+## 6. Replay the held-out evaluation
 
 The [preregistered PyPI handoff](demo/ab/held-out-evaluation.md) uses twelve release pairs not used in the earlier runtime trial. With the same strict citation policy in both arms, reviewed memory did not improve exact citations or reduce direct reads. The raw pairs show why: the recall response carries source IDs, not the exact URLs the policy required. This is a deterministic interface test, not another agent trial.
 

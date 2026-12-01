@@ -1,12 +1,41 @@
 from __future__ import annotations
 
+import json
 import os
 import shutil
 import subprocess
+import sys
+from pathlib import Path
 
 import pytest
 
 from mempr.demo import run_demo
+
+
+def test_judge_explain_fact_uses_the_bundled_vault() -> None:
+    root = Path(__file__).resolve().parents[1]
+    result = subprocess.run(
+        [sys.executable, "demo/explain_fact.py"],
+        cwd=root,
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    response = json.loads(result.stdout)
+    assert response["known"] is True
+    assert (
+        response["snapshot"]["commit"]
+        == subprocess.check_output(["git", "-C", str(root), "rev-parse", "HEAD"], text=True).strip()
+    )
+    detail = response["detail"]
+    assert detail["source_urls"] == ["demo/project/services/payments-api/service.yaml"]
+    assert detail["derived_from"] == [
+        {"fact": "payments-api--database--postgres-15", "status": "active"}
+    ]
+    assert detail["used_by"] == [
+        {"fact": "payments-api--restore-drill--quarterly-pg-restore", "status": "active"}
+    ]
+    assert detail["returned_by_recall"] is True
 
 
 def snapshot(repo) -> tuple[str, str, str]:
