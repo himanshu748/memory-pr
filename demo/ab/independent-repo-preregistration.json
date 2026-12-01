@@ -1,0 +1,19 @@
+{
+  "agent": "kiro-cli",
+  "cases": [
+    {
+      "repo": "parts-counter",
+      "commit": "003d8df70ced3377d608b1adbbccf4505352ccbc",
+      "question": "Prepare an incident handoff for a Parts Counter Pages release. What exact command runs the browser gate, and which directory becomes the Pages artifact?",
+      "expected": {"values": ["npm run test:browser", "dist"], "path": ".github/workflows/pages.yml", "lines": "25-30"},
+      "order": ["without", "with"]
+    },
+    {
+      "repo": "wraith-kit",
+      "commit": "c4f3c26d2a1b82aa07b820af8b7d108756c4ab92",
+      "question": "Prepare a handoff for a Wraith Kit Vercel bundle startup incident. Which exact two dependencies are externalized by the bundle build? Give them in source order.",
+      "expected": {"values": ["@vercel/blob", "cheerio"], "path": "scripts/build-vercel.mjs", "lines": "3-11"},
+      "order": ["with", "without"]
+    }
+  ]
+}
