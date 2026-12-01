@@ -12,6 +12,8 @@ python demo/ab/relationship_control.py
 
 Deleting the edge is the control, not a fix. A third replay retires the now-obsolete drill with the backup: review passes and the historical edge remains.
 
+The browser downloads the observations and a smaller graph fixture. It replays all three cases on that graph before offering the receipt, checking that keyword rows, hops, verdicts, and witnesses match the full vault. From the matching source checkout, verify a download offline with `node demo/ab/verify_relationship_receipt.mjs memory-pr-one-edge.json`. This is a reduced reproducer for this example, not a minimum-edge proof or a new benchmark.
+
 ## 2. `mempr demo`
 
 Proves git merges a change the graph review blocks. The demo runs in a disposable clone and prints the review exactly as `mempr check` renders it.

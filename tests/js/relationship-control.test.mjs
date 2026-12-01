@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { relationshipReceipt, runRelationshipControl } from '../../site/relationship-control.js';
+import { relationshipObservations, relationshipReceipt, runRelationshipControl } from '../../site/relationship-control.js';
+import { verifyReceipt } from '../../demo/ab/verify_relationship_receipt.mjs';
 import { importGraph, run } from '../../site/relate-runtime.js';
 import { initSync, RelateDb } from '../../site/vendor/relate/relate.js';
 
@@ -35,10 +36,7 @@ test('a query error frees the private database and propagates', () => {
 
 test('the download receipt attributes the live blocker to the exact changed edge', () => {
   const common = { graph, rules, run, loadDb: (value) => importGraph(RelateDb, value) };
-  const linked = runRelationshipControl({ ...common, linked: true });
-  const detached = runRelationshipControl({ ...common, linked: false });
-  const retired = runRelationshipControl({ ...common, linked: true, retireDrill: true });
-  const receipt = JSON.parse(JSON.stringify(relationshipReceipt(linked, detached, retired)));
+  const receipt = JSON.parse(JSON.stringify(relationshipReceipt(common, relationshipObservations(common))));
   const edge = receipt.removedRelationship;
   assert.deepEqual([edge.source, edge.type, edge.target], replay.removed_relationship.slice(1, 4));
   assert.equal(receipt.linked.blockers[0].path, `${edge.source} -[:${edge.type}]-> ${edge.target}`);
@@ -55,6 +53,12 @@ test('the download receipt attributes the live blocker to the exact changed edge
     retiredDependency: replay.retired.retired_dependency,
   });
   assert.equal(receipt.retired.retiredDependency, receipt.linked.blockers[0].path);
+  assert.ok(receipt.fixture.nodes.length < graph.nodes.length);
+  assert.ok(receipt.fixture.rels.length < graph.rels.length);
+  assert.equal(verifyReceipt(receipt), receipt.fixture.rels.length);
+  const changed = structuredClone(receipt);
+  changed.fixture.rels.pop();
+  assert.throws(() => verifyReceipt(changed), /Receipt differs/);
 });
 
 test('an import query error frees the database before the browser can use it', () => {

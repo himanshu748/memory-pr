@@ -1,7 +1,7 @@
 import { apiBase, fetchRepoReview, fetchServerReview, repoCoverage, serverLine, serverRequest } from './server-check.js';
 import { again, prLine, submitPullRequest, watchPullRequest, whyNot } from './github-pr.js';
 import { LEXICAL, NEIGHBORHOOD } from './search.js';
-import { relationshipReceipt, runRelationshipControl } from './relationship-control.js';
+import { relationshipObservations, relationshipReceipt } from './relationship-control.js';
 import { importGraph, run } from './relate-runtime.js';
 import { repoHandoff } from './repo-handoff.js';
 
@@ -1795,10 +1795,9 @@ function wireRelationshipControl(starting) {
       await starting;
       if (!relate) throw new Error('Relate could not start. The CLI reproduction is linked above.');
       const common = { graph: data.memory, rules: data.rules, loadDb, run };
-      const linked = runRelationshipControl({ ...common, linked: true });
-      const detached = runRelationshipControl({ ...common, linked: false });
-      const retired = runRelationshipControl({ ...common, linked: true, retireDrill: true });
-      const observations = { linked, detached, retired };
+      const observations = relationshipObservations(common);
+      const { linked, detached } = observations;
+      const verifiedReceipt = relationshipReceipt(common, observations);
       for (const card of results.children) {
         const result = observations[card.dataset.control];
         const field = (name) => card.querySelector(`[data-result="${name}"]`);
@@ -1834,7 +1833,7 @@ function wireRelationshipControl(starting) {
       }
       $('relationship-control-matches').replaceChildren(hits);
       receiptUrl = URL.createObjectURL(new Blob([
-        JSON.stringify(relationshipReceipt(linked, detached, retired), null, 2),
+        JSON.stringify(verifiedReceipt, null, 2),
       ], { type: 'application/json' }));
       download.href = receiptUrl;
       receipt.hidden = false;
