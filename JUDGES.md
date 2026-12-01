@@ -16,6 +16,8 @@ The browser downloads the observations and a smaller graph fixture. It replays a
 
 ## 2. `mempr demo`
 
+On the judge site, open [Commit explorer](https://memory-pr.vercel.app/#history). Choose the CockroachDB proposal and inspect the new database fact: its `SOURCE` and `SUPERSEDES` edges appear beside the review findings for stale dependencies. The snapshots are Relate exports from the bundled fictional Git replay; findings describe the proposed merge, not a claim that the source still reflects production.
+
 Proves git merges a change the graph review blocks. The demo runs in a disposable clone and prints the review exactly as `mempr check` renders it.
 
 ```text

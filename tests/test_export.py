@@ -149,6 +149,15 @@ def test_site_demo_data_shows_every_scenario_and_matches_memory():
     assert committed == json.loads(json.dumps(built)), (
         "memory/ or the demo agents changed: run `python demo/build_site.py` and commit the result"
     )
+    root, baseline, *_ = built["history"]
+    assert baseline["parent"] == root["sha"] and baseline["graph"] == built["memory"]
+    by_rev = {commit["sha"]: commit for commit in built["history"]}
+    stale = next(p for p in built["pulls"] if "stale-clone" in p["id"])
+    assert by_rev[stale["review"]["head"]]["parent"] == root["sha"]
+    assert by_rev[stale["review"]["head"]]["graph"] != stale["after"]
+    planned = next(p for p in built["pulls"] if "supersede" in p["id"])
+    edges = rels(by_rev[planned["review"]["head"]]["graph"])
+    assert any(kind == "SUPERSEDES" and target == DB for _, kind, target in edges)
 
 
 def test_site_demo_ignores_relate_runtime_sidecars(monkeypatch):

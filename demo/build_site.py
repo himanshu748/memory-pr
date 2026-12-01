@@ -25,7 +25,8 @@ sys.path.insert(0, str(ROOT / "demo"))
 
 import agent  # noqa: E402
 
-from mempr.export import export  # noqa: E402
+from mempr.export import export, snapshot  # noqa: E402
+from mempr.gitutil import git as read_git  # noqa: E402
 from mempr.memory import fact_name  # noqa: E402
 from mempr.vault import note_files  # noqa: E402
 
@@ -113,7 +114,23 @@ def build(source: Path = ROOT) -> dict:
             specs.append(branch)
 
         data = export(repo, "main", specs, "memory", "memory-rules.yaml")
-        return {**data, "memory_digest": memory_digest(source)}
+        history = []
+        for ref in ["stale-base", "main", *specs]:
+            sha, parent, subject = (
+                read_git(repo, "show", "-s", "--format=%H%x00%P%x00%s", ref)
+                .stdout.strip()
+                .split("\0")
+            )
+            history.append(
+                {
+                    "sha": sha,
+                    "parent": parent or None,
+                    "subject": subject,
+                    "ref": ref,
+                    "graph": snapshot(repo, sha, "memory", Path(tmp) / "history" / sha),
+                }
+            )
+        return {**data, "history": history, "memory_digest": memory_digest(source)}
 
 
 def main() -> None:
