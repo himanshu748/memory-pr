@@ -45,6 +45,7 @@ With `mempr` already installed, the command is `mempr --repo /absolute/path/to/y
 | --- | --- |
 | `recall` | The current facts about an entity, each with its sources and authors. For an entity the memory does not know, the answer is "Nothing known ... Do not guess", not an empty list to fill in. |
 | `search` | A keyword match (entity, predicate, value, statement, source path) plus the facts up to 6 hops along `DERIVED_FROM`. Use it when the entity name is not known. No model and no API key. The answer includes the Cypher. |
+| `explain_fact` | The sources and authors of one exact fact ID, its recorded status, and its direct replacements and derivations in both directions. Includes facts omitted by recall. |
 | `query` | The rows of a read-only Cypher query. Writing clauses are refused, and the query runs on a throwaway copy of the files. |
 | `propose_fact` | One fact, written with `mempr.memory.add_fact` and committed on a new branch, plus the review of that branch. `open_pull_request: true` also pushes it and opens the pull request with `gh`. |
 | `retract_fact` | The same for a retraction. |
@@ -68,7 +69,7 @@ checkouts of a repository with a protected `main`:
 mempr --repo /absolute/path/to/your/repo mcp --read-ref origin/main
 ```
 
-`recall`, `search`, and `query` then read the reviewed ref by default, even when
+`recall`, `search`, `explain_fact`, and `query` then read the reviewed ref by default, even when
 the current checkout holds an open proposal. The server resolves the ref on
 every call. Run `git fetch origin` as part of your usual update to pick up merges.
 An explicit tool argument such as `ref: "agent/example"` previews a proposal.
@@ -78,9 +79,15 @@ read the current working tree by default.
 Git-backed reads return `snapshot.ref` and `snapshot.commit`, including when
 no facts match. To keep a multi-call investigation reproducible, record the first
 result's `snapshot.commit` and pass that SHA as `ref` to later `recall`, `search`,
-or `query` calls. The branch may advance, but those calls still read the same
+`explain_fact`, or `query` calls. The branch may advance, but those calls still read the same
 vault. Working-tree reads do not include a snapshot SHA: uncommitted files can
 differ from `HEAD`.
+
+For example, when a review names an obsolete fact, call `explain_fact` with
+that ID and the proposal's revision. `returned_by_recall` tells you whether the
+fact is still current for recall; `superseded_by` and `used_by` show the direct
+replacement and dependent facts, with their recorded statuses. This reads what
+the graph records at that revision; it does not recheck any external source.
 
 The [end-to-end MCP test](../tests/test_mcp.py) opens a contradictory proposal
 and checks out its branch. A client reading the reviewed ref still sees the old

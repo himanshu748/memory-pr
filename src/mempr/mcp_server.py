@@ -44,6 +44,8 @@ Shared project memory, reviewed like code. It is a graph of facts kept as Markdo
   with that source.
 - Git-backed reads return `snapshot.commit`. Pass it as `ref` to keep later reads on
   the same vault revision even if the configured branch advances.
+- Use `explain_fact` with a fact ID to inspect its evidence, direct derivations,
+  replacements, and whether it would be returned by recall at that revision.
 - You cannot write to the memory directly. `propose_fact` and `retract_fact` commit to a
   new branch and return the review of that branch. A blocked review tells you what to fix;
   pass the same `branch` again to add the fix to the same proposal.
@@ -333,6 +335,18 @@ def build_server(cfg: Settings) -> FastMCP:
 
         with _vault_at(cfg, ref) as (vault, provenance):
             return {**_plain(run_search(vault, text)), **provenance}
+
+    @server.tool()
+    def explain_fact(fact: str, ref: str | None = None) -> dict[str, Any]:
+        """Explain a fact by its exact ID, including superseded and retracted facts.
+
+        Returns sources, authors, and direct SUPERSEDES and DERIVED_FROM links in both
+        directions. `ref` overrides the default git revision. The links describe
+        what the vault records, not whether the sources are still accurate.
+        """
+        with _vault_at(cfg, ref) as (vault, provenance):
+            detail = _plain(memory.explain_fact(vault, fact))
+        return {"fact": fact, "known": detail is not None, "detail": detail, **provenance}
 
     @server.tool()
     def query(cypher: str, ref: str | None = None) -> dict[str, Any]:

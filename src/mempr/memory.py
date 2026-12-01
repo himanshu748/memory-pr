@@ -60,6 +60,48 @@ def recall(vault: Path, entity: str) -> list[dict[str, Any]]:
         return rows(conn, RECALL, {"entity": entity})
 
 
+def explain_fact(vault: Path, fact: str) -> dict[str, Any] | None:
+    """Show a recorded fact and its direct lineage, even if recall left it out."""
+    params = {"fact": fact}
+    with open_vault(vault) as conn:
+        found = rows(
+            conn,
+            """
+            MATCH (f:Fact {name: $fact}) WHERE f.status IS NOT NULL
+            OPTIONAL MATCH (f)-[:ABOUT]->(e:Entity)
+            OPTIONAL MATCH (f)-[:SOURCE]->(s:Source)
+            OPTIONAL MATCH (f)-[:ASSERTED_BY]->(a:Agent)
+            RETURN f.predicate AS predicate, f.value AS value, f.status AS status,
+                   f.body AS statement, collect(DISTINCT e.name) AS entities,
+                   collect(DISTINCT s.name) AS sources,
+                   collect(DISTINCT CASE WHEN s.uri <> '' THEN s.uri END) AS source_urls,
+                   collect(DISTINCT a.name) AS agents
+            """,
+            params,
+        )
+        if not found:
+            return None
+        detail = found[0]
+        for key, pattern in (
+            ("supersedes", "-[:SUPERSEDES]->"),
+            ("superseded_by", "<-[:SUPERSEDES]-"),
+            ("derived_from", "-[:DERIVED_FROM]->"),
+            ("used_by", "<-[:DERIVED_FROM]-"),
+        ):
+            detail[key] = rows(
+                conn,
+                f"MATCH (f:Fact {{name: $fact}}){pattern}(other:Fact) "
+                "RETURN DISTINCT other.name AS fact, other.status AS status ORDER BY fact",
+                params,
+            )
+        detail["returned_by_recall"] = (
+            detail["status"] == "active"
+            and bool(detail["entities"])
+            and not any(other["status"] == "active" for other in detail["superseded_by"])
+        )
+    return detail
+
+
 ADD_FACT = """
 MERGE (e:Entity {name: $entity})
 MERGE (a:Agent {name: $agent})

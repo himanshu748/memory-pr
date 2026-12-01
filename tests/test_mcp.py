@@ -13,6 +13,7 @@ import pytest
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
 
+from mempr import memory
 from mempr.mcp_server import _pull_request_target, is_read_only
 
 DB = "payments-api--database--postgres-15"
@@ -81,6 +82,7 @@ def test_server_lists_its_tools_and_instructions(agent):
     assert {t.name for t in listed.tools} == {
         "recall",
         "search",
+        "explain_fact",
         "query",
         "propose_fact",
         "retract_fact",
@@ -113,6 +115,36 @@ def test_search_returns_a_match_and_the_fact_derived_from_it(agent, repo):
     assert out["connected"][0]["via"] == "follows"
     assert "DERIVED_FROM*1..6" in out["cypher"]["neighborhood"]
     assert state(repo) == before
+
+
+def test_explain_fact_distinguishes_replacement_retraction_and_pinned_history(repo):
+    agent = Agent(repo, read_ref="main")
+    pinned = repo.git("rev-parse", "main")
+    before = agent.ok("explain_fact", fact=DB)
+    assert before["snapshot"] == {"ref": "main", "commit": pinned}
+    assert before["detail"]["returned_by_recall"] is True
+    assert before["detail"]["source_urls"] == ["docs/payments-api.md"]
+    assert before["detail"]["agents"] == ["scout"]
+    assert before["detail"]["used_by"] == [{"fact": TOOL, "status": "active"}]
+
+    new = repo.add("payments-api", "database", "postgres-17", supersedes=[DB])
+    memory.retract(repo.vault, TOOL)
+    repo.commit("replace database and retract obsolete advice")
+    replaced = agent.ok("explain_fact", fact=DB)["detail"]
+    assert replaced["status"] == "active"
+    assert replaced["returned_by_recall"] is False
+    assert replaced["superseded_by"] == [{"fact": new, "status": "active"}]
+    assert replaced["used_by"] == [{"fact": TOOL, "status": "retracted"}]
+    assert agent.ok("explain_fact", fact=new)["detail"]["supersedes"] == [
+        {"fact": DB, "status": "active"}
+    ]
+    retracted = agent.ok("explain_fact", fact=TOOL)["detail"]
+    assert retracted["returned_by_recall"] is False
+    assert retracted["derived_from"] == [{"fact": DB, "status": "active"}]
+    assert agent.ok("explain_fact", fact=DB, ref=pinned)["detail"] == before["detail"]
+    missing = agent.ok("explain_fact", fact="no-such-fact")
+    assert missing["known"] is False and missing["detail"] is None
+    assert missing["snapshot"]["commit"] == repo.git("rev-parse", "main")
 
 
 def test_recall_of_an_unknown_entity_says_do_not_guess(agent):
