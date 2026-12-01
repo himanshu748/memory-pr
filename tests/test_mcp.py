@@ -13,6 +13,7 @@ import pytest
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
 
+from mempr import memory
 from mempr.mcp_server import _pull_request_target, is_read_only
 
 DB = "payments-api--database--postgres-15"
@@ -71,6 +72,34 @@ def status(repo) -> str:
     return repo.git("status", "--porcelain", "--untracked-files=all")
 
 
+def test_explain_fact_returns_evidence_for_missing_status_at_proposal_revision(repo):
+    repo.branch("agent/status")
+    repo.edit(f"Fact/{DB}", "status: active\n", "")
+    repo.commit("remove the database status")
+    proposal = repo.git("rev-parse", "HEAD")
+    repo.git("switch", "main")
+    agent = Agent(repo, read_ref="main")
+
+    review = agent.ok("review", head=proposal)
+    assert review["blocked"] is True
+    assert "needs a predicate, a value, and a supported status for recall" in review["report"]
+
+    explained = agent.ok("explain_fact", fact=DB, ref=proposal)
+    assert explained["known"] is True
+    assert explained["snapshot"]["commit"] == proposal
+    assert explained["detail"]["status"] is None
+    assert explained["detail"]["source_urls"] == ["docs/payments-api.md"]
+    assert explained["detail"]["used_by"] == [{"fact": TOOL, "status": "active"}]
+    assert explained["detail"]["returned_by_recall"] is False
+    assert agent.ok("explain_fact", fact=DB)["detail"]["status"] == "active"
+
+    repo.git("switch", "agent/status")
+    (repo.vault / "Fact" / f"{DB}.md").unlink()
+    repo.commit("leave only the wiki link to the database fact")
+    stub = agent.ok("explain_fact", fact=DB, ref="agent/status")
+    assert stub["known"] is False and stub["detail"] is None
+
+
 def test_server_lists_its_tools_and_instructions(agent):
     async def script(session, init):
         return init, await session.list_tools()
@@ -81,6 +110,7 @@ def test_server_lists_its_tools_and_instructions(agent):
     assert {t.name for t in listed.tools} == {
         "recall",
         "search",
+        "explain_fact",
         "query",
         "propose_fact",
         "retract_fact",
@@ -113,6 +143,36 @@ def test_search_returns_a_match_and_the_fact_derived_from_it(agent, repo):
     assert out["connected"][0]["via"] == "follows"
     assert "DERIVED_FROM*1..6" in out["cypher"]["neighborhood"]
     assert state(repo) == before
+
+
+def test_explain_fact_distinguishes_replacement_retraction_and_pinned_history(repo):
+    agent = Agent(repo, read_ref="main")
+    pinned = repo.git("rev-parse", "main")
+    before = agent.ok("explain_fact", fact=DB)
+    assert before["snapshot"] == {"ref": "main", "commit": pinned}
+    assert before["detail"]["returned_by_recall"] is True
+    assert before["detail"]["source_urls"] == ["docs/payments-api.md"]
+    assert before["detail"]["agents"] == ["scout"]
+    assert before["detail"]["used_by"] == [{"fact": TOOL, "status": "active"}]
+
+    new = repo.add("payments-api", "database", "postgres-17", supersedes=[DB])
+    memory.retract(repo.vault, TOOL)
+    repo.commit("replace database and retract obsolete advice")
+    replaced = agent.ok("explain_fact", fact=DB)["detail"]
+    assert replaced["status"] == "active"
+    assert replaced["returned_by_recall"] is False
+    assert replaced["superseded_by"] == [{"fact": new, "status": "active"}]
+    assert replaced["used_by"] == [{"fact": TOOL, "status": "retracted"}]
+    assert agent.ok("explain_fact", fact=new)["detail"]["supersedes"] == [
+        {"fact": DB, "status": "active"}
+    ]
+    retracted = agent.ok("explain_fact", fact=TOOL)["detail"]
+    assert retracted["returned_by_recall"] is False
+    assert retracted["derived_from"] == [{"fact": DB, "status": "active"}]
+    assert agent.ok("explain_fact", fact=DB, ref=pinned)["detail"] == before["detail"]
+    missing = agent.ok("explain_fact", fact="no-such-fact")
+    assert missing["known"] is False and missing["detail"] is None
+    assert missing["snapshot"]["commit"] == repo.git("rev-parse", "main")
 
 
 def test_recall_of_an_unknown_entity_says_do_not_guess(agent):
