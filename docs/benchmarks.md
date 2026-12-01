@@ -7,6 +7,9 @@ files on GitHub. The 300-pull-request replay is **simulated**: scripted agents o
 generated project — it measures the check, not real models. For real model-driven
 runs see [`docs/EVIDENCE.md`](EVIDENCE.md).
 
+The [preregistered independent repo trial](../demo/ab/independent-repo-trial.md)
+publishes a separate with/without-memory protocol and its blocked first attempt.
+
 ## Measured on 50 real repositories
 
 An agent's memory of 50 popular public GitHub repositories (Go, Rust, Python, Node and

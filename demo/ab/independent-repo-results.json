@@ -1,0 +1,28 @@
+{
+  "preregistration_sha256": "2551bc4f502b7000cd4561f78c8384615b53b6fe5d9d6d3af5ade7a8d4d6faa9",
+  "observations": [
+    {
+      "repo": "parts-counter",
+      "arm": "without",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Not logged in. Set the KIRO_API_KEY environment variable or run `kiro-cli login` first.\n",
+      "status": "agent-unavailable"
+    },
+    {
+      "repo": "parts-counter",
+      "arm": "with",
+      "status": "not-started"
+    },
+    {
+      "repo": "wraith-kit",
+      "arm": "with",
+      "status": "not-started"
+    },
+    {
+      "repo": "wraith-kit",
+      "arm": "without",
+      "status": "not-started"
+    }
+  ]
+}

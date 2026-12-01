@@ -19,6 +19,18 @@ an unavailable runtime rather than counting four repetitions of the same
 infrastructure failure. Retain the exit code, stdout, and stderr, with only
 authentication secrets omitted, and report all unstarted cells distinctly.
 
+## Attempt 1: runtime unavailable
+
+The preregistration was pushed in commit `c9d4bd7` before the first trial
+invocation. Kiro CLI 3.8.0 exited 1 on the first arm: “Not logged in. Set the
+KIRO_API_KEY environment variable or run `kiro-cli login` first.” No model
+answered. The [raw run record](independent-repo-results.json) preserves the
+CLI output and marks the remaining three arms not started. There is no
+accuracy score, effect estimate, or evidence of a tie from this attempt.
+
+An authenticated local Kiro session is needed to run the locked cases. Use a
+fresh output filename so this attempt remains available.
+
 From the repository root, with both subject repos checked out as siblings:
 
 ```sh
