@@ -158,6 +158,23 @@ def test_site_demo_data_shows_every_scenario_and_matches_memory():
     planned = next(p for p in built["pulls"] if "supersede" in p["id"])
     edges = rels(by_rev[planned["review"]["head"]]["graph"])
     assert any(kind == "SUPERSEDES" and target == DB for _, kind, target in edges)
+    challenge = built["challenge"]
+    assert challenge["proposal"] == planned["id"]
+    assert len(challenge["proposal_merge_tree"]) == 40
+    assert len(challenge["repair_merge_tree"]) == 40
+    findings = planned["review"]["findings"]
+    assert {finding["rule"] for finding in findings} == {"stale-derivation"}
+    assert {finding["row"]["fact"] for finding in findings} == set(challenge["retired"])
+    rule = next(rule for rule in built["rules"] if rule["id"] == "stale-derivation")
+    assert all(finding["cypher"] == rule["cypher"].strip() for finding in findings)
+    repair = challenge["repair"]
+    assert not repair["blocked"] and not repair["review"]["findings"]
+    assert rels(repair["after"]) == rels(planned["after"])
+    assert all(
+        node["props"]["status"] == "retracted"
+        for node in repair["after"]["nodes"]
+        if node["props"].get("name") in challenge["retired"]
+    )
 
 
 def test_site_demo_ignores_relate_runtime_sidecars(monkeypatch):

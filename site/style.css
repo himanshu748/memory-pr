@@ -22,6 +22,9 @@ h1, h2, h3, h4, p { margin: 0; }
 button, select { font: inherit; color: inherit; cursor: pointer; }
 button:disabled { opacity: 0.45; cursor: not-allowed; }
 .history-controls { display: flex; align-items: end; flex-wrap: wrap; gap: var(--s2); }
+.history-challenge { margin-block: var(--s4); padding: var(--s3); overflow-wrap: anywhere; }
+.history-challenge pre { white-space: pre-wrap; }
+.history-challenge button[aria-pressed="true"] { font-weight: 700; }
 .history-controls label, .history-detail label { display: grid; min-width: 0; font-weight: 600; }
 .history-controls label { flex: 0 1 30rem; }
 .history-controls select { width: 100%; }
