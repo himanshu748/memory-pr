@@ -1,0 +1,19 @@
+{
+  "title": "Held-out release-metadata handoff, round 2: exact recall citations",
+  "round_1": "Round 1 remains unchanged. Round 2 uses different packages and the new recall source_urls field. This tests the fixed interface after a known round-1 failure; it is not a blinded replication or a language-model trial.",
+  "method": "Use the same retrieval, archival, seeding, paired conditions, decision policy and scoring in held-out-preregistration.json. The only policy input change is to inspect source_urls rather than sources, still requiring a literal match to the target URL. Neither arm may resolve source IDs with an auxiliary read. Never drop a case or change its scoring after observing results. Report every outcome by arm and stratum alongside round 1.",
+  "cases": [
+    {"package":"sqlalchemy","historical":"1.3.24","target":"2.0.36","direct_available":true,"reviewed_update":true},
+    {"package":"attrs","historical":"19.3.0","target":"24.2.0","direct_available":true,"reviewed_update":true},
+    {"package":"jinja2","historical":"2.11.3","target":"3.1.4","direct_available":true,"reviewed_update":true},
+    {"package":"sphinx","historical":"3.5.4","target":"8.1.3","direct_available":false,"reviewed_update":true},
+    {"package":"urllib3","historical":"1.26.18","target":"2.2.3","direct_available":false,"reviewed_update":true},
+    {"package":"werkzeug","historical":"1.0.1","target":"3.1.3","direct_available":false,"reviewed_update":true},
+    {"package":"httpx","historical":"0.18.2","target":"0.28.1","direct_available":true,"reviewed_update":false},
+    {"package":"rich","historical":"10.16.2","target":"13.9.4","direct_available":true,"reviewed_update":false},
+    {"package":"typer","historical":"0.4.2","target":"0.15.1","direct_available":true,"reviewed_update":false},
+    {"package":"mypy","historical":"0.910","target":"1.13.0","direct_available":false,"reviewed_update":false},
+    {"package":"isort","historical":"5.9.3","target":"5.13.2","direct_available":false,"reviewed_update":false},
+    {"package":"boto3","historical":"1.20.54","target":"1.35.90","direct_available":false,"reviewed_update":false}
+  ]
+}
