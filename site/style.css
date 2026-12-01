@@ -21,6 +21,23 @@ code { background: var(--faint); padding: 1px 5px; border-radius: 3px; font-size
 h1, h2, h3, h4, p { margin: 0; }
 button, select { font: inherit; color: inherit; cursor: pointer; }
 button:disabled { opacity: 0.45; cursor: not-allowed; }
+.history-controls { display: flex; align-items: end; flex-wrap: wrap; gap: var(--s2); }
+.history-controls label, .history-detail label { display: grid; min-width: 0; font-weight: 600; }
+.history-controls label { flex: 0 1 30rem; }
+.history-controls select { width: 100%; }
+.history-detail select { width: 100%; min-width: 0; }
+.history-controls button, #history select { min-height: 40px; padding: var(--s2); background: var(--surface); border: 1px solid var(--rule); border-radius: 4px; }
+#history-status { margin-block: var(--s3); font-family: var(--mono); overflow-wrap: anywhere; }
+.history-legend { margin: 0 0 var(--s3); }
+.history-panels { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
+#history-map { height: 380px; min-width: 0; }
+.history-detail { min-width: 0; padding: var(--s3); overflow-wrap: anywhere; border-inline-start: 1px solid var(--rule); }
+#history-evidence, #history-impact { margin-top: var(--s3); }
+@media (max-width: 740px) {
+  .history-panels { grid-template-columns: minmax(0, 1fr); }
+  #history-map { height: 300px; }
+  .history-detail { border-inline-start: 0; border-top: 1px solid var(--rule); }
+}
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 ::selection { background: var(--accent); color: #fff; }
 

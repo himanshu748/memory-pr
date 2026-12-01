@@ -103,7 +103,30 @@
       <a href="#relationship-control">Test the relationship <span aria-hidden="true">↗</span></a>
     </li>
   </ol>
-  <p class="guide-note">The walkthrough uses a fictional project in this tab. <a href="#real">Try a public repository</a> to review real source files, or <a href="#console">query the graph yourself</a>.</p>
+  <p class="guide-note">The walkthrough uses a fictional project in this tab. <a href="#history">Explore its commit graph</a>, <a href="#real">try a public repository</a> to review real source files, or <a href="#console">query the graph yourself</a>.</p>
+</section>
+
+<section class="agent-comparison" id="history" aria-labelledby="history-title">
+  <div class="write-head">
+    <p class="eyebrow">Commit explorer</p>
+    <h2 id="history-title">Follow a fact through Git.</h2>
+    <p>Step through the bundled demo’s baseline and agent proposals. Each snapshot comes from Relate reading that exact Git tree. Proposals are on separate branches, not a single merged timeline.</p>
+  </div>
+  <div class="history-controls">
+    <button type="button" id="history-prev" disabled>Previous</button>
+    <label>Demo commit <select id="history-rev" disabled></select></label>
+    <button type="button" id="history-next" disabled>Next</button>
+  </div>
+  <p id="history-status" role="status">Loading the bundled graph…</p>
+  <p class="guide-note history-legend">Blue: facts · Green: edited facts or new lineage · Red: facts in proposed merge findings. Select any fact to read its edges and recorded sources.</p>
+  <div class="history-panels pane">
+    <div id="history-map" aria-hidden="true"></div>
+    <div class="history-detail">
+      <label>Inspect a fact <select id="history-fact" disabled></select></label>
+      <div id="history-evidence"></div>
+    </div>
+  </div>
+  <div id="history-impact"></div>
 </section>
 
 <section class="agent-comparison" id="relationship-control" aria-labelledby="relationship-control-title">
@@ -410,6 +433,7 @@ cd memory-pr
 </footer>
 
 <script src="vendor/cytoscape/cytoscape.min.js"></script>
+<script type="module" src="history.js"></script>
 <script type="module" src="app.js"></script>
 <script type="module" src="motion.js"></script>
 </body>
