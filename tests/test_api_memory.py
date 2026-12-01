@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import subprocess
+import sys
 import tempfile
 import threading
 import urllib.error
@@ -278,3 +279,10 @@ def test_the_query_process_does_not_get_the_servers_secrets(monkeypatch):
     monkeypatch.setattr(agentapi.subprocess, "Popen", spy)
     assert run_query(MEMORY, {"cypher": "RETURN 1 AS n"})["rows"] == [{"n": 1}]
     assert seen and "GITHUB_DISPATCH_TOKEN" not in seen
+
+
+@pytest.mark.skipif(sys.platform != "linux", reason="Linux query address-space cap")
+def test_capped_query_child_uses_one_allocator_arena(monkeypatch):
+    monkeypatch.setenv("MALLOC_ARENA_MAX", "8")
+    assert agentapi._child_env()["MALLOC_ARENA_MAX"] == "1"
+    assert run_query(MEMORY, {"cypher": "RETURN 1 AS n"})["rows"] == [{"n": 1}]
