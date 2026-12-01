@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -148,6 +149,31 @@ def test_site_demo_data_shows_every_scenario_and_matches_memory():
     assert committed == json.loads(json.dumps(built)), (
         "memory/ or the demo agents changed: run `python demo/build_site.py` and commit the result"
     )
+
+
+def test_site_demo_ignores_relate_runtime_sidecars(monkeypatch):
+    site = _build_site()
+    clean = site.agent.scenario_clean
+    export = site.export
+    names = (".relate.lock", ".relate.writer")
+
+    def with_sidecars(agent):
+        summary = clean(agent)
+        for name in names:
+            (site.agent.VAULT / name).touch()
+        return summary
+
+    def check_export(repo, base, specs, *args):
+        tracked = subprocess.check_output(
+            ["git", "-C", str(repo), "ls-tree", "-r", "--name-only", "agent/mapper-clean"],
+            text=True,
+        ).splitlines()
+        assert not {f"memory/{name}" for name in names}.intersection(tracked)
+        return export(repo, base, specs, *args)
+
+    monkeypatch.setattr(site.agent, "scenario_clean", with_sidecars)
+    monkeypatch.setattr(site, "export", check_export)
+    site.build()
 
 
 def test_pull_with_its_own_base_carries_that_base_rules(repo):
