@@ -75,6 +75,13 @@ An explicit tool argument such as `ref: "agent/example"` previews a proposal.
 A missing configured ref reports an error. Without `--read-ref`, those tools
 read the current working tree by default.
 
+Git-backed reads return `snapshot.ref` and `snapshot.commit`, including when
+no facts match. To keep a multi-call investigation reproducible, record the first
+result's `snapshot.commit` and pass that SHA as `ref` to later `recall`, `search`,
+or `query` calls. The branch may advance, but those calls still read the same
+vault. Working-tree reads do not include a snapshot SHA: uncommitted files can
+differ from `HEAD`.
+
 The [end-to-end MCP test](../tests/test_mcp.py) opens a contradictory proposal
 and checks out its branch. A client reading the reviewed ref still sees the old
 shared fact. The same client sees the new fact and source after the agent adds a

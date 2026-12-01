@@ -42,6 +42,8 @@ Shared project memory, reviewed like code. It is a graph of facts kept as Markdo
   or `search` when you only have a word (a database, a file name, a value). When the
   answer says nothing is known, do not guess: read the real source, then `propose_fact`
   with that source.
+- Git-backed reads return `snapshot.commit`. Pass it as `ref` to keep later reads on
+  the same vault revision even if the configured branch advances.
 - You cannot write to the memory directly. `propose_fact` and `retract_fact` commit to a
   new branch and return the review of that branch. A blocked review tells you what to fix;
   pass the same `branch` again to add the fix to the same proposal.
@@ -65,7 +67,7 @@ def _plain(value: Any) -> Any:
 
 
 @contextmanager
-def _vault_at(cfg: Settings, ref: str | None) -> Iterator[Path]:
+def _vault_at(cfg: Settings, ref: str | None) -> Iterator[tuple[Path, dict[str, Any]]]:
     """The vault folder in the working tree, or a temporary export of it at `ref`."""
     if ref is None:
         ref = cfg.read_ref
@@ -73,10 +75,12 @@ def _vault_at(cfg: Settings, ref: str | None) -> Iterator[Path]:
         path = cfg.repo / cfg.vault
         if not path.is_dir():
             raise ValueError(f"no memory folder at {path}")
-        yield path
+        yield path, {}
         return
+    commit = gitutil.rev_parse(cfg.repo, ref)
     with tempfile.TemporaryDirectory(prefix="mempr-ref-") as tmp:
-        yield gitutil.export_tree(cfg.repo, gitutil.rev_parse(cfg.repo, ref), cfg.vault, Path(tmp))
+        path = gitutil.export_tree(cfg.repo, commit, cfg.vault, Path(tmp))
+        yield path, {"snapshot": {"ref": ref, "commit": commit}}
 
 
 def _branch_exists(repo: Path, branch: str) -> bool:
@@ -287,13 +291,14 @@ def build_server(cfg: Settings) -> FastMCP:
 
         `ref` overrides the server's default with a git revision such as `origin/main`.
         """
-        with _vault_at(cfg, ref) as vault:
+        with _vault_at(cfg, ref) as (vault, provenance):
             facts = _plain(memory.recall(vault, entity))
         if not facts:
             return {
                 "entity": entity,
                 "known": False,
                 "facts": [],
+                **provenance,
                 "answer": (
                     f"Nothing known about {entity}. Do not guess: check the real source, "
                     "then record what you find with propose_fact."
@@ -305,7 +310,13 @@ def build_server(cfg: Settings) -> FastMCP:
             f"by {', '.join(f['agents']) or '?'}]"
             for f in facts
         ]
-        return {"entity": entity, "known": True, "facts": facts, "answer": "\n".join(lines)}
+        return {
+            "entity": entity,
+            "known": True,
+            "facts": facts,
+            "answer": "\n".join(lines),
+            **provenance,
+        }
 
     @server.tool()
     def search(text: str, ref: str | None = None) -> dict[str, Any]:
@@ -320,8 +331,8 @@ def build_server(cfg: Settings) -> FastMCP:
         """
         from .search import search as run_search
 
-        with _vault_at(cfg, ref) as vault:
-            return _plain(run_search(vault, text))
+        with _vault_at(cfg, ref) as (vault, provenance):
+            return {**_plain(run_search(vault, text)), **provenance}
 
     @server.tool()
     def query(cypher: str, ref: str | None = None) -> dict[str, Any]:
@@ -339,12 +350,13 @@ def build_server(cfg: Settings) -> FastMCP:
                 "LOAD CSV are refused. Use propose_fact or retract_fact to change the memory."
             )
         # A throwaway copy of the vault: even a write the check missed cannot reach the files.
-        with _vault_at(cfg, ref) as vault, open_vault(vault) as conn:
+        with _vault_at(cfg, ref) as (vault, provenance), open_vault(vault) as conn:
             found = _plain(rows(conn, cypher))
         return {
             "rows": found[:ROW_LIMIT],
             "row_count": len(found),
             "truncated": len(found) > ROW_LIMIT,
+            **provenance,
         }
 
     @server.tool()
