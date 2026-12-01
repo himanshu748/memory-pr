@@ -110,6 +110,7 @@
   <div class="write-head">
     <h2 id="relationship-control-title">What does one edge change?</h2>
     <p>Retract the same nightly backup in two copies of the memory. Remove only the restore drill’s <code>DERIVED_FROM</code> edge in the second copy, then compare what Relate recalls and what the review catches.</p>
+    <p>Removing the edge is the control, not a fix. If the drill is obsolete, retire both facts and keep the historical dependency.</p>
   </div>
   <div class="agent-run-actions control-actions">
     <button type="button" class="btn primary" id="run-relationship-control" disabled>Run the one-edge check</button>
@@ -134,6 +135,17 @@
         <dt>Restore drill in recall</dt><dd data-result="recall"></dd>
         <dt>Backup retraction</dt><dd data-result="review"></dd>
       </dl>
+      <p data-result="finding" class="agent-recall" hidden></p>
+      <pre data-result="path" class="control-path" hidden></pre>
+    </article>
+    <article class="agent-run control-result" data-control="retired">
+      <h3>Both facts retired, edge kept</h3>
+      <dl>
+        <dt>Postgres keyword hits (before)</dt><dd data-result="hits"></dd>
+        <dt>Restore drill in recall (before)</dt><dd data-result="recall"></dd>
+        <dt>Combined retraction</dt><dd data-result="review"></dd>
+      </dl>
+      <p>The outdated drill stops being current; its recorded dependency remains.</p>
       <p data-result="finding" class="agent-recall" hidden></p>
       <pre data-result="path" class="control-path" hidden></pre>
     </article>

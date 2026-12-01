@@ -1797,8 +1797,10 @@ function wireRelationshipControl(starting) {
       const common = { graph: data.memory, rules: data.rules, loadDb, run };
       const linked = runRelationshipControl({ ...common, linked: true });
       const detached = runRelationshipControl({ ...common, linked: false });
+      const retired = runRelationshipControl({ ...common, linked: true, retireDrill: true });
+      const observations = { linked, detached, retired };
       for (const card of results.children) {
-        const result = card.dataset.control === 'linked' ? linked : detached;
+        const result = observations[card.dataset.control];
         const field = (name) => card.querySelector(`[data-result="${name}"]`);
         card.dataset.verdict = result.blocked ? 'blocked' : 'passed';
         field('hits').textContent = String(result.keywordHits.length);
@@ -1808,7 +1810,7 @@ function wireRelationshipControl(starting) {
         finding.hidden = result.blockers.length === 0;
         finding.textContent = result.blockers.map((blocker) => blocker.rule).join(', ');
         const witness = field('path');
-        const paths = result.blockers.map((blocker) => blocker.path).filter(Boolean);
+        const paths = [result.retiredDependency, ...result.blockers.map((blocker) => blocker.path)].filter(Boolean);
         witness.textContent = paths.join('\n');
         witness.hidden = paths.length === 0;
       }
@@ -1832,7 +1834,7 @@ function wireRelationshipControl(starting) {
       }
       $('relationship-control-matches').replaceChildren(hits);
       receiptUrl = URL.createObjectURL(new Blob([
-        JSON.stringify(relationshipReceipt(linked, detached), null, 2),
+        JSON.stringify(relationshipReceipt(linked, detached, retired), null, 2),
       ], { type: 'application/json' }));
       download.href = receiptUrl;
       receipt.hidden = false;

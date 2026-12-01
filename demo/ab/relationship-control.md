@@ -17,6 +17,12 @@ cannot flag an implied dependency that the vault never records. This is a
 deterministic control using the shipped example. The paired model trials remain
 a small sample, with one model and the same cases in each pair.
 
+Deleting the edge is the experimental control, not a repair. The replay also
+checks a separate proposal for when the drill really is obsolete: retire both
+the backup and the drill, while keeping their `DERIVED_FROM` edge. Before the
+change the drill is still two hops away in recall; after it, the combined
+proposal passes the default review without erasing the recorded history.
+
 From a fresh clone, run this in the repository root with Python 3.10 or newer:
 
 ```sh

@@ -10,6 +10,8 @@ Relate finds the same two `postgres` keyword matches in both copies of the sampl
 python demo/ab/relationship_control.py
 ```
 
+Removing the edge is the control, not a repair. The same replay shows how to retire an obsolete drill with its backup without erasing their dependency.
+
 **Git calls the merge clean. The graph is not.**
 
 [![Watch the 90-second demo](docs/browser-view.png)](https://youtu.be/z1qjJQhkVJ0)
