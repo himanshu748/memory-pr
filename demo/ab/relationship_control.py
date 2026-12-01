@@ -66,6 +66,14 @@ def main() -> None:
             after = shutil.copytree(before, root / f"{before.name}-proposal")
             replace_once(after / "Fact" / f"{BACKUP}.md", "status: active\n", "status: retracted\n")
             observations[before.name] = observe(before, after)
+        retired = shutil.copytree(root / "linked-proposal", root / "retired-proposal")
+        replace_once(retired / "Fact" / f"{RESTORE}.md", "status: active\n", "status: retracted\n")
+        retired_graph = load(retired)
+        assert removed_edge in retired_graph.triples
+        observations["retired"] = {
+            **observe(linked, retired),
+            "retired_dependency": f"{removed_edge[1]} -[:{removed_edge[2]}]-> {removed_edge[3]}",
+        }
 
     intact, cut = observations["linked"], observations["detached"]
     assert intact["keyword_hits"] == cut["keyword_hits"]
@@ -78,6 +86,11 @@ def main() -> None:
     assert {(row["rule"], row["fact"]) for row in intact["blockers"]} == {
         ("stale-derivation", RESTORE)
     }
+    repair = observations["retired"]
+    assert repair["keyword_hits"] == intact["keyword_hits"]
+    assert repair["restore_drill_hops"] == intact["restore_drill_hops"]
+    assert not repair["proposal_blocked"]
+    assert len(repair["added"]) == len(repair["removed"]) == 2
     print(json.dumps({"removed_relationship": removed_edge, **observations}, indent=2))
 
 

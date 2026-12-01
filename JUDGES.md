@@ -10,6 +10,8 @@ Both sample vaults return the same two `postgres` keyword matches. With the rest
 python demo/ab/relationship_control.py
 ```
 
+Deleting the edge is the control, not a fix. A third replay retires the now-obsolete drill with the backup: review passes and the historical edge remains.
+
 ## 2. `mempr demo`
 
 Proves git merges a change the graph review blocks. The demo runs in a disposable clone and prints the review exactly as `mempr check` renders it.

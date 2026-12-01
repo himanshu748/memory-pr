@@ -37,7 +37,8 @@ test('the download receipt attributes the live blocker to the exact changed edge
   const common = { graph, rules, run, loadDb: (value) => importGraph(RelateDb, value) };
   const linked = runRelationshipControl({ ...common, linked: true });
   const detached = runRelationshipControl({ ...common, linked: false });
-  const receipt = JSON.parse(JSON.stringify(relationshipReceipt(linked, detached)));
+  const retired = runRelationshipControl({ ...common, linked: true, retireDrill: true });
+  const receipt = JSON.parse(JSON.stringify(relationshipReceipt(linked, detached, retired)));
   const edge = receipt.removedRelationship;
   assert.deepEqual([edge.source, edge.type, edge.target], replay.removed_relationship.slice(1, 4));
   assert.equal(receipt.linked.blockers[0].path, `${edge.source} -[:${edge.type}]-> ${edge.target}`);
@@ -46,6 +47,14 @@ test('the download receipt attributes the live blocker to the exact changed edge
   assert.deepEqual(receipt.proposal, {
     fact: 'payments-api--backup-job--nightly-pg-dump', from: 'active', to: 'retracted',
   });
+  assert.deepEqual(receipt.retired, {
+    keywordHits: replay.retired.keyword_hits,
+    restoreHops: replay.retired.restore_drill_hops,
+    blocked: false,
+    blockers: [],
+    retiredDependency: replay.retired.retired_dependency,
+  });
+  assert.equal(receipt.retired.retiredDependency, receipt.linked.blockers[0].path);
 });
 
 test('an import query error frees the database before the browser can use it', () => {

@@ -89,6 +89,8 @@ def build(source: Path = ROOT) -> dict:
             shutil.copyfile(note, target)
         shutil.copyfile(source / ".gitignore", repo / ".gitignore")
         git(repo, "init", "-q", "-b", "main")
+        with (repo / ".git" / "info" / "exclude").open("a", encoding="utf-8") as exclude:
+            exclude.write("\n.relate.lock\n.relate.writer\n")
         # As in this repository's history: scout wrote the memory, then the database fact
         # was re-verified on main. The stale clone starts from before that stamp.
         note = vault / "Fact" / f"{fact_name('payments-api', 'database', 'postgres-15')}.md"
