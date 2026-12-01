@@ -7,7 +7,7 @@ import re
 from pathlib import Path
 from typing import Any
 
-from .vault import open_vault, rows
+from .vault import node_id, note_files, open_vault, rows
 
 
 def slug(text: str) -> str:
@@ -62,12 +62,14 @@ def recall(vault: Path, entity: str) -> list[dict[str, Any]]:
 
 def explain_fact(vault: Path, fact: str) -> dict[str, Any] | None:
     """Show a recorded fact and its direct lineage, even if recall left it out."""
+    if not any(node_id(vault, path) == f"Fact/{fact}" for path in note_files(vault)):
+        return None
     params = {"fact": fact}
     with open_vault(vault) as conn:
         found = rows(
             conn,
             """
-            MATCH (f:Fact {name: $fact}) WHERE f.status IS NOT NULL
+            MATCH (f:Fact {name: $fact})
             OPTIONAL MATCH (f)-[:ABOUT]->(e:Entity)
             OPTIONAL MATCH (f)-[:SOURCE]->(s:Source)
             OPTIONAL MATCH (f)-[:ASSERTED_BY]->(a:Agent)

@@ -341,8 +341,9 @@ def build_server(cfg: Settings) -> FastMCP:
         """Explain a fact by its exact ID, including superseded and retracted facts.
 
         Returns sources, authors, and direct SUPERSEDES and DERIVED_FROM links in both
-        directions. `ref` overrides the default git revision. The links describe
-        what the vault records, not whether the sources are still accurate.
+        directions. A note without a status has `detail.status: null`. `ref` overrides the
+        default git revision. The links describe what the vault records, not whether the
+        sources are still accurate.
         """
         with _vault_at(cfg, ref) as (vault, provenance):
             detail = _plain(memory.explain_fact(vault, fact))

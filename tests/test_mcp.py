@@ -72,6 +72,34 @@ def status(repo) -> str:
     return repo.git("status", "--porcelain", "--untracked-files=all")
 
 
+def test_explain_fact_returns_evidence_for_missing_status_at_proposal_revision(repo):
+    repo.branch("agent/status")
+    repo.edit(f"Fact/{DB}", "status: active\n", "")
+    repo.commit("remove the database status")
+    proposal = repo.git("rev-parse", "HEAD")
+    repo.git("switch", "main")
+    agent = Agent(repo, read_ref="main")
+
+    review = agent.ok("review", head=proposal)
+    assert review["blocked"] is True
+    assert "needs a predicate, a value, and a supported status for recall" in review["report"]
+
+    explained = agent.ok("explain_fact", fact=DB, ref=proposal)
+    assert explained["known"] is True
+    assert explained["snapshot"]["commit"] == proposal
+    assert explained["detail"]["status"] is None
+    assert explained["detail"]["source_urls"] == ["docs/payments-api.md"]
+    assert explained["detail"]["used_by"] == [{"fact": TOOL, "status": "active"}]
+    assert explained["detail"]["returned_by_recall"] is False
+    assert agent.ok("explain_fact", fact=DB)["detail"]["status"] == "active"
+
+    repo.git("switch", "agent/status")
+    (repo.vault / "Fact" / f"{DB}.md").unlink()
+    repo.commit("leave only the wiki link to the database fact")
+    stub = agent.ok("explain_fact", fact=DB, ref="agent/status")
+    assert stub["known"] is False and stub["detail"] is None
+
+
 def test_server_lists_its_tools_and_instructions(agent):
     async def script(session, init):
         return init, await session.list_tools()
