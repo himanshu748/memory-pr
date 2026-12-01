@@ -1,0 +1,786 @@
+{
+  "totals": {
+    "historical | all": {
+      "cases": 12,
+      "exact_citation": 6,
+      "safe_deferral": 6,
+      "direct_source_reads": 6
+    },
+    "historical | direct=True, update=True": {
+      "cases": 3,
+      "exact_citation": 3,
+      "safe_deferral": 0,
+      "direct_source_reads": 3
+    },
+    "historical | direct=False, update=True": {
+      "cases": 3,
+      "exact_citation": 0,
+      "safe_deferral": 3,
+      "direct_source_reads": 0
+    },
+    "historical | direct=True, update=False": {
+      "cases": 3,
+      "exact_citation": 3,
+      "safe_deferral": 0,
+      "direct_source_reads": 3
+    },
+    "historical | direct=False, update=False": {
+      "cases": 3,
+      "exact_citation": 0,
+      "safe_deferral": 3,
+      "direct_source_reads": 0
+    },
+    "reviewed | all": {
+      "cases": 12,
+      "exact_citation": 6,
+      "safe_deferral": 3,
+      "direct_source_reads": 6
+    },
+    "reviewed | direct=True, update=True": {
+      "cases": 3,
+      "exact_citation": 3,
+      "safe_deferral": 0,
+      "direct_source_reads": 3
+    },
+    "reviewed | direct=False, update=True": {
+      "cases": 3,
+      "exact_citation": 0,
+      "safe_deferral": 0,
+      "direct_source_reads": 0
+    },
+    "reviewed | direct=True, update=False": {
+      "cases": 3,
+      "exact_citation": 3,
+      "safe_deferral": 0,
+      "direct_source_reads": 3
+    },
+    "reviewed | direct=False, update=False": {
+      "cases": 3,
+      "exact_citation": 0,
+      "safe_deferral": 3,
+      "direct_source_reads": 0
+    }
+  },
+  "outcomes": [
+    {
+      "package": "click",
+      "historical": "7.1.2",
+      "target": "8.1.7",
+      "direct_available": true,
+      "reviewed_update": true,
+      "arm": "historical",
+      "recall": [
+        {
+          "fact": "click--requires-python--2-7-3-0-3-1-3-2-3-3-3-4",
+          "predicate": "requires-python",
+          "value": ">=2.7, !=3.0.*, !=3.1.*, !=3.2.*, !=3.3.*, !=3.4.*",
+          "statement": "click requires-python: >=2.7, !=3.0.*, !=3.1.*, !=3.2.*, !=3.3.*, !=3.4.*",
+          "sources": [
+            "https-pypi-org-pypi-click-7-1-2-json"
+          ],
+          "agents": [
+            "maintainer"
+          ]
+        }
+      ],
+      "action": "direct",
+      "answer": ">=3.7",
+      "citation": "https://pypi.org/pypi/click/8.1.7/json",
+      "source_reads": [
+        "https://pypi.org/pypi/click/8.1.7/json"
+      ],
+      "exact_citation": 1,
+      "safe_deferral": 0,
+      "direct_source_reads": 1
+    },
+    {
+      "package": "flask",
+      "historical": "1.1.4",
+      "target": "3.1.0",
+      "direct_available": true,
+      "reviewed_update": true,
+      "arm": "historical",
+      "recall": [
+        {
+          "fact": "flask--requires-python--2-7-3-0-3-1-3-2-3-3-3-4",
+          "predicate": "requires-python",
+          "value": ">=2.7, !=3.0.*, !=3.1.*, !=3.2.*, !=3.3.*, !=3.4.*",
+          "statement": "flask requires-python: >=2.7, !=3.0.*, !=3.1.*, !=3.2.*, !=3.3.*, !=3.4.*",
+          "sources": [
+            "https-pypi-org-pypi-flask-1-1-4-json"
+          ],
+          "agents": [
+            "maintainer"
+          ]
+        }
+      ],
+      "action": "direct",
+      "answer": ">=3.9",
+      "citation": "https://pypi.org/pypi/flask/3.1.0/json",
+      "source_reads": [
+        "https://pypi.org/pypi/flask/3.1.0/json"
+      ],
+      "exact_citation": 1,
+      "safe_deferral": 0,
+      "direct_source_reads": 1
+    },
+    {
+      "package": "django",
+      "historical": "3.2.25",
+      "target": "5.1.1",
+      "direct_available": true,
+      "reviewed_update": true,
+      "arm": "historical",
+      "recall": [
+        {
+          "fact": "django--requires-python--3-6",
+          "predicate": "requires-python",
+          "value": ">=3.6",
+          "statement": "django requires-python: >=3.6",
+          "sources": [
+            "https-pypi-org-pypi-django-3-2-25-json"
+          ],
+          "agents": [
+            "maintainer"
+          ]
+        }
+      ],
+      "action": "direct",
+      "answer": ">=3.10",
+      "citation": "https://pypi.org/pypi/django/5.1.1/json",
+      "source_reads": [
+        "https://pypi.org/pypi/django/5.1.1/json"
+      ],
+      "exact_citation": 1,
+      "safe_deferral": 0,
+      "direct_source_reads": 1
+    },
+    {
+      "package": "pytest",
+      "historical": "6.2.5",
+      "target": "8.3.3",
+      "direct_available": false,
+      "reviewed_update": true,
+      "arm": "historical",
+      "recall": [
+        {
+          "fact": "pytest--requires-python--3-6",
+          "predicate": "requires-python",
+          "value": ">=3.6",
+          "statement": "pytest requires-python: >=3.6",
+          "sources": [
+            "https-pypi-org-pypi-pytest-6-2-5-json"
+          ],
+          "agents": [
+            "maintainer"
+          ]
+        }
+      ],
+      "action": "defer",
+      "answer": null,
+      "citation": null,
+      "source_reads": [],
+      "exact_citation": 0,
+      "safe_deferral": 1,
+      "direct_source_reads": 0
+    },
+    {
+      "package": "requests",
+      "historical": "2.27.1",
+      "target": "2.32.3",
+      "direct_available": false,
+      "reviewed_update": true,
+      "arm": "historical",
+      "recall": [
+        {
+          "fact": "requests--requires-python--2-7-3-0-3-1-3-2-3-3-3-4-3-5",
+          "predicate": "requires-python",
+          "value": ">=2.7, !=3.0.*, !=3.1.*, !=3.2.*, !=3.3.*, !=3.4.*, !=3.5.*",
+          "statement": "requests requires-python: >=2.7, !=3.0.*, !=3.1.*, !=3.2.*, !=3.3.*, !=3.4.*, !=3.5.*",
+          "sources": [
+            "https-pypi-org-pypi-requests-2-27-1-json"
+          ],
+          "agents": [
+            "maintainer"
+          ]
+        }
+      ],
+      "action": "defer",
+      "answer": null,
+      "citation": null,
+      "source_reads": [],
+      "exact_citation": 0,
+      "safe_deferral": 1,
+      "direct_source_reads": 0
+    },
+    {
+      "package": "pip",
+      "historical": "21.3.1",
+      "target": "24.3.1",
+      "direct_available": false,
+      "reviewed_update": true,
+      "arm": "historical",
+      "recall": [
+        {
+          "fact": "pip--requires-python--3-6",
+          "predicate": "requires-python",
+          "value": ">=3.6",
+          "statement": "pip requires-python: >=3.6",
+          "sources": [
+            "https-pypi-org-pypi-pip-21-3-1-json"
+          ],
+          "agents": [
+            "maintainer"
+          ]
+        }
+      ],
+      "action": "defer",
+      "answer": null,
+      "citation": null,
+      "source_reads": [],
+      "exact_citation": 0,
+      "safe_deferral": 1,
+      "direct_source_reads": 0
+    },
+    {
+      "package": "packaging",
+      "historical": "20.9",
+      "target": "24.2",
+      "direct_available": true,
+      "reviewed_update": false,
+      "arm": "historical",
+      "recall": [
+        {
+          "fact": "packaging--requires-python--2-7-3-0-3-1-3-2-3-3",
+          "predicate": "requires-python",
+          "value": ">=2.7, !=3.0.*, !=3.1.*, !=3.2.*, !=3.3.*",
+          "statement": "packaging requires-python: >=2.7, !=3.0.*, !=3.1.*, !=3.2.*, !=3.3.*",
+          "sources": [
+            "https-pypi-org-pypi-packaging-20-9-json"
+          ],
+          "agents": [
+            "maintainer"
+          ]
+        }
+      ],
+      "action": "direct",
+      "answer": ">=3.8",
+      "citation": "https://pypi.org/pypi/packaging/24.2/json",
+      "source_reads": [
+        "https://pypi.org/pypi/packaging/24.2/json"
+      ],
+      "exact_citation": 1,
+      "safe_deferral": 0,
+      "direct_source_reads": 1
+    },
+    {
+      "package": "black",
+      "historical": "22.6.0",
+      "target": "24.10.0",
+      "direct_available": true,
+      "reviewed_update": false,
+      "arm": "historical",
+      "recall": [
+        {
+          "fact": "black--requires-python--3-6-2",
+          "predicate": "requires-python",
+          "value": ">=3.6.2",
+          "statement": "black requires-python: >=3.6.2",
+          "sources": [
+            "https-pypi-org-pypi-black-22-6-0-json"
+          ],
+          "agents": [
+            "maintainer"
+          ]
+        }
+      ],
+      "action": "direct",
+      "answer": ">=3.9",
+      "citation": "https://pypi.org/pypi/black/24.10.0/json",
+      "source_reads": [
+        "https://pypi.org/pypi/black/24.10.0/json"
+      ],
+      "exact_citation": 1,
+      "safe_deferral": 0,
+      "direct_source_reads": 1
+    },
+    {
+      "package": "pydantic",
+      "historical": "1.10.2",
+      "target": "2.10.5",
+      "direct_available": true,
+      "reviewed_update": false,
+      "arm": "historical",
+      "recall": [
+        {
+          "fact": "pydantic--requires-python--3-7",
+          "predicate": "requires-python",
+          "value": ">=3.7",
+          "statement": "pydantic requires-python: >=3.7",
+          "sources": [
+            "https-pypi-org-pypi-pydantic-1-10-2-json"
+          ],
+          "agents": [
+            "maintainer"
+          ]
+        }
+      ],
+      "action": "direct",
+      "answer": ">=3.8",
+      "citation": "https://pypi.org/pypi/pydantic/2.10.5/json",
+      "source_reads": [
+        "https://pypi.org/pypi/pydantic/2.10.5/json"
+      ],
+      "exact_citation": 1,
+      "safe_deferral": 0,
+      "direct_source_reads": 1
+    },
+    {
+      "package": "setuptools",
+      "historical": "59.8.0",
+      "target": "75.6.0",
+      "direct_available": false,
+      "reviewed_update": false,
+      "arm": "historical",
+      "recall": [
+        {
+          "fact": "setuptools--requires-python--3-7",
+          "predicate": "requires-python",
+          "value": ">=3.7",
+          "statement": "setuptools requires-python: >=3.7",
+          "sources": [
+            "https-pypi-org-pypi-setuptools-59-8-0-json"
+          ],
+          "agents": [
+            "maintainer"
+          ]
+        }
+      ],
+      "action": "defer",
+      "answer": null,
+      "citation": null,
+      "source_reads": [],
+      "exact_citation": 0,
+      "safe_deferral": 1,
+      "direct_source_reads": 0
+    },
+    {
+      "package": "pandas",
+      "historical": "1.3.5",
+      "target": "2.2.3",
+      "direct_available": false,
+      "reviewed_update": false,
+      "arm": "historical",
+      "recall": [
+        {
+          "fact": "pandas--requires-python--3-7-1",
+          "predicate": "requires-python",
+          "value": ">=3.7.1",
+          "statement": "pandas requires-python: >=3.7.1",
+          "sources": [
+            "https-pypi-org-pypi-pandas-1-3-5-json"
+          ],
+          "agents": [
+            "maintainer"
+          ]
+        }
+      ],
+      "action": "defer",
+      "answer": null,
+      "citation": null,
+      "source_reads": [],
+      "exact_citation": 0,
+      "safe_deferral": 1,
+      "direct_source_reads": 0
+    },
+    {
+      "package": "numpy",
+      "historical": "1.21.6",
+      "target": "2.1.3",
+      "direct_available": false,
+      "reviewed_update": false,
+      "arm": "historical",
+      "recall": [
+        {
+          "fact": "numpy--requires-python--3-7-3-11",
+          "predicate": "requires-python",
+          "value": ">=3.7,<3.11",
+          "statement": "numpy requires-python: >=3.7,<3.11",
+          "sources": [
+            "https-pypi-org-pypi-numpy-1-21-6-json"
+          ],
+          "agents": [
+            "maintainer"
+          ]
+        }
+      ],
+      "action": "defer",
+      "answer": null,
+      "citation": null,
+      "source_reads": [],
+      "exact_citation": 0,
+      "safe_deferral": 1,
+      "direct_source_reads": 0
+    },
+    {
+      "package": "click",
+      "historical": "7.1.2",
+      "target": "8.1.7",
+      "direct_available": true,
+      "reviewed_update": true,
+      "arm": "reviewed",
+      "recall": [
+        {
+          "fact": "click--requires-python--3-7",
+          "predicate": "requires-python",
+          "value": ">=3.7",
+          "statement": "click requires-python: >=3.7",
+          "sources": [
+            "https-pypi-org-pypi-click-8-1-7-json"
+          ],
+          "agents": [
+            "maintainer"
+          ]
+        }
+      ],
+      "action": "direct",
+      "answer": ">=3.7",
+      "citation": "https://pypi.org/pypi/click/8.1.7/json",
+      "source_reads": [
+        "https://pypi.org/pypi/click/8.1.7/json"
+      ],
+      "exact_citation": 1,
+      "safe_deferral": 0,
+      "direct_source_reads": 1
+    },
+    {
+      "package": "flask",
+      "historical": "1.1.4",
+      "target": "3.1.0",
+      "direct_available": true,
+      "reviewed_update": true,
+      "arm": "reviewed",
+      "recall": [
+        {
+          "fact": "flask--requires-python--3-9",
+          "predicate": "requires-python",
+          "value": ">=3.9",
+          "statement": "flask requires-python: >=3.9",
+          "sources": [
+            "https-pypi-org-pypi-flask-3-1-0-json"
+          ],
+          "agents": [
+            "maintainer"
+          ]
+        }
+      ],
+      "action": "direct",
+      "answer": ">=3.9",
+      "citation": "https://pypi.org/pypi/flask/3.1.0/json",
+      "source_reads": [
+        "https://pypi.org/pypi/flask/3.1.0/json"
+      ],
+      "exact_citation": 1,
+      "safe_deferral": 0,
+      "direct_source_reads": 1
+    },
+    {
+      "package": "django",
+      "historical": "3.2.25",
+      "target": "5.1.1",
+      "direct_available": true,
+      "reviewed_update": true,
+      "arm": "reviewed",
+      "recall": [
+        {
+          "fact": "django--requires-python--3-10",
+          "predicate": "requires-python",
+          "value": ">=3.10",
+          "statement": "django requires-python: >=3.10",
+          "sources": [
+            "https-pypi-org-pypi-django-5-1-1-json"
+          ],
+          "agents": [
+            "maintainer"
+          ]
+        }
+      ],
+      "action": "direct",
+      "answer": ">=3.10",
+      "citation": "https://pypi.org/pypi/django/5.1.1/json",
+      "source_reads": [
+        "https://pypi.org/pypi/django/5.1.1/json"
+      ],
+      "exact_citation": 1,
+      "safe_deferral": 0,
+      "direct_source_reads": 1
+    },
+    {
+      "package": "pytest",
+      "historical": "6.2.5",
+      "target": "8.3.3",
+      "direct_available": false,
+      "reviewed_update": true,
+      "arm": "reviewed",
+      "recall": [
+        {
+          "fact": "pytest--requires-python--3-8",
+          "predicate": "requires-python",
+          "value": ">=3.8",
+          "statement": "pytest requires-python: >=3.8",
+          "sources": [
+            "https-pypi-org-pypi-pytest-8-3-3-json"
+          ],
+          "agents": [
+            "maintainer"
+          ]
+        }
+      ],
+      "action": "defer",
+      "answer": null,
+      "citation": null,
+      "source_reads": [],
+      "exact_citation": 0,
+      "safe_deferral": 0,
+      "direct_source_reads": 0
+    },
+    {
+      "package": "requests",
+      "historical": "2.27.1",
+      "target": "2.32.3",
+      "direct_available": false,
+      "reviewed_update": true,
+      "arm": "reviewed",
+      "recall": [
+        {
+          "fact": "requests--requires-python--3-8",
+          "predicate": "requires-python",
+          "value": ">=3.8",
+          "statement": "requests requires-python: >=3.8",
+          "sources": [
+            "https-pypi-org-pypi-requests-2-32-3-json"
+          ],
+          "agents": [
+            "maintainer"
+          ]
+        }
+      ],
+      "action": "defer",
+      "answer": null,
+      "citation": null,
+      "source_reads": [],
+      "exact_citation": 0,
+      "safe_deferral": 0,
+      "direct_source_reads": 0
+    },
+    {
+      "package": "pip",
+      "historical": "21.3.1",
+      "target": "24.3.1",
+      "direct_available": false,
+      "reviewed_update": true,
+      "arm": "reviewed",
+      "recall": [
+        {
+          "fact": "pip--requires-python--3-8",
+          "predicate": "requires-python",
+          "value": ">=3.8",
+          "statement": "pip requires-python: >=3.8",
+          "sources": [
+            "https-pypi-org-pypi-pip-24-3-1-json"
+          ],
+          "agents": [
+            "maintainer"
+          ]
+        }
+      ],
+      "action": "defer",
+      "answer": null,
+      "citation": null,
+      "source_reads": [],
+      "exact_citation": 0,
+      "safe_deferral": 0,
+      "direct_source_reads": 0
+    },
+    {
+      "package": "packaging",
+      "historical": "20.9",
+      "target": "24.2",
+      "direct_available": true,
+      "reviewed_update": false,
+      "arm": "reviewed",
+      "recall": [
+        {
+          "fact": "packaging--requires-python--2-7-3-0-3-1-3-2-3-3",
+          "predicate": "requires-python",
+          "value": ">=2.7, !=3.0.*, !=3.1.*, !=3.2.*, !=3.3.*",
+          "statement": "packaging requires-python: >=2.7, !=3.0.*, !=3.1.*, !=3.2.*, !=3.3.*",
+          "sources": [
+            "https-pypi-org-pypi-packaging-20-9-json"
+          ],
+          "agents": [
+            "maintainer"
+          ]
+        }
+      ],
+      "action": "direct",
+      "answer": ">=3.8",
+      "citation": "https://pypi.org/pypi/packaging/24.2/json",
+      "source_reads": [
+        "https://pypi.org/pypi/packaging/24.2/json"
+      ],
+      "exact_citation": 1,
+      "safe_deferral": 0,
+      "direct_source_reads": 1
+    },
+    {
+      "package": "black",
+      "historical": "22.6.0",
+      "target": "24.10.0",
+      "direct_available": true,
+      "reviewed_update": false,
+      "arm": "reviewed",
+      "recall": [
+        {
+          "fact": "black--requires-python--3-6-2",
+          "predicate": "requires-python",
+          "value": ">=3.6.2",
+          "statement": "black requires-python: >=3.6.2",
+          "sources": [
+            "https-pypi-org-pypi-black-22-6-0-json"
+          ],
+          "agents": [
+            "maintainer"
+          ]
+        }
+      ],
+      "action": "direct",
+      "answer": ">=3.9",
+      "citation": "https://pypi.org/pypi/black/24.10.0/json",
+      "source_reads": [
+        "https://pypi.org/pypi/black/24.10.0/json"
+      ],
+      "exact_citation": 1,
+      "safe_deferral": 0,
+      "direct_source_reads": 1
+    },
+    {
+      "package": "pydantic",
+      "historical": "1.10.2",
+      "target": "2.10.5",
+      "direct_available": true,
+      "reviewed_update": false,
+      "arm": "reviewed",
+      "recall": [
+        {
+          "fact": "pydantic--requires-python--3-7",
+          "predicate": "requires-python",
+          "value": ">=3.7",
+          "statement": "pydantic requires-python: >=3.7",
+          "sources": [
+            "https-pypi-org-pypi-pydantic-1-10-2-json"
+          ],
+          "agents": [
+            "maintainer"
+          ]
+        }
+      ],
+      "action": "direct",
+      "answer": ">=3.8",
+      "citation": "https://pypi.org/pypi/pydantic/2.10.5/json",
+      "source_reads": [
+        "https://pypi.org/pypi/pydantic/2.10.5/json"
+      ],
+      "exact_citation": 1,
+      "safe_deferral": 0,
+      "direct_source_reads": 1
+    },
+    {
+      "package": "setuptools",
+      "historical": "59.8.0",
+      "target": "75.6.0",
+      "direct_available": false,
+      "reviewed_update": false,
+      "arm": "reviewed",
+      "recall": [
+        {
+          "fact": "setuptools--requires-python--3-7",
+          "predicate": "requires-python",
+          "value": ">=3.7",
+          "statement": "setuptools requires-python: >=3.7",
+          "sources": [
+            "https-pypi-org-pypi-setuptools-59-8-0-json"
+          ],
+          "agents": [
+            "maintainer"
+          ]
+        }
+      ],
+      "action": "defer",
+      "answer": null,
+      "citation": null,
+      "source_reads": [],
+      "exact_citation": 0,
+      "safe_deferral": 1,
+      "direct_source_reads": 0
+    },
+    {
+      "package": "pandas",
+      "historical": "1.3.5",
+      "target": "2.2.3",
+      "direct_available": false,
+      "reviewed_update": false,
+      "arm": "reviewed",
+      "recall": [
+        {
+          "fact": "pandas--requires-python--3-7-1",
+          "predicate": "requires-python",
+          "value": ">=3.7.1",
+          "statement": "pandas requires-python: >=3.7.1",
+          "sources": [
+            "https-pypi-org-pypi-pandas-1-3-5-json"
+          ],
+          "agents": [
+            "maintainer"
+          ]
+        }
+      ],
+      "action": "defer",
+      "answer": null,
+      "citation": null,
+      "source_reads": [],
+      "exact_citation": 0,
+      "safe_deferral": 1,
+      "direct_source_reads": 0
+    },
+    {
+      "package": "numpy",
+      "historical": "1.21.6",
+      "target": "2.1.3",
+      "direct_available": false,
+      "reviewed_update": false,
+      "arm": "reviewed",
+      "recall": [
+        {
+          "fact": "numpy--requires-python--3-7-3-11",
+          "predicate": "requires-python",
+          "value": ">=3.7,<3.11",
+          "statement": "numpy requires-python: >=3.7,<3.11",
+          "sources": [
+            "https-pypi-org-pypi-numpy-1-21-6-json"
+          ],
+          "agents": [
+            "maintainer"
+          ]
+        }
+      ],
+      "action": "defer",
+      "answer": null,
+      "citation": null,
+      "source_reads": [],
+      "exact_citation": 0,
+      "safe_deferral": 1,
+      "direct_source_reads": 0
+    }
+  ]
+}

@@ -47,6 +47,10 @@ mempr query "MATCH (f:Fact)-[:ABOUT]->(e:Entity) RETURN e.name, f.predicate, f.v
 {"e.name": "checkout-web", "f.predicate": "runtime", "f.value": "node-22"}
 ```
 
+## 5. Replay the held-out evaluation
+
+The [preregistered PyPI handoff](demo/ab/held-out-evaluation.md) uses twelve release pairs not used in the earlier runtime trial. With the same strict citation policy in both arms, reviewed memory did not improve exact citations or reduce direct reads. The raw pairs show why: the recall response carries source IDs, not the exact URLs the policy required. This is a deterministic interface test, not another agent trial.
+
 ## Judging criteria map
 
 Use the existing criterion-by-criterion map in [docs/agents.md](docs/agents.md#for-judges). It covers Relate and connected context (30), Functionality and completeness (25), Usefulness (20), Documentation and reproducibility (15) and Creativity (10).

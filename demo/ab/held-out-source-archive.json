@@ -1,0 +1,170 @@
+[
+  {
+    "package": "click",
+    "version": "7.1.2",
+    "url": "https://pypi.org/pypi/click/7.1.2/json",
+    "requires_python": ">=2.7, !=3.0.*, !=3.1.*, !=3.2.*, !=3.3.*, !=3.4.*",
+    "response_sha256": "f3d5d3a3eb90fee24274cd54d7ec1a9b4971aba0ebccec71591c0676c7307479"
+  },
+  {
+    "package": "click",
+    "version": "8.1.7",
+    "url": "https://pypi.org/pypi/click/8.1.7/json",
+    "requires_python": ">=3.7",
+    "response_sha256": "7299cb22def04bee3a0514f506633a20f3061b0c9a7df0503257776c11ba4530"
+  },
+  {
+    "package": "flask",
+    "version": "1.1.4",
+    "url": "https://pypi.org/pypi/flask/1.1.4/json",
+    "requires_python": ">=2.7, !=3.0.*, !=3.1.*, !=3.2.*, !=3.3.*, !=3.4.*",
+    "response_sha256": "e4c952c49a7078a85f485273a9eb53a4b438b05abef1963571e9b11fc0fa06b0"
+  },
+  {
+    "package": "flask",
+    "version": "3.1.0",
+    "url": "https://pypi.org/pypi/flask/3.1.0/json",
+    "requires_python": ">=3.9",
+    "response_sha256": "cdfe69d877104ed87f7d3252968e6004c4613f95b211023433c822fbf05875d7"
+  },
+  {
+    "package": "django",
+    "version": "3.2.25",
+    "url": "https://pypi.org/pypi/django/3.2.25/json",
+    "requires_python": ">=3.6",
+    "response_sha256": "0937a79fe0d303c6fdc2897770a047a18fd8d034df5676e15431d105cb93c1da"
+  },
+  {
+    "package": "django",
+    "version": "5.1.1",
+    "url": "https://pypi.org/pypi/django/5.1.1/json",
+    "requires_python": ">=3.10",
+    "response_sha256": "57b78676f4e572de7299a6fbba7128585927101b05b1accca0e5d62c24ea9237"
+  },
+  {
+    "package": "pytest",
+    "version": "6.2.5",
+    "url": "https://pypi.org/pypi/pytest/6.2.5/json",
+    "requires_python": ">=3.6",
+    "response_sha256": "3f07abc9aea4ed80d08a2088cc7d97837d5c45622f7b29bc1d5723e80e9880e6"
+  },
+  {
+    "package": "pytest",
+    "version": "8.3.3",
+    "url": "https://pypi.org/pypi/pytest/8.3.3/json",
+    "requires_python": ">=3.8",
+    "response_sha256": "c9de7ae04c3784412c423729cc17c331ae8edef919d75ab165b046f64f83c9c1"
+  },
+  {
+    "package": "requests",
+    "version": "2.27.1",
+    "url": "https://pypi.org/pypi/requests/2.27.1/json",
+    "requires_python": ">=2.7, !=3.0.*, !=3.1.*, !=3.2.*, !=3.3.*, !=3.4.*, !=3.5.*",
+    "response_sha256": "d75fc60b067c7fe1417757027c0abb442ae3c5e6ca96e0765f72d5b20c1920d5"
+  },
+  {
+    "package": "requests",
+    "version": "2.32.3",
+    "url": "https://pypi.org/pypi/requests/2.32.3/json",
+    "requires_python": ">=3.8",
+    "response_sha256": "f5190fe51e5a5d086db03fb57ce8c0f778fa53437808e164662a41f4da2f0c2f"
+  },
+  {
+    "package": "pip",
+    "version": "21.3.1",
+    "url": "https://pypi.org/pypi/pip/21.3.1/json",
+    "requires_python": ">=3.6",
+    "response_sha256": "7a9b15338a52701b78e3f8be217ae6181806084a8e32132f6bb5c84965b7ed99"
+  },
+  {
+    "package": "pip",
+    "version": "24.3.1",
+    "url": "https://pypi.org/pypi/pip/24.3.1/json",
+    "requires_python": ">=3.8",
+    "response_sha256": "03b1b1d4b785d40e9059beb6b52bc342d91b09850e8cf8918db5f3e3ddbce3c1"
+  },
+  {
+    "package": "packaging",
+    "version": "20.9",
+    "url": "https://pypi.org/pypi/packaging/20.9/json",
+    "requires_python": ">=2.7, !=3.0.*, !=3.1.*, !=3.2.*, !=3.3.*",
+    "response_sha256": "317bb081c3fd2b9faef4eef1b4aeb060e92a95e897e76054f067242ed8e1a414"
+  },
+  {
+    "package": "packaging",
+    "version": "24.2",
+    "url": "https://pypi.org/pypi/packaging/24.2/json",
+    "requires_python": ">=3.8",
+    "response_sha256": "024cbab74a1d0e92cc7a6571e6b591335da2715cf4b59b5a664898474994b0e9"
+  },
+  {
+    "package": "black",
+    "version": "22.6.0",
+    "url": "https://pypi.org/pypi/black/22.6.0/json",
+    "requires_python": ">=3.6.2",
+    "response_sha256": "fa1efd4762dab77f588eb04d1639a0687ce7257cbd5973f4cb1cca60632f6c20"
+  },
+  {
+    "package": "black",
+    "version": "24.10.0",
+    "url": "https://pypi.org/pypi/black/24.10.0/json",
+    "requires_python": ">=3.9",
+    "response_sha256": "595b8b66b3d0035d779cca1daf81dd44f364f0d7bf2b8f07b8891f5a3ea8634e"
+  },
+  {
+    "package": "pydantic",
+    "version": "1.10.2",
+    "url": "https://pypi.org/pypi/pydantic/1.10.2/json",
+    "requires_python": ">=3.7",
+    "response_sha256": "ebc726aef3007bd222a5f33f213a2ab4cdb14280a0b39a03d3c4d16fc41c841b"
+  },
+  {
+    "package": "pydantic",
+    "version": "2.10.5",
+    "url": "https://pypi.org/pypi/pydantic/2.10.5/json",
+    "requires_python": ">=3.8",
+    "response_sha256": "65ce2a65b004c377f25aa3705be61d0e5c983de3370757ae9a0f71632eda3b9c"
+  },
+  {
+    "package": "setuptools",
+    "version": "59.8.0",
+    "url": "https://pypi.org/pypi/setuptools/59.8.0/json",
+    "requires_python": ">=3.7",
+    "response_sha256": "4bf52b40bf9d2fc9a5f7f5254da54fe052941f9d7d5916a82a29a110ee8efa41"
+  },
+  {
+    "package": "setuptools",
+    "version": "75.6.0",
+    "url": "https://pypi.org/pypi/setuptools/75.6.0/json",
+    "requires_python": ">=3.9",
+    "response_sha256": "bc6e26d46386a81f640e45fdcbc43ecb82844b151785b3d4d4098120e0001c2a"
+  },
+  {
+    "package": "pandas",
+    "version": "1.3.5",
+    "url": "https://pypi.org/pypi/pandas/1.3.5/json",
+    "requires_python": ">=3.7.1",
+    "response_sha256": "869abfbeb8c5fc33cd95a4d1c28f88f6d8c2f4c2aae817fd2c8790b08041de99"
+  },
+  {
+    "package": "pandas",
+    "version": "2.2.3",
+    "url": "https://pypi.org/pypi/pandas/2.2.3/json",
+    "requires_python": ">=3.9",
+    "response_sha256": "cd4666ecf0b0ad318e3c30795d387f152d08dc574a4f92705efaab72a5c2357b"
+  },
+  {
+    "package": "numpy",
+    "version": "1.21.6",
+    "url": "https://pypi.org/pypi/numpy/1.21.6/json",
+    "requires_python": ">=3.7,<3.11",
+    "response_sha256": "1243e17440e3915eac67ad7abe0f7ad5d46ad42fefcb53bcff86d2f0c186e9d7"
+  },
+  {
+    "package": "numpy",
+    "version": "2.1.3",
+    "url": "https://pypi.org/pypi/numpy/2.1.3/json",
+    "requires_python": ">=3.10",
+    "response_sha256": "1012fa636066453f0b0d621d53bc714cf73eb8d9a029351223da5bf3d255245e"
+  }
+]
