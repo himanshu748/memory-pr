@@ -27,7 +27,8 @@ import agent  # noqa: E402
 
 from mempr.export import export, snapshot  # noqa: E402
 from mempr.gitutil import git as read_git  # noqa: E402
-from mempr.memory import fact_name  # noqa: E402
+from mempr.gitutil import merge_tree  # noqa: E402
+from mempr.memory import fact_name, retract  # noqa: E402
 from mempr.vault import note_files  # noqa: E402
 
 # Scenario -> the agent that opens the pull request.
@@ -113,9 +114,33 @@ def build(source: Path = ROOT) -> dict:
             commit(repo, name, f"memory: {summary}", agent.SCENARIOS[scenario])
             specs.append(branch)
 
-        data = export(repo, "main", specs, "memory", "memory-rules.yaml")
+        proposal = "agent/planner-supersede"
+        repair = "challenge/retire-postgres-derived-facts"
+        git(repo, "checkout", "-q", "-b", repair, proposal)
+        retired = [
+            fact_name("payments-api", predicate, value)
+            for predicate, value in [
+                ("backup-job", "nightly-pg-dump"),
+                ("migration-tool", "pg-migrate"),
+                ("restore-drill", "quarterly-pg-restore"),
+            ]
+        ]
+        for fact in retired:
+            retract(vault, fact)
+        commit(
+            repo, "planner", "memory: retire obsolete Postgres procedures, keeping their lineage"
+        )
+        data = export(repo, "main", [*specs, repair], "memory", "memory-rules.yaml")
+        repaired = data["pulls"].pop()
+        challenge = {
+            "proposal": proposal,
+            "repair": repaired,
+            "retired": retired,
+            "proposal_merge_tree": merge_tree(repo, "main", proposal).tree,
+            "repair_merge_tree": merge_tree(repo, "main", repair).tree,
+        }
         history = []
-        for ref in ["stale-base", "main", *specs]:
+        for ref in ["stale-base", "main", *specs, repair]:
             sha, parent, subject = (
                 read_git(repo, "show", "-s", "--format=%H%x00%P%x00%s", ref)
                 .stdout.strip()
@@ -130,7 +155,12 @@ def build(source: Path = ROOT) -> dict:
                     "graph": snapshot(repo, sha, "memory", Path(tmp) / "history" / sha),
                 }
             )
-        return {**data, "history": history, "memory_digest": memory_digest(source)}
+        return {
+            **data,
+            "history": history,
+            "challenge": challenge,
+            "memory_digest": memory_digest(source),
+        }
 
 
 def main() -> None:

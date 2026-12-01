@@ -112,6 +112,12 @@
     <h2 id="history-title">Follow a fact through Git.</h2>
     <p>Step through the bundled demo’s baseline and agent proposals. Each snapshot comes from Relate reading that exact Git tree. Proposals are on separate branches, not a single merged timeline.</p>
   </div>
+  <section class="history-challenge pane" aria-labelledby="history-challenge-title" id="history-challenge" hidden>
+    <h3 id="history-challenge-title">Can this database migration merge?</h3>
+    <p>Compare Git and Relate on the same proposal, then replay a repair. No changes are applied to your repository.</p>
+    <div class="agent-run-actions" id="history-challenge-actions"></div>
+    <div id="history-challenge-result" aria-live="polite"></div>
+  </section>
   <div class="history-controls">
     <button type="button" id="history-prev" disabled>Previous</button>
     <label>Demo commit <select id="history-rev" disabled></select></label>

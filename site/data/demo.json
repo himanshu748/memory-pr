@@ -1,4 +1,736 @@
 {
+ "challenge": {
+  "proposal": "agent/planner-supersede",
+  "proposal_merge_tree": "c8169970fd9c3538f62afb4aa757521fe8111703",
+  "repair": {
+   "after": {
+    "nodes": [
+     {
+      "file": "memory/Agent/planner.md",
+      "id": "Agent/planner",
+      "label": "Agent",
+      "props": {
+       "name": "planner"
+      },
+      "text": "---\ntype: Agent\nname: planner\n---\n"
+     },
+     {
+      "file": "memory/Agent/scout.md",
+      "id": "Agent/scout",
+      "label": "Agent",
+      "props": {
+       "name": "scout"
+      },
+      "text": "---\ntype: Agent\nname: scout\n---\n"
+     },
+     {
+      "file": "memory/Entity/checkout-web.md",
+      "id": "Entity/checkout-web",
+      "label": "Entity",
+      "props": {
+       "name": "checkout-web"
+      },
+      "text": "---\ntype: Entity\nname: checkout-web\n---\n"
+     },
+     {
+      "file": "memory/Entity/ledger-worker.md",
+      "id": "Entity/ledger-worker",
+      "label": "Entity",
+      "props": {
+       "name": "ledger-worker"
+      },
+      "text": "---\ntype: Entity\nname: ledger-worker\n---\n"
+     },
+     {
+      "file": "memory/Entity/payments-api.md",
+      "id": "Entity/payments-api",
+      "label": "Entity",
+      "props": {
+       "name": "payments-api"
+      },
+      "text": "---\ntype: Entity\nname: payments-api\n---\n"
+     },
+     {
+      "file": "memory/Fact/checkout-web--owner--team-storefront.md",
+      "id": "Fact/checkout-web--owner--team-storefront",
+      "label": "Fact",
+      "props": {
+       "body": "checkout-web owner: team-storefront",
+       "name": "checkout-web--owner--team-storefront",
+       "predicate": "owner",
+       "status": "active",
+       "value": "team-storefront"
+      },
+      "text": "---\ntype: Fact\nname: checkout-web--owner--team-storefront\npredicate: owner\nstatus: active\nvalue: team-storefront\nABOUT:\n  - \"[[Entity/checkout-web]]\"\nASSERTED_BY:\n  - \"[[Agent/scout]]\"\nSOURCE:\n  - \"[[Source/demo-project-services-checkout-web-service-yaml]]\"\n---\n\ncheckout-web owner: team-storefront\n"
+     },
+     {
+      "file": "memory/Fact/checkout-web--port--3000.md",
+      "id": "Fact/checkout-web--port--3000",
+      "label": "Fact",
+      "props": {
+       "body": "checkout-web port: 3000",
+       "name": "checkout-web--port--3000",
+       "predicate": "port",
+       "status": "active",
+       "value": "3000"
+      },
+      "text": "---\ntype: Fact\nname: checkout-web--port--3000\npredicate: port\nstatus: active\nvalue: \"3000\"\nABOUT:\n  - \"[[Entity/checkout-web]]\"\nASSERTED_BY:\n  - \"[[Agent/scout]]\"\nSOURCE:\n  - \"[[Source/demo-project-services-checkout-web-service-yaml]]\"\n---\n\ncheckout-web port: 3000\n"
+     },
+     {
+      "file": "memory/Fact/checkout-web--runtime--node-22.md",
+      "id": "Fact/checkout-web--runtime--node-22",
+      "label": "Fact",
+      "props": {
+       "body": "checkout-web runtime: node-22",
+       "name": "checkout-web--runtime--node-22",
+       "predicate": "runtime",
+       "status": "active",
+       "value": "node-22"
+      },
+      "text": "---\ntype: Fact\nname: checkout-web--runtime--node-22\npredicate: runtime\nstatus: active\nvalue: node-22\nABOUT:\n  - \"[[Entity/checkout-web]]\"\nASSERTED_BY:\n  - \"[[Agent/scout]]\"\nSOURCE:\n  - \"[[Source/demo-project-services-checkout-web-service-yaml]]\"\n---\n\ncheckout-web runtime: node-22\n"
+     },
+     {
+      "file": "memory/Fact/ledger-worker--database--postgres-15.md",
+      "id": "Fact/ledger-worker--database--postgres-15",
+      "label": "Fact",
+      "props": {
+       "body": "ledger-worker database: postgres-15",
+       "name": "ledger-worker--database--postgres-15",
+       "predicate": "database",
+       "status": "active",
+       "value": "postgres-15"
+      },
+      "text": "---\ntype: Fact\nname: ledger-worker--database--postgres-15\npredicate: database\nstatus: active\nvalue: postgres-15\nABOUT:\n  - \"[[Entity/ledger-worker]]\"\nASSERTED_BY:\n  - \"[[Agent/scout]]\"\nSOURCE:\n  - \"[[Source/demo-project-services-ledger-worker-service-yaml]]\"\n---\n\nledger-worker database: postgres-15\n"
+     },
+     {
+      "file": "memory/Fact/ledger-worker--owner--team-payments.md",
+      "id": "Fact/ledger-worker--owner--team-payments",
+      "label": "Fact",
+      "props": {
+       "body": "ledger-worker owner: team-payments",
+       "name": "ledger-worker--owner--team-payments",
+       "predicate": "owner",
+       "status": "active",
+       "value": "team-payments"
+      },
+      "text": "---\ntype: Fact\nname: ledger-worker--owner--team-payments\npredicate: owner\nstatus: active\nvalue: team-payments\nABOUT:\n  - \"[[Entity/ledger-worker]]\"\nASSERTED_BY:\n  - \"[[Agent/scout]]\"\nSOURCE:\n  - \"[[Source/demo-project-services-ledger-worker-service-yaml]]\"\n---\n\nledger-worker owner: team-payments\n"
+     },
+     {
+      "file": "memory/Fact/ledger-worker--queue--kafka.md",
+      "id": "Fact/ledger-worker--queue--kafka",
+      "label": "Fact",
+      "props": {
+       "body": "ledger-worker queue: kafka",
+       "name": "ledger-worker--queue--kafka",
+       "predicate": "queue",
+       "status": "active",
+       "value": "kafka"
+      },
+      "text": "---\ntype: Fact\nname: ledger-worker--queue--kafka\npredicate: queue\nstatus: active\nvalue: kafka\nABOUT:\n  - \"[[Entity/ledger-worker]]\"\nASSERTED_BY:\n  - \"[[Agent/scout]]\"\nSOURCE:\n  - \"[[Source/demo-project-services-ledger-worker-service-yaml]]\"\n---\n\nledger-worker queue: kafka\n"
+     },
+     {
+      "file": "memory/Fact/ledger-worker--runtime--go-1-23.md",
+      "id": "Fact/ledger-worker--runtime--go-1-23",
+      "label": "Fact",
+      "props": {
+       "body": "ledger-worker runtime: go-1.23",
+       "name": "ledger-worker--runtime--go-1-23",
+       "predicate": "runtime",
+       "status": "active",
+       "value": "go-1.23"
+      },
+      "text": "---\ntype: Fact\nname: ledger-worker--runtime--go-1-23\npredicate: runtime\nstatus: active\nvalue: go-1.23\nABOUT:\n  - \"[[Entity/ledger-worker]]\"\nASSERTED_BY:\n  - \"[[Agent/scout]]\"\nSOURCE:\n  - \"[[Source/demo-project-services-ledger-worker-service-yaml]]\"\n---\n\nledger-worker runtime: go-1.23\n"
+     },
+     {
+      "file": "memory/Fact/payments-api--backup-job--nightly-pg-dump.md",
+      "id": "Fact/payments-api--backup-job--nightly-pg-dump",
+      "label": "Fact",
+      "props": {
+       "body": "payments-api backup-job: nightly-pg-dump",
+       "name": "payments-api--backup-job--nightly-pg-dump",
+       "predicate": "backup-job",
+       "status": "retracted",
+       "value": "nightly-pg-dump"
+      },
+      "text": "---\ntype: Fact\nname: payments-api--backup-job--nightly-pg-dump\npredicate: backup-job\nstatus: retracted\nvalue: nightly-pg-dump\nABOUT:\n  - \"[[Entity/payments-api]]\"\nASSERTED_BY:\n  - \"[[Agent/scout]]\"\nDERIVED_FROM:\n  - \"[[Fact/payments-api--database--postgres-15]]\"\nSOURCE:\n  - \"[[Source/demo-project-services-payments-api-service-yaml]]\"\n---\n\npayments-api backup-job: nightly-pg-dump\n"
+     },
+     {
+      "file": "memory/Fact/payments-api--database--cockroachdb-24.md",
+      "id": "Fact/payments-api--database--cockroachdb-24",
+      "label": "Fact",
+      "props": {
+       "body": "payments-api moves to CockroachDB 24.",
+       "name": "payments-api--database--cockroachdb-24",
+       "predicate": "database",
+       "status": "active",
+       "value": "cockroachdb-24"
+      },
+      "text": "---\ntype: Fact\nname: payments-api--database--cockroachdb-24\npredicate: database\nstatus: active\nvalue: cockroachdb-24\nABOUT:\n  - \"[[Entity/payments-api]]\"\nASSERTED_BY:\n  - \"[[Agent/planner]]\"\nSOURCE:\n  - \"[[Source/demo-project-docs-migration-2026-md]]\"\nSUPERSEDES:\n  - \"[[Fact/payments-api--database--postgres-15]]\"\n---\n\npayments-api moves to CockroachDB 24.\n"
+     },
+     {
+      "file": "memory/Fact/payments-api--database--postgres-15.md",
+      "id": "Fact/payments-api--database--postgres-15",
+      "label": "Fact",
+      "props": {
+       "body": "payments-api database: postgres-15",
+       "name": "payments-api--database--postgres-15",
+       "predicate": "database",
+       "status": "active",
+       "value": "postgres-15",
+       "verified": "by-auditor"
+      },
+      "text": "---\ntype: Fact\nname: payments-api--database--postgres-15\npredicate: database\nstatus: active\nvalue: postgres-15\nverified: by-auditor\nABOUT:\n  - \"[[Entity/payments-api]]\"\nASSERTED_BY:\n  - \"[[Agent/scout]]\"\nSOURCE:\n  - \"[[Source/demo-project-services-payments-api-service-yaml]]\"\n---\n\npayments-api database: postgres-15\n"
+     },
+     {
+      "file": "memory/Fact/payments-api--migration-tool--pg-migrate.md",
+      "id": "Fact/payments-api--migration-tool--pg-migrate",
+      "label": "Fact",
+      "props": {
+       "body": "payments-api migration-tool: pg-migrate",
+       "name": "payments-api--migration-tool--pg-migrate",
+       "predicate": "migration-tool",
+       "status": "retracted",
+       "value": "pg-migrate"
+      },
+      "text": "---\ntype: Fact\nname: payments-api--migration-tool--pg-migrate\npredicate: migration-tool\nstatus: retracted\nvalue: pg-migrate\nABOUT:\n  - \"[[Entity/payments-api]]\"\nASSERTED_BY:\n  - \"[[Agent/scout]]\"\nDERIVED_FROM:\n  - \"[[Fact/payments-api--database--postgres-15]]\"\nSOURCE:\n  - \"[[Source/demo-project-services-payments-api-service-yaml]]\"\n---\n\npayments-api migration-tool: pg-migrate\n"
+     },
+     {
+      "file": "memory/Fact/payments-api--owner--team-payments.md",
+      "id": "Fact/payments-api--owner--team-payments",
+      "label": "Fact",
+      "props": {
+       "body": "payments-api owner: team-payments",
+       "name": "payments-api--owner--team-payments",
+       "predicate": "owner",
+       "status": "active",
+       "value": "team-payments"
+      },
+      "text": "---\ntype: Fact\nname: payments-api--owner--team-payments\npredicate: owner\nstatus: active\nvalue: team-payments\nABOUT:\n  - \"[[Entity/payments-api]]\"\nASSERTED_BY:\n  - \"[[Agent/scout]]\"\nSOURCE:\n  - \"[[Source/demo-project-services-payments-api-service-yaml]]\"\n---\n\npayments-api owner: team-payments\n"
+     },
+     {
+      "file": "memory/Fact/payments-api--queue--kafka.md",
+      "id": "Fact/payments-api--queue--kafka",
+      "label": "Fact",
+      "props": {
+       "body": "payments-api queue: kafka",
+       "name": "payments-api--queue--kafka",
+       "predicate": "queue",
+       "status": "active",
+       "value": "kafka"
+      },
+      "text": "---\ntype: Fact\nname: payments-api--queue--kafka\npredicate: queue\nstatus: active\nvalue: kafka\nABOUT:\n  - \"[[Entity/payments-api]]\"\nASSERTED_BY:\n  - \"[[Agent/scout]]\"\nSOURCE:\n  - \"[[Source/demo-project-services-payments-api-service-yaml]]\"\n---\n\npayments-api queue: kafka\n"
+     },
+     {
+      "file": "memory/Fact/payments-api--restore-drill--quarterly-pg-restore.md",
+      "id": "Fact/payments-api--restore-drill--quarterly-pg-restore",
+      "label": "Fact",
+      "props": {
+       "body": "payments-api restore-drill: quarterly-pg-restore",
+       "name": "payments-api--restore-drill--quarterly-pg-restore",
+       "predicate": "restore-drill",
+       "status": "retracted",
+       "value": "quarterly-pg-restore"
+      },
+      "text": "---\ntype: Fact\nname: payments-api--restore-drill--quarterly-pg-restore\npredicate: restore-drill\nstatus: retracted\nvalue: quarterly-pg-restore\nABOUT:\n  - \"[[Entity/payments-api]]\"\nASSERTED_BY:\n  - \"[[Agent/scout]]\"\nDERIVED_FROM:\n  - \"[[Fact/payments-api--backup-job--nightly-pg-dump]]\"\nSOURCE:\n  - \"[[Source/demo-project-services-payments-api-service-yaml]]\"\n---\n\npayments-api restore-drill: quarterly-pg-restore\n"
+     },
+     {
+      "file": "memory/Fact/payments-api--runtime--python-3-12.md",
+      "id": "Fact/payments-api--runtime--python-3-12",
+      "label": "Fact",
+      "props": {
+       "body": "payments-api runtime: python-3.12",
+       "name": "payments-api--runtime--python-3-12",
+       "predicate": "runtime",
+       "status": "active",
+       "value": "python-3.12"
+      },
+      "text": "---\ntype: Fact\nname: payments-api--runtime--python-3-12\npredicate: runtime\nstatus: active\nvalue: python-3.12\nABOUT:\n  - \"[[Entity/payments-api]]\"\nASSERTED_BY:\n  - \"[[Agent/scout]]\"\nSOURCE:\n  - \"[[Source/demo-project-services-payments-api-service-yaml]]\"\n---\n\npayments-api runtime: python-3.12\n"
+     },
+     {
+      "file": "memory/Predicate/owner.md",
+      "id": "Predicate/owner",
+      "label": "Predicate",
+      "props": {
+       "cardinality": "many",
+       "name": "owner"
+      },
+      "text": "---\ntype: Predicate\ncardinality: many\nname: owner\n---\n"
+     },
+     {
+      "file": "memory/Source/demo-project-docs-migration-2026-md.md",
+      "id": "Source/demo-project-docs-migration-2026-md",
+      "label": "Source",
+      "props": {
+       "name": "demo-project-docs-migration-2026-md",
+       "uri": "demo/project/docs/migration-2026.md"
+      },
+      "text": "---\ntype: Source\nname: demo-project-docs-migration-2026-md\nuri: demo/project/docs/migration-2026.md\n---\n"
+     },
+     {
+      "file": "memory/Source/demo-project-services-checkout-web-service-yaml.md",
+      "id": "Source/demo-project-services-checkout-web-service-yaml",
+      "label": "Source",
+      "props": {
+       "name": "demo-project-services-checkout-web-service-yaml",
+       "uri": "demo/project/services/checkout-web/service.yaml"
+      },
+      "text": "---\ntype: Source\nname: demo-project-services-checkout-web-service-yaml\nuri: demo/project/services/checkout-web/service.yaml\n---\n"
+     },
+     {
+      "file": "memory/Source/demo-project-services-ledger-worker-service-yaml.md",
+      "id": "Source/demo-project-services-ledger-worker-service-yaml",
+      "label": "Source",
+      "props": {
+       "name": "demo-project-services-ledger-worker-service-yaml",
+       "uri": "demo/project/services/ledger-worker/service.yaml"
+      },
+      "text": "---\ntype: Source\nname: demo-project-services-ledger-worker-service-yaml\nuri: demo/project/services/ledger-worker/service.yaml\n---\n"
+     },
+     {
+      "file": "memory/Source/demo-project-services-payments-api-service-yaml.md",
+      "id": "Source/demo-project-services-payments-api-service-yaml",
+      "label": "Source",
+      "props": {
+       "name": "demo-project-services-payments-api-service-yaml",
+       "uri": "demo/project/services/payments-api/service.yaml"
+      },
+      "text": "---\ntype: Source\nname: demo-project-services-payments-api-service-yaml\nuri: demo/project/services/payments-api/service.yaml\n---\n"
+     }
+    ],
+    "rels": [
+     {
+      "props": {},
+      "source": "Fact/checkout-web--owner--team-storefront",
+      "target": "Entity/checkout-web",
+      "type": "ABOUT"
+     },
+     {
+      "props": {},
+      "source": "Fact/checkout-web--owner--team-storefront",
+      "target": "Agent/scout",
+      "type": "ASSERTED_BY"
+     },
+     {
+      "props": {},
+      "source": "Fact/checkout-web--owner--team-storefront",
+      "target": "Source/demo-project-services-checkout-web-service-yaml",
+      "type": "SOURCE"
+     },
+     {
+      "props": {},
+      "source": "Fact/checkout-web--port--3000",
+      "target": "Entity/checkout-web",
+      "type": "ABOUT"
+     },
+     {
+      "props": {},
+      "source": "Fact/checkout-web--port--3000",
+      "target": "Agent/scout",
+      "type": "ASSERTED_BY"
+     },
+     {
+      "props": {},
+      "source": "Fact/checkout-web--port--3000",
+      "target": "Source/demo-project-services-checkout-web-service-yaml",
+      "type": "SOURCE"
+     },
+     {
+      "props": {},
+      "source": "Fact/checkout-web--runtime--node-22",
+      "target": "Entity/checkout-web",
+      "type": "ABOUT"
+     },
+     {
+      "props": {},
+      "source": "Fact/checkout-web--runtime--node-22",
+      "target": "Agent/scout",
+      "type": "ASSERTED_BY"
+     },
+     {
+      "props": {},
+      "source": "Fact/checkout-web--runtime--node-22",
+      "target": "Source/demo-project-services-checkout-web-service-yaml",
+      "type": "SOURCE"
+     },
+     {
+      "props": {},
+      "source": "Fact/ledger-worker--database--postgres-15",
+      "target": "Entity/ledger-worker",
+      "type": "ABOUT"
+     },
+     {
+      "props": {},
+      "source": "Fact/ledger-worker--database--postgres-15",
+      "target": "Agent/scout",
+      "type": "ASSERTED_BY"
+     },
+     {
+      "props": {},
+      "source": "Fact/ledger-worker--database--postgres-15",
+      "target": "Source/demo-project-services-ledger-worker-service-yaml",
+      "type": "SOURCE"
+     },
+     {
+      "props": {},
+      "source": "Fact/ledger-worker--owner--team-payments",
+      "target": "Entity/ledger-worker",
+      "type": "ABOUT"
+     },
+     {
+      "props": {},
+      "source": "Fact/ledger-worker--owner--team-payments",
+      "target": "Agent/scout",
+      "type": "ASSERTED_BY"
+     },
+     {
+      "props": {},
+      "source": "Fact/ledger-worker--owner--team-payments",
+      "target": "Source/demo-project-services-ledger-worker-service-yaml",
+      "type": "SOURCE"
+     },
+     {
+      "props": {},
+      "source": "Fact/ledger-worker--queue--kafka",
+      "target": "Entity/ledger-worker",
+      "type": "ABOUT"
+     },
+     {
+      "props": {},
+      "source": "Fact/ledger-worker--queue--kafka",
+      "target": "Agent/scout",
+      "type": "ASSERTED_BY"
+     },
+     {
+      "props": {},
+      "source": "Fact/ledger-worker--queue--kafka",
+      "target": "Source/demo-project-services-ledger-worker-service-yaml",
+      "type": "SOURCE"
+     },
+     {
+      "props": {},
+      "source": "Fact/ledger-worker--runtime--go-1-23",
+      "target": "Entity/ledger-worker",
+      "type": "ABOUT"
+     },
+     {
+      "props": {},
+      "source": "Fact/ledger-worker--runtime--go-1-23",
+      "target": "Agent/scout",
+      "type": "ASSERTED_BY"
+     },
+     {
+      "props": {},
+      "source": "Fact/ledger-worker--runtime--go-1-23",
+      "target": "Source/demo-project-services-ledger-worker-service-yaml",
+      "type": "SOURCE"
+     },
+     {
+      "props": {},
+      "source": "Fact/payments-api--backup-job--nightly-pg-dump",
+      "target": "Entity/payments-api",
+      "type": "ABOUT"
+     },
+     {
+      "props": {},
+      "source": "Fact/payments-api--backup-job--nightly-pg-dump",
+      "target": "Agent/scout",
+      "type": "ASSERTED_BY"
+     },
+     {
+      "props": {},
+      "source": "Fact/payments-api--backup-job--nightly-pg-dump",
+      "target": "Fact/payments-api--database--postgres-15",
+      "type": "DERIVED_FROM"
+     },
+     {
+      "props": {},
+      "source": "Fact/payments-api--backup-job--nightly-pg-dump",
+      "target": "Source/demo-project-services-payments-api-service-yaml",
+      "type": "SOURCE"
+     },
+     {
+      "props": {},
+      "source": "Fact/payments-api--database--cockroachdb-24",
+      "target": "Entity/payments-api",
+      "type": "ABOUT"
+     },
+     {
+      "props": {},
+      "source": "Fact/payments-api--database--cockroachdb-24",
+      "target": "Agent/planner",
+      "type": "ASSERTED_BY"
+     },
+     {
+      "props": {},
+      "source": "Fact/payments-api--database--cockroachdb-24",
+      "target": "Source/demo-project-docs-migration-2026-md",
+      "type": "SOURCE"
+     },
+     {
+      "props": {},
+      "source": "Fact/payments-api--database--cockroachdb-24",
+      "target": "Fact/payments-api--database--postgres-15",
+      "type": "SUPERSEDES"
+     },
+     {
+      "props": {},
+      "source": "Fact/payments-api--database--postgres-15",
+      "target": "Entity/payments-api",
+      "type": "ABOUT"
+     },
+     {
+      "props": {},
+      "source": "Fact/payments-api--database--postgres-15",
+      "target": "Agent/scout",
+      "type": "ASSERTED_BY"
+     },
+     {
+      "props": {},
+      "source": "Fact/payments-api--database--postgres-15",
+      "target": "Source/demo-project-services-payments-api-service-yaml",
+      "type": "SOURCE"
+     },
+     {
+      "props": {},
+      "source": "Fact/payments-api--migration-tool--pg-migrate",
+      "target": "Entity/payments-api",
+      "type": "ABOUT"
+     },
+     {
+      "props": {},
+      "source": "Fact/payments-api--migration-tool--pg-migrate",
+      "target": "Agent/scout",
+      "type": "ASSERTED_BY"
+     },
+     {
+      "props": {},
+      "source": "Fact/payments-api--migration-tool--pg-migrate",
+      "target": "Fact/payments-api--database--postgres-15",
+      "type": "DERIVED_FROM"
+     },
+     {
+      "props": {},
+      "source": "Fact/payments-api--migration-tool--pg-migrate",
+      "target": "Source/demo-project-services-payments-api-service-yaml",
+      "type": "SOURCE"
+     },
+     {
+      "props": {},
+      "source": "Fact/payments-api--owner--team-payments",
+      "target": "Entity/payments-api",
+      "type": "ABOUT"
+     },
+     {
+      "props": {},
+      "source": "Fact/payments-api--owner--team-payments",
+      "target": "Agent/scout",
+      "type": "ASSERTED_BY"
+     },
+     {
+      "props": {},
+      "source": "Fact/payments-api--owner--team-payments",
+      "target": "Source/demo-project-services-payments-api-service-yaml",
+      "type": "SOURCE"
+     },
+     {
+      "props": {},
+      "source": "Fact/payments-api--queue--kafka",
+      "target": "Entity/payments-api",
+      "type": "ABOUT"
+     },
+     {
+      "props": {},
+      "source": "Fact/payments-api--queue--kafka",
+      "target": "Agent/scout",
+      "type": "ASSERTED_BY"
+     },
+     {
+      "props": {},
+      "source": "Fact/payments-api--queue--kafka",
+      "target": "Source/demo-project-services-payments-api-service-yaml",
+      "type": "SOURCE"
+     },
+     {
+      "props": {},
+      "source": "Fact/payments-api--restore-drill--quarterly-pg-restore",
+      "target": "Entity/payments-api",
+      "type": "ABOUT"
+     },
+     {
+      "props": {},
+      "source": "Fact/payments-api--restore-drill--quarterly-pg-restore",
+      "target": "Agent/scout",
+      "type": "ASSERTED_BY"
+     },
+     {
+      "props": {},
+      "source": "Fact/payments-api--restore-drill--quarterly-pg-restore",
+      "target": "Fact/payments-api--backup-job--nightly-pg-dump",
+      "type": "DERIVED_FROM"
+     },
+     {
+      "props": {},
+      "source": "Fact/payments-api--restore-drill--quarterly-pg-restore",
+      "target": "Source/demo-project-services-payments-api-service-yaml",
+      "type": "SOURCE"
+     },
+     {
+      "props": {},
+      "source": "Fact/payments-api--runtime--python-3-12",
+      "target": "Entity/payments-api",
+      "type": "ABOUT"
+     },
+     {
+      "props": {},
+      "source": "Fact/payments-api--runtime--python-3-12",
+      "target": "Agent/scout",
+      "type": "ASSERTED_BY"
+     },
+     {
+      "props": {},
+      "source": "Fact/payments-api--runtime--python-3-12",
+      "target": "Source/demo-project-services-payments-api-service-yaml",
+      "type": "SOURCE"
+     }
+    ]
+   },
+   "author": "planner-agent",
+   "blocked": false,
+   "comment": "<!-- mempr-review -->\n## Memory review: passed\n\nThis pull request adds **3 notes, 4 links, 8 properties** and removes **3 properties** in the memory graph.\n\n<details><summary>Graph changes in this pull request</summary>\n\n- added note `Agent/planner`\n- added note `Fact/payments-api--database--cockroachdb-24`\n- added note `Source/demo-project-docs-migration-2026-md`\n- added `Fact/payments-api--database--cockroachdb-24` -[:ABOUT]-> `Entity/payments-api`\n- added `Fact/payments-api--database--cockroachdb-24` -[:ASSERTED_BY]-> `Agent/planner`\n- added `Fact/payments-api--database--cockroachdb-24` -[:SOURCE]-> `Source/demo-project-docs-migration-2026-md`\n- added `Fact/payments-api--database--cockroachdb-24` -[:SUPERSEDES]-> `Fact/payments-api--database--postgres-15`\n- added `Fact/payments-api--backup-job--nightly-pg-dump`.status = `retracted`\n- added `Fact/payments-api--database--cockroachdb-24`.body = `payments-api moves to CockroachDB 24.`\n- added `Fact/payments-api--database--cockroachdb-24`.predicate = `database`\n- added `Fact/payments-api--database--cockroachdb-24`.status = `active`\n- added `Fact/payments-api--database--cockroachdb-24`.value = `cockroachdb-24`\n- added `Fact/payments-api--migration-tool--pg-migrate`.status = `retracted`\n- added `Fact/payments-api--restore-drill--quarterly-pg-restore`.status = `retracted`\n- added `Source/demo-project-docs-migration-2026-md`.uri = `demo/project/docs/migration-2026.md`\n- removed `Fact/payments-api--backup-job--nightly-pg-dump`.status = `active`\n- removed `Fact/payments-api--migration-tool--pg-migrate`.status = `active`\n- removed `Fact/payments-api--restore-drill--quarterly-pg-restore`.status = `active`\n\n</details>\n\n<sub>Checked by mempr with Relate: base `35ddba2`, head `fd0f170`, common ancestor `35ddba2`. Each rule is a Cypher query over the merged graph.</sub>\n",
+   "description": "",
+   "id": "challenge/retire-postgres-derived-facts",
+   "problems": [],
+   "review": {
+    "added": [
+     [
+      "node",
+      "Agent/planner"
+     ],
+     [
+      "node",
+      "Fact/payments-api--database--cockroachdb-24"
+     ],
+     [
+      "node",
+      "Source/demo-project-docs-migration-2026-md"
+     ],
+     [
+      "prop",
+      "Fact/payments-api--backup-job--nightly-pg-dump",
+      "status",
+      "\"retracted\""
+     ],
+     [
+      "prop",
+      "Fact/payments-api--database--cockroachdb-24",
+      "body",
+      "\"payments-api moves to CockroachDB 24.\""
+     ],
+     [
+      "prop",
+      "Fact/payments-api--database--cockroachdb-24",
+      "predicate",
+      "\"database\""
+     ],
+     [
+      "prop",
+      "Fact/payments-api--database--cockroachdb-24",
+      "status",
+      "\"active\""
+     ],
+     [
+      "prop",
+      "Fact/payments-api--database--cockroachdb-24",
+      "value",
+      "\"cockroachdb-24\""
+     ],
+     [
+      "prop",
+      "Fact/payments-api--migration-tool--pg-migrate",
+      "status",
+      "\"retracted\""
+     ],
+     [
+      "prop",
+      "Fact/payments-api--restore-drill--quarterly-pg-restore",
+      "status",
+      "\"retracted\""
+     ],
+     [
+      "prop",
+      "Source/demo-project-docs-migration-2026-md",
+      "uri",
+      "\"demo/project/docs/migration-2026.md\""
+     ],
+     [
+      "rel",
+      "Fact/payments-api--database--cockroachdb-24",
+      "ABOUT",
+      "Entity/payments-api",
+      "{}"
+     ],
+     [
+      "rel",
+      "Fact/payments-api--database--cockroachdb-24",
+      "ASSERTED_BY",
+      "Agent/planner",
+      "{}"
+     ],
+     [
+      "rel",
+      "Fact/payments-api--database--cockroachdb-24",
+      "SOURCE",
+      "Source/demo-project-docs-migration-2026-md",
+      "{}"
+     ],
+     [
+      "rel",
+      "Fact/payments-api--database--cockroachdb-24",
+      "SUPERSEDES",
+      "Fact/payments-api--database--postgres-15",
+      "{}"
+     ]
+    ],
+    "base": "35ddba271f8aca29a414265124450c737b03e92c",
+    "blocked": false,
+    "dropped": [],
+    "file_issues": [],
+    "findings": [],
+    "git_conflicts": [],
+    "head": "fd0f170d126b85d674bfd9f3f762e6647736015e",
+    "merge_base": "35ddba271f8aca29a414265124450c737b03e92c",
+    "problems": 0,
+    "property_conflicts": [],
+    "removed": [
+     [
+      "prop",
+      "Fact/payments-api--backup-job--nightly-pg-dump",
+      "status",
+      "\"active\""
+     ],
+     [
+      "prop",
+      "Fact/payments-api--migration-tool--pg-migrate",
+      "status",
+      "\"active\""
+     ],
+     [
+      "prop",
+      "Fact/payments-api--restore-drill--quarterly-pg-restore",
+      "status",
+      "\"active\""
+     ]
+    ]
+   },
+   "title": "memory: retire obsolete Postgres procedures, keeping their lineage"
+  },
+  "repair_merge_tree": "865f367ed9ba9c2b3d6fdf468d8e48185d5035e5",
+  "retired": [
+   "payments-api--backup-job--nightly-pg-dump",
+   "payments-api--migration-tool--pg-migrate",
+   "payments-api--restore-drill--quarterly-pg-restore"
+  ]
+ },
  "format": 1,
  "history": [
   {
@@ -4660,6 +5392,603 @@
    "ref": "agent/mapper-clean",
    "sha": "e0a18051d25925429d7caf9f204cba3cd9ebe559",
    "subject": "memory: Learned that checkout-web calls payments-api."
+  },
+  {
+   "graph": {
+    "nodes": [
+     {
+      "file": "memory/Agent/planner.md",
+      "id": "Agent/planner",
+      "label": "Agent",
+      "props": {
+       "name": "planner"
+      },
+      "text": "---\ntype: Agent\nname: planner\n---\n"
+     },
+     {
+      "file": "memory/Agent/scout.md",
+      "id": "Agent/scout",
+      "label": "Agent",
+      "props": {
+       "name": "scout"
+      },
+      "text": "---\ntype: Agent\nname: scout\n---\n"
+     },
+     {
+      "file": "memory/Entity/checkout-web.md",
+      "id": "Entity/checkout-web",
+      "label": "Entity",
+      "props": {
+       "name": "checkout-web"
+      },
+      "text": "---\ntype: Entity\nname: checkout-web\n---\n"
+     },
+     {
+      "file": "memory/Entity/ledger-worker.md",
+      "id": "Entity/ledger-worker",
+      "label": "Entity",
+      "props": {
+       "name": "ledger-worker"
+      },
+      "text": "---\ntype: Entity\nname: ledger-worker\n---\n"
+     },
+     {
+      "file": "memory/Entity/payments-api.md",
+      "id": "Entity/payments-api",
+      "label": "Entity",
+      "props": {
+       "name": "payments-api"
+      },
+      "text": "---\ntype: Entity\nname: payments-api\n---\n"
+     },
+     {
+      "file": "memory/Fact/checkout-web--owner--team-storefront.md",
+      "id": "Fact/checkout-web--owner--team-storefront",
+      "label": "Fact",
+      "props": {
+       "body": "checkout-web owner: team-storefront",
+       "name": "checkout-web--owner--team-storefront",
+       "predicate": "owner",
+       "status": "active",
+       "value": "team-storefront"
+      },
+      "text": "---\ntype: Fact\nname: checkout-web--owner--team-storefront\npredicate: owner\nstatus: active\nvalue: team-storefront\nABOUT:\n  - \"[[Entity/checkout-web]]\"\nASSERTED_BY:\n  - \"[[Agent/scout]]\"\nSOURCE:\n  - \"[[Source/demo-project-services-checkout-web-service-yaml]]\"\n---\n\ncheckout-web owner: team-storefront\n"
+     },
+     {
+      "file": "memory/Fact/checkout-web--port--3000.md",
+      "id": "Fact/checkout-web--port--3000",
+      "label": "Fact",
+      "props": {
+       "body": "checkout-web port: 3000",
+       "name": "checkout-web--port--3000",
+       "predicate": "port",
+       "status": "active",
+       "value": "3000"
+      },
+      "text": "---\ntype: Fact\nname: checkout-web--port--3000\npredicate: port\nstatus: active\nvalue: \"3000\"\nABOUT:\n  - \"[[Entity/checkout-web]]\"\nASSERTED_BY:\n  - \"[[Agent/scout]]\"\nSOURCE:\n  - \"[[Source/demo-project-services-checkout-web-service-yaml]]\"\n---\n\ncheckout-web port: 3000\n"
+     },
+     {
+      "file": "memory/Fact/checkout-web--runtime--node-22.md",
+      "id": "Fact/checkout-web--runtime--node-22",
+      "label": "Fact",
+      "props": {
+       "body": "checkout-web runtime: node-22",
+       "name": "checkout-web--runtime--node-22",
+       "predicate": "runtime",
+       "status": "active",
+       "value": "node-22"
+      },
+      "text": "---\ntype: Fact\nname: checkout-web--runtime--node-22\npredicate: runtime\nstatus: active\nvalue: node-22\nABOUT:\n  - \"[[Entity/checkout-web]]\"\nASSERTED_BY:\n  - \"[[Agent/scout]]\"\nSOURCE:\n  - \"[[Source/demo-project-services-checkout-web-service-yaml]]\"\n---\n\ncheckout-web runtime: node-22\n"
+     },
+     {
+      "file": "memory/Fact/ledger-worker--database--postgres-15.md",
+      "id": "Fact/ledger-worker--database--postgres-15",
+      "label": "Fact",
+      "props": {
+       "body": "ledger-worker database: postgres-15",
+       "name": "ledger-worker--database--postgres-15",
+       "predicate": "database",
+       "status": "active",
+       "value": "postgres-15"
+      },
+      "text": "---\ntype: Fact\nname: ledger-worker--database--postgres-15\npredicate: database\nstatus: active\nvalue: postgres-15\nABOUT:\n  - \"[[Entity/ledger-worker]]\"\nASSERTED_BY:\n  - \"[[Agent/scout]]\"\nSOURCE:\n  - \"[[Source/demo-project-services-ledger-worker-service-yaml]]\"\n---\n\nledger-worker database: postgres-15\n"
+     },
+     {
+      "file": "memory/Fact/ledger-worker--owner--team-payments.md",
+      "id": "Fact/ledger-worker--owner--team-payments",
+      "label": "Fact",
+      "props": {
+       "body": "ledger-worker owner: team-payments",
+       "name": "ledger-worker--owner--team-payments",
+       "predicate": "owner",
+       "status": "active",
+       "value": "team-payments"
+      },
+      "text": "---\ntype: Fact\nname: ledger-worker--owner--team-payments\npredicate: owner\nstatus: active\nvalue: team-payments\nABOUT:\n  - \"[[Entity/ledger-worker]]\"\nASSERTED_BY:\n  - \"[[Agent/scout]]\"\nSOURCE:\n  - \"[[Source/demo-project-services-ledger-worker-service-yaml]]\"\n---\n\nledger-worker owner: team-payments\n"
+     },
+     {
+      "file": "memory/Fact/ledger-worker--queue--kafka.md",
+      "id": "Fact/ledger-worker--queue--kafka",
+      "label": "Fact",
+      "props": {
+       "body": "ledger-worker queue: kafka",
+       "name": "ledger-worker--queue--kafka",
+       "predicate": "queue",
+       "status": "active",
+       "value": "kafka"
+      },
+      "text": "---\ntype: Fact\nname: ledger-worker--queue--kafka\npredicate: queue\nstatus: active\nvalue: kafka\nABOUT:\n  - \"[[Entity/ledger-worker]]\"\nASSERTED_BY:\n  - \"[[Agent/scout]]\"\nSOURCE:\n  - \"[[Source/demo-project-services-ledger-worker-service-yaml]]\"\n---\n\nledger-worker queue: kafka\n"
+     },
+     {
+      "file": "memory/Fact/ledger-worker--runtime--go-1-23.md",
+      "id": "Fact/ledger-worker--runtime--go-1-23",
+      "label": "Fact",
+      "props": {
+       "body": "ledger-worker runtime: go-1.23",
+       "name": "ledger-worker--runtime--go-1-23",
+       "predicate": "runtime",
+       "status": "active",
+       "value": "go-1.23"
+      },
+      "text": "---\ntype: Fact\nname: ledger-worker--runtime--go-1-23\npredicate: runtime\nstatus: active\nvalue: go-1.23\nABOUT:\n  - \"[[Entity/ledger-worker]]\"\nASSERTED_BY:\n  - \"[[Agent/scout]]\"\nSOURCE:\n  - \"[[Source/demo-project-services-ledger-worker-service-yaml]]\"\n---\n\nledger-worker runtime: go-1.23\n"
+     },
+     {
+      "file": "memory/Fact/payments-api--backup-job--nightly-pg-dump.md",
+      "id": "Fact/payments-api--backup-job--nightly-pg-dump",
+      "label": "Fact",
+      "props": {
+       "body": "payments-api backup-job: nightly-pg-dump",
+       "name": "payments-api--backup-job--nightly-pg-dump",
+       "predicate": "backup-job",
+       "status": "retracted",
+       "value": "nightly-pg-dump"
+      },
+      "text": "---\ntype: Fact\nname: payments-api--backup-job--nightly-pg-dump\npredicate: backup-job\nstatus: retracted\nvalue: nightly-pg-dump\nABOUT:\n  - \"[[Entity/payments-api]]\"\nASSERTED_BY:\n  - \"[[Agent/scout]]\"\nDERIVED_FROM:\n  - \"[[Fact/payments-api--database--postgres-15]]\"\nSOURCE:\n  - \"[[Source/demo-project-services-payments-api-service-yaml]]\"\n---\n\npayments-api backup-job: nightly-pg-dump\n"
+     },
+     {
+      "file": "memory/Fact/payments-api--database--cockroachdb-24.md",
+      "id": "Fact/payments-api--database--cockroachdb-24",
+      "label": "Fact",
+      "props": {
+       "body": "payments-api moves to CockroachDB 24.",
+       "name": "payments-api--database--cockroachdb-24",
+       "predicate": "database",
+       "status": "active",
+       "value": "cockroachdb-24"
+      },
+      "text": "---\ntype: Fact\nname: payments-api--database--cockroachdb-24\npredicate: database\nstatus: active\nvalue: cockroachdb-24\nABOUT:\n  - \"[[Entity/payments-api]]\"\nASSERTED_BY:\n  - \"[[Agent/planner]]\"\nSOURCE:\n  - \"[[Source/demo-project-docs-migration-2026-md]]\"\nSUPERSEDES:\n  - \"[[Fact/payments-api--database--postgres-15]]\"\n---\n\npayments-api moves to CockroachDB 24.\n"
+     },
+     {
+      "file": "memory/Fact/payments-api--database--postgres-15.md",
+      "id": "Fact/payments-api--database--postgres-15",
+      "label": "Fact",
+      "props": {
+       "body": "payments-api database: postgres-15",
+       "name": "payments-api--database--postgres-15",
+       "predicate": "database",
+       "status": "active",
+       "value": "postgres-15",
+       "verified": "by-auditor"
+      },
+      "text": "---\ntype: Fact\nname: payments-api--database--postgres-15\npredicate: database\nstatus: active\nvalue: postgres-15\nverified: by-auditor\nABOUT:\n  - \"[[Entity/payments-api]]\"\nASSERTED_BY:\n  - \"[[Agent/scout]]\"\nSOURCE:\n  - \"[[Source/demo-project-services-payments-api-service-yaml]]\"\n---\n\npayments-api database: postgres-15\n"
+     },
+     {
+      "file": "memory/Fact/payments-api--migration-tool--pg-migrate.md",
+      "id": "Fact/payments-api--migration-tool--pg-migrate",
+      "label": "Fact",
+      "props": {
+       "body": "payments-api migration-tool: pg-migrate",
+       "name": "payments-api--migration-tool--pg-migrate",
+       "predicate": "migration-tool",
+       "status": "retracted",
+       "value": "pg-migrate"
+      },
+      "text": "---\ntype: Fact\nname: payments-api--migration-tool--pg-migrate\npredicate: migration-tool\nstatus: retracted\nvalue: pg-migrate\nABOUT:\n  - \"[[Entity/payments-api]]\"\nASSERTED_BY:\n  - \"[[Agent/scout]]\"\nDERIVED_FROM:\n  - \"[[Fact/payments-api--database--postgres-15]]\"\nSOURCE:\n  - \"[[Source/demo-project-services-payments-api-service-yaml]]\"\n---\n\npayments-api migration-tool: pg-migrate\n"
+     },
+     {
+      "file": "memory/Fact/payments-api--owner--team-payments.md",
+      "id": "Fact/payments-api--owner--team-payments",
+      "label": "Fact",
+      "props": {
+       "body": "payments-api owner: team-payments",
+       "name": "payments-api--owner--team-payments",
+       "predicate": "owner",
+       "status": "active",
+       "value": "team-payments"
+      },
+      "text": "---\ntype: Fact\nname: payments-api--owner--team-payments\npredicate: owner\nstatus: active\nvalue: team-payments\nABOUT:\n  - \"[[Entity/payments-api]]\"\nASSERTED_BY:\n  - \"[[Agent/scout]]\"\nSOURCE:\n  - \"[[Source/demo-project-services-payments-api-service-yaml]]\"\n---\n\npayments-api owner: team-payments\n"
+     },
+     {
+      "file": "memory/Fact/payments-api--queue--kafka.md",
+      "id": "Fact/payments-api--queue--kafka",
+      "label": "Fact",
+      "props": {
+       "body": "payments-api queue: kafka",
+       "name": "payments-api--queue--kafka",
+       "predicate": "queue",
+       "status": "active",
+       "value": "kafka"
+      },
+      "text": "---\ntype: Fact\nname: payments-api--queue--kafka\npredicate: queue\nstatus: active\nvalue: kafka\nABOUT:\n  - \"[[Entity/payments-api]]\"\nASSERTED_BY:\n  - \"[[Agent/scout]]\"\nSOURCE:\n  - \"[[Source/demo-project-services-payments-api-service-yaml]]\"\n---\n\npayments-api queue: kafka\n"
+     },
+     {
+      "file": "memory/Fact/payments-api--restore-drill--quarterly-pg-restore.md",
+      "id": "Fact/payments-api--restore-drill--quarterly-pg-restore",
+      "label": "Fact",
+      "props": {
+       "body": "payments-api restore-drill: quarterly-pg-restore",
+       "name": "payments-api--restore-drill--quarterly-pg-restore",
+       "predicate": "restore-drill",
+       "status": "retracted",
+       "value": "quarterly-pg-restore"
+      },
+      "text": "---\ntype: Fact\nname: payments-api--restore-drill--quarterly-pg-restore\npredicate: restore-drill\nstatus: retracted\nvalue: quarterly-pg-restore\nABOUT:\n  - \"[[Entity/payments-api]]\"\nASSERTED_BY:\n  - \"[[Agent/scout]]\"\nDERIVED_FROM:\n  - \"[[Fact/payments-api--backup-job--nightly-pg-dump]]\"\nSOURCE:\n  - \"[[Source/demo-project-services-payments-api-service-yaml]]\"\n---\n\npayments-api restore-drill: quarterly-pg-restore\n"
+     },
+     {
+      "file": "memory/Fact/payments-api--runtime--python-3-12.md",
+      "id": "Fact/payments-api--runtime--python-3-12",
+      "label": "Fact",
+      "props": {
+       "body": "payments-api runtime: python-3.12",
+       "name": "payments-api--runtime--python-3-12",
+       "predicate": "runtime",
+       "status": "active",
+       "value": "python-3.12"
+      },
+      "text": "---\ntype: Fact\nname: payments-api--runtime--python-3-12\npredicate: runtime\nstatus: active\nvalue: python-3.12\nABOUT:\n  - \"[[Entity/payments-api]]\"\nASSERTED_BY:\n  - \"[[Agent/scout]]\"\nSOURCE:\n  - \"[[Source/demo-project-services-payments-api-service-yaml]]\"\n---\n\npayments-api runtime: python-3.12\n"
+     },
+     {
+      "file": "memory/Predicate/owner.md",
+      "id": "Predicate/owner",
+      "label": "Predicate",
+      "props": {
+       "cardinality": "many",
+       "name": "owner"
+      },
+      "text": "---\ntype: Predicate\ncardinality: many\nname: owner\n---\n"
+     },
+     {
+      "file": "memory/Source/demo-project-docs-migration-2026-md.md",
+      "id": "Source/demo-project-docs-migration-2026-md",
+      "label": "Source",
+      "props": {
+       "name": "demo-project-docs-migration-2026-md",
+       "uri": "demo/project/docs/migration-2026.md"
+      },
+      "text": "---\ntype: Source\nname: demo-project-docs-migration-2026-md\nuri: demo/project/docs/migration-2026.md\n---\n"
+     },
+     {
+      "file": "memory/Source/demo-project-services-checkout-web-service-yaml.md",
+      "id": "Source/demo-project-services-checkout-web-service-yaml",
+      "label": "Source",
+      "props": {
+       "name": "demo-project-services-checkout-web-service-yaml",
+       "uri": "demo/project/services/checkout-web/service.yaml"
+      },
+      "text": "---\ntype: Source\nname: demo-project-services-checkout-web-service-yaml\nuri: demo/project/services/checkout-web/service.yaml\n---\n"
+     },
+     {
+      "file": "memory/Source/demo-project-services-ledger-worker-service-yaml.md",
+      "id": "Source/demo-project-services-ledger-worker-service-yaml",
+      "label": "Source",
+      "props": {
+       "name": "demo-project-services-ledger-worker-service-yaml",
+       "uri": "demo/project/services/ledger-worker/service.yaml"
+      },
+      "text": "---\ntype: Source\nname: demo-project-services-ledger-worker-service-yaml\nuri: demo/project/services/ledger-worker/service.yaml\n---\n"
+     },
+     {
+      "file": "memory/Source/demo-project-services-payments-api-service-yaml.md",
+      "id": "Source/demo-project-services-payments-api-service-yaml",
+      "label": "Source",
+      "props": {
+       "name": "demo-project-services-payments-api-service-yaml",
+       "uri": "demo/project/services/payments-api/service.yaml"
+      },
+      "text": "---\ntype: Source\nname: demo-project-services-payments-api-service-yaml\nuri: demo/project/services/payments-api/service.yaml\n---\n"
+     }
+    ],
+    "rels": [
+     {
+      "props": {},
+      "source": "Fact/checkout-web--owner--team-storefront",
+      "target": "Entity/checkout-web",
+      "type": "ABOUT"
+     },
+     {
+      "props": {},
+      "source": "Fact/checkout-web--owner--team-storefront",
+      "target": "Agent/scout",
+      "type": "ASSERTED_BY"
+     },
+     {
+      "props": {},
+      "source": "Fact/checkout-web--owner--team-storefront",
+      "target": "Source/demo-project-services-checkout-web-service-yaml",
+      "type": "SOURCE"
+     },
+     {
+      "props": {},
+      "source": "Fact/checkout-web--port--3000",
+      "target": "Entity/checkout-web",
+      "type": "ABOUT"
+     },
+     {
+      "props": {},
+      "source": "Fact/checkout-web--port--3000",
+      "target": "Agent/scout",
+      "type": "ASSERTED_BY"
+     },
+     {
+      "props": {},
+      "source": "Fact/checkout-web--port--3000",
+      "target": "Source/demo-project-services-checkout-web-service-yaml",
+      "type": "SOURCE"
+     },
+     {
+      "props": {},
+      "source": "Fact/checkout-web--runtime--node-22",
+      "target": "Entity/checkout-web",
+      "type": "ABOUT"
+     },
+     {
+      "props": {},
+      "source": "Fact/checkout-web--runtime--node-22",
+      "target": "Agent/scout",
+      "type": "ASSERTED_BY"
+     },
+     {
+      "props": {},
+      "source": "Fact/checkout-web--runtime--node-22",
+      "target": "Source/demo-project-services-checkout-web-service-yaml",
+      "type": "SOURCE"
+     },
+     {
+      "props": {},
+      "source": "Fact/ledger-worker--database--postgres-15",
+      "target": "Entity/ledger-worker",
+      "type": "ABOUT"
+     },
+     {
+      "props": {},
+      "source": "Fact/ledger-worker--database--postgres-15",
+      "target": "Agent/scout",
+      "type": "ASSERTED_BY"
+     },
+     {
+      "props": {},
+      "source": "Fact/ledger-worker--database--postgres-15",
+      "target": "Source/demo-project-services-ledger-worker-service-yaml",
+      "type": "SOURCE"
+     },
+     {
+      "props": {},
+      "source": "Fact/ledger-worker--owner--team-payments",
+      "target": "Entity/ledger-worker",
+      "type": "ABOUT"
+     },
+     {
+      "props": {},
+      "source": "Fact/ledger-worker--owner--team-payments",
+      "target": "Agent/scout",
+      "type": "ASSERTED_BY"
+     },
+     {
+      "props": {},
+      "source": "Fact/ledger-worker--owner--team-payments",
+      "target": "Source/demo-project-services-ledger-worker-service-yaml",
+      "type": "SOURCE"
+     },
+     {
+      "props": {},
+      "source": "Fact/ledger-worker--queue--kafka",
+      "target": "Entity/ledger-worker",
+      "type": "ABOUT"
+     },
+     {
+      "props": {},
+      "source": "Fact/ledger-worker--queue--kafka",
+      "target": "Agent/scout",
+      "type": "ASSERTED_BY"
+     },
+     {
+      "props": {},
+      "source": "Fact/ledger-worker--queue--kafka",
+      "target": "Source/demo-project-services-ledger-worker-service-yaml",
+      "type": "SOURCE"
+     },
+     {
+      "props": {},
+      "source": "Fact/ledger-worker--runtime--go-1-23",
+      "target": "Entity/ledger-worker",
+      "type": "ABOUT"
+     },
+     {
+      "props": {},
+      "source": "Fact/ledger-worker--runtime--go-1-23",
+      "target": "Agent/scout",
+      "type": "ASSERTED_BY"
+     },
+     {
+      "props": {},
+      "source": "Fact/ledger-worker--runtime--go-1-23",
+      "target": "Source/demo-project-services-ledger-worker-service-yaml",
+      "type": "SOURCE"
+     },
+     {
+      "props": {},
+      "source": "Fact/payments-api--backup-job--nightly-pg-dump",
+      "target": "Entity/payments-api",
+      "type": "ABOUT"
+     },
+     {
+      "props": {},
+      "source": "Fact/payments-api--backup-job--nightly-pg-dump",
+      "target": "Agent/scout",
+      "type": "ASSERTED_BY"
+     },
+     {
+      "props": {},
+      "source": "Fact/payments-api--backup-job--nightly-pg-dump",
+      "target": "Fact/payments-api--database--postgres-15",
+      "type": "DERIVED_FROM"
+     },
+     {
+      "props": {},
+      "source": "Fact/payments-api--backup-job--nightly-pg-dump",
+      "target": "Source/demo-project-services-payments-api-service-yaml",
+      "type": "SOURCE"
+     },
+     {
+      "props": {},
+      "source": "Fact/payments-api--database--cockroachdb-24",
+      "target": "Entity/payments-api",
+      "type": "ABOUT"
+     },
+     {
+      "props": {},
+      "source": "Fact/payments-api--database--cockroachdb-24",
+      "target": "Agent/planner",
+      "type": "ASSERTED_BY"
+     },
+     {
+      "props": {},
+      "source": "Fact/payments-api--database--cockroachdb-24",
+      "target": "Source/demo-project-docs-migration-2026-md",
+      "type": "SOURCE"
+     },
+     {
+      "props": {},
+      "source": "Fact/payments-api--database--cockroachdb-24",
+      "target": "Fact/payments-api--database--postgres-15",
+      "type": "SUPERSEDES"
+     },
+     {
+      "props": {},
+      "source": "Fact/payments-api--database--postgres-15",
+      "target": "Entity/payments-api",
+      "type": "ABOUT"
+     },
+     {
+      "props": {},
+      "source": "Fact/payments-api--database--postgres-15",
+      "target": "Agent/scout",
+      "type": "ASSERTED_BY"
+     },
+     {
+      "props": {},
+      "source": "Fact/payments-api--database--postgres-15",
+      "target": "Source/demo-project-services-payments-api-service-yaml",
+      "type": "SOURCE"
+     },
+     {
+      "props": {},
+      "source": "Fact/payments-api--migration-tool--pg-migrate",
+      "target": "Entity/payments-api",
+      "type": "ABOUT"
+     },
+     {
+      "props": {},
+      "source": "Fact/payments-api--migration-tool--pg-migrate",
+      "target": "Agent/scout",
+      "type": "ASSERTED_BY"
+     },
+     {
+      "props": {},
+      "source": "Fact/payments-api--migration-tool--pg-migrate",
+      "target": "Fact/payments-api--database--postgres-15",
+      "type": "DERIVED_FROM"
+     },
+     {
+      "props": {},
+      "source": "Fact/payments-api--migration-tool--pg-migrate",
+      "target": "Source/demo-project-services-payments-api-service-yaml",
+      "type": "SOURCE"
+     },
+     {
+      "props": {},
+      "source": "Fact/payments-api--owner--team-payments",
+      "target": "Entity/payments-api",
+      "type": "ABOUT"
+     },
+     {
+      "props": {},
+      "source": "Fact/payments-api--owner--team-payments",
+      "target": "Agent/scout",
+      "type": "ASSERTED_BY"
+     },
+     {
+      "props": {},
+      "source": "Fact/payments-api--owner--team-payments",
+      "target": "Source/demo-project-services-payments-api-service-yaml",
+      "type": "SOURCE"
+     },
+     {
+      "props": {},
+      "source": "Fact/payments-api--queue--kafka",
+      "target": "Entity/payments-api",
+      "type": "ABOUT"
+     },
+     {
+      "props": {},
+      "source": "Fact/payments-api--queue--kafka",
+      "target": "Agent/scout",
+      "type": "ASSERTED_BY"
+     },
+     {
+      "props": {},
+      "source": "Fact/payments-api--queue--kafka",
+      "target": "Source/demo-project-services-payments-api-service-yaml",
+      "type": "SOURCE"
+     },
+     {
+      "props": {},
+      "source": "Fact/payments-api--restore-drill--quarterly-pg-restore",
+      "target": "Entity/payments-api",
+      "type": "ABOUT"
+     },
+     {
+      "props": {},
+      "source": "Fact/payments-api--restore-drill--quarterly-pg-restore",
+      "target": "Agent/scout",
+      "type": "ASSERTED_BY"
+     },
+     {
+      "props": {},
+      "source": "Fact/payments-api--restore-drill--quarterly-pg-restore",
+      "target": "Fact/payments-api--backup-job--nightly-pg-dump",
+      "type": "DERIVED_FROM"
+     },
+     {
+      "props": {},
+      "source": "Fact/payments-api--restore-drill--quarterly-pg-restore",
+      "target": "Source/demo-project-services-payments-api-service-yaml",
+      "type": "SOURCE"
+     },
+     {
+      "props": {},
+      "source": "Fact/payments-api--runtime--python-3-12",
+      "target": "Entity/payments-api",
+      "type": "ABOUT"
+     },
+     {
+      "props": {},
+      "source": "Fact/payments-api--runtime--python-3-12",
+      "target": "Agent/scout",
+      "type": "ASSERTED_BY"
+     },
+     {
+      "props": {},
+      "source": "Fact/payments-api--runtime--python-3-12",
+      "target": "Source/demo-project-services-payments-api-service-yaml",
+      "type": "SOURCE"
+     }
+    ]
+   },
+   "parent": "923ec0f115eefc4f7c06e4f1c18a1b7b8977537d",
+   "ref": "challenge/retire-postgres-derived-facts",
+   "sha": "fd0f170d126b85d674bfd9f3f762e6647736015e",
+   "subject": "memory: retire obsolete Postgres procedures, keeping their lineage"
   }
  ],
  "memory": {

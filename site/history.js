@@ -11,7 +11,7 @@ function text(tag, value) {
 async function init() {
   const response = await fetch('data/demo.json');
   if (!response.ok) throw Error('Demo data unavailable');
-  const { history, pulls } = await response.json();
+  const { history, pulls, challenge } = await response.json();
   const bySha = new Map(history.map(commit => [commit.sha, commit]));
   const edgeKey = (r) => JSON.stringify(r);
   let cy;
@@ -119,6 +119,67 @@ async function init() {
   $('prev').addEventListener('click', () => { rev.selectedIndex--; render(); });
   $('next').addEventListener('click', () => { rev.selectedIndex++; render(); });
   render();
+  if (challenge) {
+    const proposal = pulls.find(pull => pull.id === challenge.proposal);
+    if (proposal) installChallenge(challenge, proposal, (head) => {
+      rev.value = head;
+      render();
+    });
+  }
+}
+
+function installChallenge(challenge, proposal, showCommit) {
+  const result = $('challenge-result');
+  const actions = $('challenge-actions');
+  const steps = [
+    ['Check Git merge', () => {
+      const clean = challenge.proposal_merge_tree;
+      showCommit(proposal.review.head);
+      result.append(text('h4', clean ? 'Git-clean' : 'Git conflict'));
+      if (clean) result.append(text('p', `git merge-tree produced ${clean}. No text conflict.`));
+    }],
+    ['Check the graph', () => showReview(proposal, challenge.proposal_merge_tree)],
+    ['Replay the repair', () => showReview(challenge.repair, challenge.repair_merge_tree, true)],
+  ];
+  function showReview(pull, tree, repaired = false) {
+    showCommit(pull.review.head);
+    result.append(text('h4', pull.blocked ? 'Graph-blocked' : repaired ? 'Repaired · graph passes' : 'Graph passes'));
+    result.append(text('p', `Commit ${pull.review.head.slice(0, 10)} · Git ${tree ? 'clean' : 'conflict'} · ${pull.review.problems} blocking findings or merge problems`));
+    if (repaired) {
+      result.append(text('p', 'The repair retires the old Postgres procedures without inventing replacements. Their historical DERIVED_FROM links remain.'));
+      const facts = text('ul', '');
+      facts.append(...challenge.retired.map(name => {
+        const node = pull.after.nodes.find(entry => entry.label === 'Fact' && entry.props.name === name);
+        return text('li', `${name}: ${node?.props.status ?? 'not present'}`);
+      }));
+      result.append(facts);
+    }
+    const findings = pull.review.findings.filter(finding => finding.severity === 'block');
+    if (!findings.length) return;
+    const query = text('details', '');
+    query.open = true;
+    query.append(text('summary', `Exact Cypher witness · ${findings[0].rule}`), text('pre', findings[0].cypher));
+    const rows = text('ol', '');
+    rows.append(...findings.map(finding => text('li', finding.row.path ?? JSON.stringify(finding.row))));
+    query.append(text('h5', 'Rows returned by Relate'), rows);
+    result.append(query);
+  }
+  let completed = -1;
+  for (const [index, [label, step]] of steps.entries()) {
+    const button = text('button', label);
+    button.type = 'button';
+    button.disabled = index > 0;
+    button.addEventListener('click', () => {
+      result.replaceChildren();
+      step();
+      completed = Math.max(index, completed);
+      if (actions.children[completed + 1]) actions.children[completed + 1].disabled = false;
+      for (const action of actions.children) action.setAttribute('aria-pressed', String(action === button));
+    });
+    button.setAttribute('aria-pressed', 'false');
+    actions.append(button);
+  }
+  $('challenge').hidden = false;
 }
 
 init().catch(() => { $('status').textContent = 'Could not load the bundled commit graph.'; });
