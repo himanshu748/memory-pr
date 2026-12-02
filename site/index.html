@@ -39,7 +39,7 @@
   <div class="baseline-proof">
     <p class="eyebrow">Held-out citation replay · not an agent trial</p>
     <p><strong>Round 1: 6 → 6 exact citations. Round 2: 6 → 9.</strong> Historical → reviewed memory, out of 12 cases per arm.</p>
-    <p class="baseline-scope"><a href="#held-out-eval">See both rounds and the raw case records</a>.</p>
+    <p class="baseline-scope"><a href="#held-out-eval">See all three rounds and the raw case records</a>.</p>
   </div>
 </div>
 <a class="proof" href="#explorer" data-open="auditor-stale-clone" aria-label="Open the blocked pull request in the explorer">
@@ -111,6 +111,13 @@
     </dl>
     <p>Deterministic citation-policy replays with seeded updates and controlled source access, not agent trials. Compare arms within each round, not across different source sets. Round 3 uses commit-qualified Flask history rather than PyPI metadata.
       <a href="https://github.com/himanshu748/memory-pr/blob/5afa7ad1ab4c2600d06ef3096a555de864f56165/demo/ab/held-out-round-2.md">Read the method and limits</a>.</p>
+    <div id="flask-case-receipts" class="flask-case-receipts">
+      <h4>Inspect an exact Flask citation</h4>
+      <p>Compare the two arms for any of the 12 recorded decisions. A recalled answer needs the target commit, even when the old text still matches.</p>
+      <label for="flask-case">Recorded case</label>
+      <select id="flask-case" disabled></select>
+      <div id="flask-case-result" aria-live="polite"></div>
+    </div>
   </section>
   <ol class="guide-steps">
     <li>
@@ -463,6 +470,7 @@ cd memory-pr
 
 <script src="vendor/cytoscape/cytoscape.min.js"></script>
 <script type="module" src="history.js"></script>
+<script type="module" src="flask-case-receipts.js"></script>
 <script type="module" src="app.js"></script>
 <script type="module" src="motion.js"></script>
 </body>

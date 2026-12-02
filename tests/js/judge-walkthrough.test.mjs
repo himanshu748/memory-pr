@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {test} from 'node:test';
+import {groupReceipts} from '../../site/flask-case-receipts.js';
 
 const read = path => readFileSync(new URL(`../../${path}`, import.meta.url), 'utf8');
 
@@ -19,5 +20,22 @@ test('the judge walkthrough starts with the merge challenge and reports all thre
       const displayed = `${totals['historical | all'][metric]} → ${totals['reviewed | all'][metric]}`;
       assert.ok(row.includes(`<span data-score="${metric}">${displayed}</span>`));
     }
+  }
+});
+
+test('browser Flask receipts match both recorded arms for all twelve locked questions', () => {
+  const rows = JSON.parse(read('site/data/flask-case-receipts.json'));
+  const {outcomes} = JSON.parse(read('demo/ab/held-out-round-3-results.json'));
+  const cases = groupReceipts(rows);
+  assert.equal(cases.size, 12);
+  assert.equal(rows.length, outcomes.length);
+  for (const source of outcomes) {
+    const {arms, ...item} = cases.get(source.question);
+    const row = arms[source.arm];
+    for (const key of ['question', 'field', 'historical', 'target', 'direct_available', 'reviewed_update'])
+      assert.equal(item[key], source[key]);
+    for (const key of ['action', 'answer', 'citation', 'exact_citation']) assert.equal(row[key], source[key]);
+    assert.equal(row.reads, source.source_reads.length);
+    assert.deepEqual(row.recalledSources, [...new Set(source.recall.flatMap(fact => fact.source_urls))]);
   }
 });
