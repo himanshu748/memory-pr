@@ -1,0 +1,28 @@
+{
+  "title": "Held-out round 3: commit-qualified Flask packaging history",
+  "repository": "pallets/flask",
+  "path": "pyproject.toml",
+  "method": "Before fetching source contents, lock the four release commits and twelve paired questions below. Use the round-2 deterministic consumer: require exactly one nonempty recalled value with the literal target citation in source_urls; otherwise read the target once if available, or defer. The historical arm has only the earlier fact. The reviewed arm receives a superseding target fact only in the designated update stratum. Score only exact source text plus target citation; track direct reads and safe deferrals. Keep values that did not change and all other cases. Report all outcomes and failures without replacement. No model, no reviewer-quality test, and the direct-read availability is assigned, not a GitHub outage.",
+  "citation": "https://github.com/pallets/flask/blob/<full commit>/pyproject.toml",
+  "extraction": "Parse project.requires-python or the literal PEP 508 requirement string from project.dependencies by exact case-insensitive package name (Werkzeug, Jinja2, click). No version resolution, defaults or normalization of the returned value. Archive each fetched file's SHA-256 and the extracted values.",
+  "commits": {
+    "2.3.3": "3205b53c7cf69d17fee49cac6b84978175b7dd73",
+    "3.0.0": "735a4701d6d5e848241e7d7535db898efb62d400",
+    "3.1.0": "ab8149664182b662453a563161aa89013c806dc9",
+    "3.1.2": "2c1b30d0503cfb064f1cb252e6614a06915a362a"
+  },
+  "cases": [
+    {"field":"requires-python","historical":"2.3.3","target":"3.0.0","direct_available":true,"reviewed_update":true},
+    {"field":"werkzeug","historical":"2.3.3","target":"3.0.0","direct_available":false,"reviewed_update":true},
+    {"field":"jinja2","historical":"2.3.3","target":"3.0.0","direct_available":true,"reviewed_update":false},
+    {"field":"click","historical":"2.3.3","target":"3.0.0","direct_available":false,"reviewed_update":false},
+    {"field":"requires-python","historical":"3.0.0","target":"3.1.0","direct_available":false,"reviewed_update":true},
+    {"field":"werkzeug","historical":"3.0.0","target":"3.1.0","direct_available":true,"reviewed_update":false},
+    {"field":"jinja2","historical":"3.0.0","target":"3.1.0","direct_available":false,"reviewed_update":false},
+    {"field":"click","historical":"3.0.0","target":"3.1.0","direct_available":true,"reviewed_update":true},
+    {"field":"requires-python","historical":"3.1.0","target":"3.1.2","direct_available":false,"reviewed_update":false},
+    {"field":"werkzeug","historical":"3.1.0","target":"3.1.2","direct_available":true,"reviewed_update":true},
+    {"field":"jinja2","historical":"3.1.0","target":"3.1.2","direct_available":false,"reviewed_update":true},
+    {"field":"click","historical":"3.1.0","target":"3.1.2","direct_available":true,"reviewed_update":false}
+  ]
+}
