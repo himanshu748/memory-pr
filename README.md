@@ -1,5 +1,9 @@
 # memory-pr
 
+Review agent memory as pull requests and require evidence before accepting changes.
+[Try the live Flask model-trial evidence](https://memory-pr.vercel.app/#flask-openai-trial).
+[Judge proof and limits](PROOF.md).
+
 ## One edge changes the result
 
 Relate finds the same two `postgres` keyword matches in both copies of the sample vault. With the restore drill's `DERIVED_FROM` edge to the nightly backup, the drill also appears two hops away in connected recall, and review blocks retracting the backup. Remove just that edge: the drill drops out of connected recall, and the identical retraction passes the default review.
@@ -14,7 +18,7 @@ Removing the edge is the control, not a repair. The same replay shows how to ret
 
 **Git calls the merge clean. The graph is not.**
 
-[![Watch the 90-second demo](docs/browser-view.png)](https://youtu.be/z1qjJQhkVJ0)
+[![Watch the 1:57 demo](docs/browser-view.png)](https://youtu.be/z1qjJQhkVJ0)
 
 **[Inspect the blocked PR](https://github.com/himanshu748/memory-pr/pull/60) ·
 [Try the live playground](https://memory-pr.vercel.app/#walkthrough) ·
@@ -153,6 +157,8 @@ Built by [Himanshu Kumar](https://devpost.com/himanshu748) for the [Relate by Ne
 ### Independent OpenAI model run (same vendor as the build tooling)
 
 **Run 1** gave GPT‑5.4 mini two locked repository handoffs: **1/2 exact with reviewed memory**, **0/2 without memory**. Three of four replies failed the required output format, so this run does not establish an accuracy difference. [Run 1 receipt](demo/ab/openai-repo-results.json). **Run 2** was preregistered after those failures. It used the same model and scorer, but enforced the JSON shape and used 12 different, previously locked Flask cases. All 24 replies met the schema. The historical arm scored **8/12 exact** and the reviewed arm **10/12**, with **6 archived source reads each**. Two historical and one reviewed exact answers lacked supplied target evidence; counting only exact answers with that evidence gives **6/12 and 9/12**, respectively. This is a seeded-update comparison, not independent update discovery or a measured reduction in reads. [Run 2 protocol](demo/ab/openai-flask-trial-protocol.md) · [Raw transcripts, usage, and scores](demo/ab/openai-flask-trial-results.json).
+
+The two OpenAI runs used **16,141 API-reported tokens** combined (14,609 input and 1,532 output). At [GPT‑5.4 mini's standard rates](https://developers.openai.com/api/docs/models/gpt-5.4-mini) of $0.75 per million input tokens and $4.50 per million output tokens, that is about **US$0.018** at uncached list prices. This is an estimate, not a billing receipt.
 
 ## Docs
 
