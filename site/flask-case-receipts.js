@@ -14,6 +14,13 @@ export function groupReceipts(rows) {
   return cases;
 }
 
+export function receiptOutcome({arms: {historical, reviewed}}) {
+  if (!historical.exact_citation && reviewed.exact_citation) return 'recovered';
+  if (historical.exact_citation && reviewed.exact_citation && reviewed.reads < historical.reads) return 'saved-read';
+  if (historical.action === 'defer' && reviewed.action === 'defer') return 'both-defer';
+  return 'other';
+}
+
 function node(tag, content, parent) {
   const element = document.createElement(tag);
   element.textContent = content;
@@ -56,18 +63,37 @@ function showCase(item, target) {
 
 async function mount() {
   const select = document.getElementById('flask-case');
+  const filter = document.getElementById('flask-outcome');
   const target = document.getElementById('flask-case-result');
   try {
     const response = await fetch(new URL('./data/flask-case-receipts.json', import.meta.url));
     if (!response.ok) throw Error('Case file unavailable');
     const cases = groupReceipts(await response.json());
-    for (const item of cases.values()) {
-      const option = node('option', `${item.field} · ${item.historical} → ${item.target}`, select);
-      option.value = item.question;
+    const grouped = [...cases.values()];
+    const outcomes = [
+      ['all', 'All recorded cases'],
+      ['recovered', 'Exact citation recovered'],
+      ['saved-read', 'Exact citation, fewer reads'],
+      ['both-defer', 'Both arms deferred'],
+      ['other', 'Other outcomes'],
+    ];
+    for (const [value, label] of outcomes) {
+      const count = value === 'all' ? grouped.length : grouped.filter(item => receiptOutcome(item) === value).length;
+      if (count) node('option', `${label} (${count})`, filter).value = value;
     }
-    select.value = 'click-3-0-0-3-1-0';
+    function populate(preferred) {
+      select.replaceChildren();
+      for (const item of grouped) {
+        if (filter.value !== 'all' && receiptOutcome(item) !== filter.value) continue;
+        node('option', `${item.field} · ${item.historical} → ${item.target}`, select).value = item.question;
+      }
+      if ([...select.options].some(option => option.value === preferred)) select.value = preferred;
+      showCase(cases.get(select.value), target);
+    }
+    filter.addEventListener('change', () => populate(select.value));
     select.addEventListener('change', () => showCase(cases.get(select.value), target));
-    showCase(cases.get(select.value), target);
+    populate('click-3-0-0-3-1-0');
+    filter.disabled = false;
     select.disabled = false;
   } catch {
     target.textContent = 'Case receipts are unavailable. Use the Round 3 raw cases link above.';

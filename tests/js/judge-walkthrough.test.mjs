@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {test} from 'node:test';
-import {groupReceipts, replayCommand} from '../../site/flask-case-receipts.js';
+import {groupReceipts, receiptOutcome, replayCommand} from '../../site/flask-case-receipts.js';
 
 const read = path => readFileSync(new URL(`../../${path}`, import.meta.url), 'utf8');
 
@@ -39,4 +39,8 @@ test('browser Flask receipts match both recorded arms for all twelve locked ques
     assert.deepEqual(row.recalledSources, [...new Set(source.recall.flatMap(fact => fact.source_urls))]);
     assert.ok(replayCommand(item.question).includes(`--case ${source.question} --output ${source.question}.json`));
   }
+  assert.equal(receiptOutcome(cases.get('werkzeug-2-3-3-3-0-0')), 'recovered');
+  assert.equal(receiptOutcome(cases.get('click-3-0-0-3-1-0')), 'saved-read');
+  assert.equal(receiptOutcome(cases.get('click-2-3-3-3-0-0')), 'both-defer');
+  assert.equal(receiptOutcome(cases.get('jinja2-2-3-3-3-0-0')), 'other');
 });
