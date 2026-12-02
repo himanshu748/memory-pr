@@ -74,6 +74,10 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
 .held-out-eval dl { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s3); margin: var(--s3) 0; }
 .held-out-eval dt { font-weight: 600; }
 .held-out-eval dd { margin: 0; }
+.flask-case-receipts { margin-top: var(--s4); padding: var(--s3); border: 1px solid var(--rule); background: var(--surface); }
+.flask-case-receipts select { display: block; max-width: 100%; min-height: 44px; margin: var(--s2) 0; background: var(--surface); }
+.flask-case-arms { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: var(--s3); }
+.flask-case-arm { min-width: 0; border-top: 1px solid var(--rule); padding-top: var(--s2); overflow-wrap: anywhere; }
 .guide-steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--rule); border-radius: 4px; background: var(--surface); }
 .guide-steps li { display: flex; flex-direction: column; padding: var(--s4); }
 .guide-steps li + li { border-left: 1px solid var(--rule); }
