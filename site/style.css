@@ -71,7 +71,7 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
 .guide-head h2 { max-width: 18ch; font-size: clamp(30px, 3.5vw, 52px); font-weight: 600; letter-spacing: -0.04em; line-height: 1.08; }
 .guide-head > p { max-width: 43em; color: var(--muted); font-size: 17px; }
 .held-out-eval { margin: var(--s4) 0 var(--s5); padding: var(--s4) 0; border-block: 1px solid var(--rule); }
-.held-out-eval dl { display: grid; gap: var(--s3); margin: var(--s3) 0; }
+.held-out-eval dl { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s3); margin: var(--s3) 0; }
 .held-out-eval dt { font-weight: 600; }
 .held-out-eval dd { margin: 0; }
 .guide-steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--rule); border-radius: 4px; background: var(--surface); }
