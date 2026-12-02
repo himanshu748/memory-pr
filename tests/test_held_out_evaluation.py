@@ -40,3 +40,25 @@ def test_unchanged_value_still_needs_a_target_commit_citation():
     assert historical["citation"] == reviewed["citation"]
     assert reviewed["citation"] not in historical["recall"][0]["source_urls"]
     assert reviewed["citation"] in reviewed["recall"][0]["source_urls"]
+
+
+def test_a_single_flask_case_replays_both_arms_without_the_other_questions(tmp_path):
+    question = "click-3-0-0-3-1-0"
+    output = tmp_path / "case.json"
+    subprocess.run(
+        [
+            sys.executable,
+            str(DEMO / "held_out_repo_history.py"),
+            "--archive",
+            str(DEMO / "held-out-round-3-source-archive.json"),
+            "--case",
+            question,
+            "--output",
+            str(output),
+        ],
+        check=True,
+    )
+    raw = json.loads((DEMO / "held-out-round-3-results.json").read_text())["outcomes"]
+    assert json.loads(output.read_text())["outcomes"] == [
+        row for row in raw if row["question"] == question
+    ]

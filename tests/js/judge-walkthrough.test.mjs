@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {test} from 'node:test';
-import {groupReceipts} from '../../site/flask-case-receipts.js';
+import {groupReceipts, replayCommand} from '../../site/flask-case-receipts.js';
 
 const read = path => readFileSync(new URL(`../../${path}`, import.meta.url), 'utf8');
 
@@ -37,5 +37,6 @@ test('browser Flask receipts match both recorded arms for all twelve locked ques
     for (const key of ['action', 'answer', 'citation', 'exact_citation']) assert.equal(row[key], source[key]);
     assert.equal(row.reads, source.source_reads.length);
     assert.deepEqual(row.recalledSources, [...new Set(source.recall.flatMap(fact => fact.source_urls))]);
+    assert.ok(replayCommand(item.question).includes(`--case ${source.question} --output ${source.question}.json`));
   }
 });
