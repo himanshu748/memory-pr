@@ -40,12 +40,12 @@ def collect(cases):
     return records
 
 
-def consume(facts, target_url, read_source, source_field="sources"):
+def consume(facts, target_url, read_source, source_field="sources", predicate=PREDICATE):
     values = sorted(
         {
             fact["value"]
             for fact in facts
-            if fact["predicate"] == PREDICATE and fact["value"] and target_url in fact[source_field]
+            if fact["predicate"] == predicate and fact["value"] and target_url in fact[source_field]
         }
     )
     if len(values) == 1:
@@ -56,14 +56,22 @@ def consume(facts, target_url, read_source, source_field="sources"):
     return "defer", None, None
 
 
-def run(cases, records, source_field="sources"):
-    by_version = {(r["package"], r["version"]): r for r in records}
+def run(
+    cases,
+    records,
+    source_field="sources",
+    *,
+    predicate=PREDICATE,
+    key="package",
+    value_field="requires_python",
+):
+    by_version = {(r[key], r["version"]): r for r in records}
     outcomes = []
     with tempfile.TemporaryDirectory(prefix="mempr-held-out-") as tmp:
         for arm in ARMS:
             vault = Path(tmp) / arm
             for case in cases:
-                name = case["package"]
+                name = case[key]
                 old = by_version[name, case["historical"]]
                 target = by_version[name, case["target"]]
                 url = target["url"]
@@ -72,8 +80,8 @@ def run(cases, records, source_field="sources"):
                 old_id = add_fact(
                     vault,
                     entity=name,
-                    predicate=PREDICATE,
-                    value=old["requires_python"],
+                    predicate=predicate,
+                    value=old[value_field],
                     agent="maintainer",
                     source=old["url"],
                 )
@@ -81,11 +89,11 @@ def run(cases, records, source_field="sources"):
                     add_fact(
                         vault,
                         entity=name,
-                        predicate=PREDICATE,
-                        value=target["requires_python"],
+                        predicate=predicate,
+                        value=target[value_field],
                         agent="maintainer",
                         source=url,
-                        supersedes=[old_id],
+                        supersedes=[old_id] if old[value_field] != target[value_field] else [],
                     )
                 facts = recall(vault, name)
                 if source_field == "sources":
@@ -98,9 +106,9 @@ def run(cases, records, source_field="sources"):
                     if not eligible:
                         return None
                     reads.append(url)
-                    return target["requires_python"]
+                    return target[value_field]
 
-                action, answer, citation = consume(facts, url, read_target, source_field)
+                action, answer, citation = consume(facts, url, read_target, source_field, predicate)
                 outcomes.append(
                     {
                         **case,
@@ -110,9 +118,7 @@ def run(cases, records, source_field="sources"):
                         "answer": answer,
                         "citation": citation,
                         "source_reads": reads,
-                        "exact_citation": int(
-                            answer == target["requires_python"] and citation == url
-                        ),
+                        "exact_citation": int(answer == target[value_field] and citation == url),
                         "safe_deferral": int(action == "defer" and not current and not eligible),
                         "direct_source_reads": len(reads),
                     }

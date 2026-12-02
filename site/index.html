@@ -90,7 +90,7 @@
     <div id="history-challenge-result" aria-live="polite"></div>
   </section>
   <section id="held-out-eval" class="held-out-eval" aria-labelledby="held-out-title">
-    <h3 id="held-out-title">Held-out citations: one null round, one improvement</h3>
+    <h3 id="held-out-title">Held-out citations: three deterministic replays</h3>
     <p>Historical → reviewed memory, 12 cases per arm in each round.</p>
     <dl>
       <div data-round="1">
@@ -103,8 +103,13 @@
         <dd><span data-score="exact_citation">6 → 9</span> exact citations · <span data-score="direct_source_reads">6 → 3</span> direct reads.
           <a href="https://github.com/himanshu748/memory-pr/blob/5afa7ad1ab4c2600d06ef3096a555de864f56165/demo/ab/held-out-round-2-results.json">Round 2 raw cases</a></dd>
       </div>
+      <div data-round="3">
+        <dt>Round 3 · locked Flask commits</dt>
+        <dd><span data-score="exact_citation">6 → 9</span> exact citations · <span data-score="direct_source_reads">6 → 3</span> direct reads.
+          <a href="https://github.com/himanshu748/memory-pr/blob/93d102a5c04fb160876c674f4f7b882e7317ff30/demo/ab/held-out-round-3-results.json">Round 3 raw cases</a></dd>
+      </div>
     </dl>
-    <p>Deterministic citation-policy replays with seeded updates and controlled source access, not agent trials. The rounds used different packages; compare arms within each round.
+    <p>Deterministic citation-policy replays with seeded updates and controlled source access, not agent trials. Compare arms within each round, not across different source sets. Round 3 uses commit-qualified Flask history rather than PyPI metadata.
       <a href="https://github.com/himanshu748/memory-pr/blob/5afa7ad1ab4c2600d06ef3096a555de864f56165/demo/ab/held-out-round-2.md">Read the method and limits</a>.</p>
   </section>
   <ol class="guide-steps">
