@@ -56,8 +56,15 @@ def consume(facts, target_url, read_source, source_field="sources", predicate=PR
     return "defer", None, None
 
 
-def run(cases, records, source_field="sources", *, predicate=PREDICATE,
-        key="package", value_field="requires_python"):
+def run(
+    cases,
+    records,
+    source_field="sources",
+    *,
+    predicate=PREDICATE,
+    key="package",
+    value_field="requires_python",
+):
     by_version = {(r[key], r["version"]): r for r in records}
     outcomes = []
     with tempfile.TemporaryDirectory(prefix="mempr-held-out-") as tmp:
@@ -111,9 +118,7 @@ def run(cases, records, source_field="sources", *, predicate=PREDICATE,
                         "answer": answer,
                         "citation": citation,
                         "source_reads": reads,
-                        "exact_citation": int(
-                            answer == target[value_field] and citation == url
-                        ),
+                        "exact_citation": int(answer == target[value_field] and citation == url),
                         "safe_deferral": int(action == "defer" and not current and not eligible),
                         "direct_source_reads": len(reads),
                     }

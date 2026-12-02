@@ -3,7 +3,7 @@
 ## First 60 seconds
 
 1. **0–35 seconds:** Open the [merge challenge](https://memory-pr.vercel.app/#walkthrough). Select **Check Git merge**, **Check the graph**, then **Replay the repair**. Git finds no text conflict; Relate blocks the proposed migration until the outdated procedures are retired while keeping their historical edges.
-2. **35–60 seconds:** Read the two held-out rows below the challenge. Round 1’s reviewed arm had **6/12 exact citations and 6 direct reads**, matching the historical arm. In round 2, reviewed memory had **9/12 exact citations and 3 direct reads** versus historical memory’s **6/12 and 6**. [Round 1 raw results](demo/ab/held-out-results.json) · [Round 2 raw results](demo/ab/held-out-round-2-results.json). These were seeded deterministic replays, not agent trials; compare arms within each round, not packages across rounds.
+2. **35–60 seconds:** Read the three held-out rows below the challenge. Round 1 matched across arms: **6/12 exact citations and 6 direct reads**. Rounds 2 and 3 each went **6/12 → 9/12 exact citations** and **6 → 3 direct reads**. Round 3 uses four locked Flask release commits and includes unchanged facts that still need an exact target citation. [Round 1 raw](demo/ab/held-out-results.json) · [Round 2 raw](demo/ab/held-out-round-2-results.json) · [Round 3 method and raw results](demo/ab/held-out-round-3.md). Compare arms within a round: these are seeded deterministic replays, not agent trials.
 
 ## 1. One edge changes recall and review
 

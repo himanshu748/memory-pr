@@ -16,9 +16,13 @@ def test_the_archived_results_replay_without_network(tmp_path, round_number):
     round_args = [] if round_number == 3 else ["--round", str(round_number)]
     subprocess.run(
         [
-            sys.executable, str(DEMO / script), *round_args,
-            "--archive", str(DEMO / f"{stem}-source-archive.json"),
-            "--output", str(output),
+            sys.executable,
+            str(DEMO / script),
+            *round_args,
+            "--archive",
+            str(DEMO / f"{stem}-source-archive.json"),
+            "--output",
+            str(output),
         ],
         check=True,
     )
@@ -27,10 +31,7 @@ def test_the_archived_results_replay_without_network(tmp_path, round_number):
 
 def test_unchanged_value_still_needs_a_target_commit_citation():
     rows = json.loads((DEMO / "held-out-round-3-results.json").read_text())["outcomes"]
-    pair = [
-        row for row in rows
-        if row["field"] == "click" and row["historical"] == "3.0.0"
-    ]
+    pair = [row for row in rows if row["field"] == "click" and row["historical"] == "3.0.0"]
     historical, reviewed = pair
     old_value = historical["recall"][0]["value"]
     assert historical["action"] == "direct"

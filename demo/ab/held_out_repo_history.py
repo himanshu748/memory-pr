@@ -26,7 +26,7 @@ def read_fields(raw, fields):
             value = project[field]
         else:
             pattern = rf"^{re.escape(field)}(?=\s|[\[<>=!~;@]|$)"
-            value, = [
+            (value,) = [
                 dep for dep in project["dependencies"] if re.match(pattern, dep, re.IGNORECASE)
             ]
         if not value:
@@ -65,12 +65,22 @@ def replay(plan, archive):
             url = f"https://github.com/{plan['repository']}/blob/{plan['commits'][version]}/{plan['path']}"
             if record["url"] != url:
                 raise ValueError("Archive citation must be commit-qualified")
-            records.append({
-                "question": question, "version": version, "url": url,
-                "value": record["values"][case["field"]],
-            })
-    outcomes = run(cases, records, "source_urls", predicate="packaging-metadata",
-                   key="question", value_field="value")
+            records.append(
+                {
+                    "question": question,
+                    "version": version,
+                    "url": url,
+                    "value": record["values"][case["field"]],
+                }
+            )
+    outcomes = run(
+        cases,
+        records,
+        "source_urls",
+        predicate="packaging-metadata",
+        key="question",
+        value_field="value",
+    )
     return {"totals": summarize(outcomes), "outcomes": outcomes}
 
 
