@@ -5,8 +5,10 @@ import hashlib
 import json
 import os
 import subprocess
+import sys
 import urllib.error
 import urllib.request
+from contextlib import nullcontext
 from pathlib import Path
 
 from independent_repo_trial import MANIFEST, grade, run
@@ -193,15 +195,26 @@ def main(argv=None, send=call_openai):
         if not any(source_index(repos / case["repo"], case)):
             parser.error(f"No pinned source files found for {case['repo']}")
 
+    try:
+        output = args.output.open("x") if args.output else nullcontext(sys.stdout)
+    except OSError as error:
+        parser.error(f"Cannot open --output: {error}")
+    with output as destination:
+        result = report(registration, repos, checksum, args.dry_run, key, send)
+        destination.write(json.dumps(result, indent=2) + "\n")
+    return result
+
+
+def report(registration, repos, checksum, dry_run, key, send):
     def cell(repos, case, arm, _agent):
-        if args.dry_run:
+        if dry_run:
             return {"status": "planned", "commit": case["commit"], "calls": 0}
         return run_arm(repos, case, arm, key, send)
 
     cells = len(registration["cases"]) * 2
     result = {
         "label": LABEL,
-        "mode": "dry-run" if args.dry_run else "live",
+        "mode": "dry-run" if dry_run else "live",
         "requested_model": MODEL,
         "preregistration_sha256": checksum,
         "limits": {
@@ -210,7 +223,7 @@ def main(argv=None, send=call_openai):
             "completion_tokens": cells * MAX_CALLS_PER_ARM * MAX_OUTPUT_TOKENS,
         },
     }
-    if args.dry_run:
+    if dry_run:
         result["observations"] = [
             {"repo": case["repo"], "arm": arm, **cell(repos, case, arm, None)}
             for case in registration["cases"]
@@ -225,12 +238,6 @@ def main(argv=None, send=call_openai):
         field: sum((reply.get("usage") or {}).get(field, 0) for reply in replies)
         for field in ("prompt_tokens", "completion_tokens", "total_tokens")
     }
-    contents = json.dumps(result, indent=2) + "\n"
-    if args.output:
-        with args.output.open("x") as destination:
-            destination.write(contents)
-    else:
-        print(contents, end="")
     return result
 
 

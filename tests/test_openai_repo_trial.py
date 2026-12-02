@@ -43,6 +43,7 @@ def test_live_records_model_usage_and_scores_exact_citation(trial, tmp_path, mon
     manifest = json.loads(trial.MANIFEST.read_text())
 
     def send(body, _key):
+        assert output.is_file()
         payload = json.loads(body)
         requests.append(payload)
         case = manifest["cases"][(len(requests) - 1) // 2]
@@ -71,6 +72,19 @@ def test_live_records_model_usage_and_scores_exact_citation(trial, tmp_path, mon
         assert payload["store"] is False
         assert payload["max_completion_tokens"] == trial.MAX_OUTPUT_TOKENS
     assert "test-only-placeholder" not in output.read_text()
+
+
+def test_live_rejects_unwritable_receipt_before_request(trial, tmp_path, monkeypatch, capsys):
+    monkeypatch.setenv("OPENAI_API_KEY", "test-only-placeholder")
+
+    def never_send(*_):
+        pytest.fail("An invalid output destination must prevent API calls")
+
+    output = tmp_path / "missing" / "result.json"
+    with pytest.raises(SystemExit) as error:
+        trial.main(["--repos", str(tmp_path), "--output", str(output)], send=never_send)
+    assert error.value.code == 2
+    assert "Cannot open --output" in capsys.readouterr().err
 
 
 def test_tool_loop_stops_at_call_and_input_limits(trial, monkeypatch, tmp_path):
