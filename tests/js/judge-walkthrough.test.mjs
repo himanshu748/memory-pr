@@ -44,3 +44,16 @@ test('browser Flask receipts match both recorded arms for all twelve locked ques
   assert.equal(receiptOutcome(cases.get('click-2-3-3-3-0-0')), 'both-defer');
   assert.equal(receiptOutcome(cases.get('jinja2-2-3-3-3-0-0')), 'other');
 });
+
+test('the separate OpenAI Flask summary agrees with the raw model run', () => {
+  const section = read('site/index.html').match(/<div id="flask-openai-trial">([\s\S]+?)<\/div>/)?.[1];
+  assert.ok(section?.includes('/demo/ab/openai-flask-trial-results.json'));
+  const {observations} = JSON.parse(read('demo/ab/openai-flask-trial-results.json'));
+  for (const arm of ['historical', 'reviewed']) {
+    const rows = observations.filter(row => row.arm === arm);
+    assert.equal(rows.length, 12);
+    assert.ok(rows.every(row => row.status === 'completed'));
+    assert.ok(section.includes(`<span data-arm="${arm}">${rows.filter(row => row.exact).length}/${rows.length}</span>`));
+    assert.ok(section.includes(`<span data-trial-reads>${rows.reduce((sum, row) => sum + row.reads, 0)}</span>`));
+  }
+});
