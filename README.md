@@ -150,6 +150,10 @@ Built by [Himanshu Kumar](https://devpost.com/himanshu748) for the [Relate by Ne
 
 - **Tests.** Current and historical pytest and JavaScript test counts are in the [evidence log](docs/EVIDENCE.md#test-count).
 
+### Independent OpenAI model run (same vendor as the build tooling)
+
+In two locked repository handoff cases, GPT‑5.4 mini scored **1/2 exact with reviewed memory** and **0/2 without it**. All four cells completed. Three answers were arrays rather than the required JSON object, so they failed the unchanged exact-citation scorer; the difference does not establish better factual accuracy or generalize beyond these two cases. The reviewed arm used no direct file reads, versus two in the no-memory arm. Across both arms, the run used 6 API calls and 3,019 tokens. [Method and limits](demo/ab/openai-repo-trial.md) · [Raw transcripts, usage, and scores](demo/ab/openai-repo-results.json).
+
 ## Docs
 
 - [How it works](docs/how-it-works.md): the vault schema, the review rules, why a text diff is not enough, Relate's `directory` mode
