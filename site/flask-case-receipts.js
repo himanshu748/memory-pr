@@ -27,6 +27,11 @@ function source(parent, url, label) {
   link.href = url;
 }
 
+export function replayCommand(question) {
+  if (!/^[a-z0-9-]+$/.test(question)) throw Error('Invalid receipt ID');
+  return `python demo/ab/held_out_repo_history.py --archive demo/ab/held-out-round-3-source-archive.json --case ${question} --output ${question}.json`;
+}
+
 function showCase(item, target) {
   target.replaceChildren();
   node('p', `Direct read ${item.direct_available ? 'available' : 'unavailable'}; target update ${item.reviewed_update ? 'seeded' : 'not seeded'}.`, target);
@@ -42,6 +47,11 @@ function showCase(item, target) {
     if (outcome.citation) source(node('p', '', card), outcome.citation, 'Cited source');
     for (const url of outcome.recalledSources) source(node('p', '', card), url, 'Recalled source');
   }
+  const reproducibility = node('details', '', target);
+  node('summary', 'Reproduce this case offline', reproducibility);
+  node('p', 'Run from an installed checkout of Memory PR. The result contains this case’s two replayed decisions, not a new agent run.', reproducibility);
+  const command = node('pre', '', reproducibility);
+  node('code', replayCommand(item.question), command);
 }
 
 async function mount() {

@@ -53,13 +53,19 @@ def collect(plan):
     return results
 
 
-def replay(plan, archive):
+def question_id(case):
+    return "-".join((case["field"], case["historical"], case["target"])).replace(".", "-")
+
+
+def replay(plan, archive, question=None):
     if {version: item["commit"] for version, item in archive.items()} != plan["commits"]:
         raise ValueError("Archive does not match the preregistered commits")
     cases, records = [], []
     for case in plan["cases"]:
-        question = "-".join((case["field"], case["historical"], case["target"])).replace(".", "-")
-        cases.append({**case, "question": question})
+        case_id = question_id(case)
+        if question is not None and case_id != question:
+            continue
+        cases.append({**case, "question": case_id})
         for version in (case["historical"], case["target"]):
             record = archive[version]
             url = f"https://github.com/{plan['repository']}/blob/{plan['commits'][version]}/{plan['path']}"
@@ -67,7 +73,7 @@ def replay(plan, archive):
                 raise ValueError("Archive citation must be commit-qualified")
             records.append(
                 {
-                    "question": question,
+                    "question": case_id,
                     "version": version,
                     "url": url,
                     "value": record["values"][case["field"]],
@@ -92,15 +98,16 @@ def write(path, data):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    plan = json.loads(PLAN.read_text())
     parser.add_argument("--archive", type=Path, required=True)
     parser.add_argument("--collect", action="store_true")
+    parser.add_argument("--case", choices=[question_id(case) for case in plan["cases"]])
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    plan = json.loads(PLAN.read_text())
     archive = collect(plan) if args.collect else json.loads(args.archive.read_text())
     if args.collect:
         write(args.archive, archive)
-    report = replay(plan, archive)
+    report = replay(plan, archive, args.case)
     write(args.output, report)
     for group, total in report["totals"].items():
         print(group, total)
