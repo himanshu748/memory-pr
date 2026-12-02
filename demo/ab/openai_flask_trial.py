@@ -170,7 +170,7 @@ def observe(case, request):
             **result,
             "status": "completed",
             "deferred": answer == DEFER,
-            "exact": grade(message["content"], case),
+            "exact": grade(json.dumps(answer), case),
         }
     return {**result, "status": "no-complete-answer"}
 

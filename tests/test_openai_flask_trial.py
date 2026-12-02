@@ -83,7 +83,8 @@ def test_strict_schema_read_and_exact_scoring(trial):
                         "values": [tool["value"]],
                         "path": case["expected"]["path"],
                         "commit": case["commit"],
-                    }
+                    },
+                    indent=2,
                 )
             },
         )
