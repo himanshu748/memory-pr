@@ -150,6 +150,10 @@ Built by [Himanshu Kumar](https://devpost.com/himanshu748) for the [Relate by Ne
 
 - **Tests.** Current and historical pytest and JavaScript test counts are in the [evidence log](docs/EVIDENCE.md#test-count).
 
+### Independent OpenAI model run (same vendor as the build tooling)
+
+**Run 1** gave GPT‑5.4 mini two locked repository handoffs: **1/2 exact with reviewed memory**, **0/2 without memory**. Three of four replies failed the required output format, so this run does not establish an accuracy difference. [Run 1 receipt](demo/ab/openai-repo-results.json). **Run 2** was preregistered after those failures. It used the same model and scorer, but enforced the JSON shape and used 12 different, previously locked Flask cases. All 24 replies met the schema. The historical arm scored **8/12 exact** and the reviewed arm **10/12**, with **6 archived source reads each**. Two historical and one reviewed exact answers lacked supplied target evidence; counting only exact answers with that evidence gives **6/12 and 9/12**, respectively. This is a seeded-update comparison, not independent update discovery or a measured reduction in reads. [Run 2 protocol](demo/ab/openai-flask-trial-protocol.md) · [Raw transcripts, usage, and scores](demo/ab/openai-flask-trial-results.json).
+
 ## Docs
 
 - [How it works](docs/how-it-works.md): the vault schema, the review rules, why a text diff is not enough, Relate's `directory` mode

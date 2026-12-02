@@ -120,6 +120,11 @@
       <select id="flask-case" disabled></select>
       <div id="flask-case-result" aria-live="polite"></div>
     </div>
+    <div id="flask-openai-trial">
+      <h4>Independent OpenAI model run (same vendor as the build tooling)</h4>
+      <p>After three format failures in the first OpenAI trial, we preregistered a separate GPT-5.4 mini run on these 12 Flask cases with a strict JSON schema. Historical memory scored <span data-arm="historical">8/12</span> exact; reviewed memory scored <span data-arm="reviewed">10/12</span>. Both arms made <span data-trial-reads>6</span> archived source reads. Three exact replies lacked supplied target evidence: two historical and one reviewed. This used seeded updates and is separate from the deterministic replay above.</p>
+      <p><a href="https://github.com/himanshu748/memory-pr/blob/395089231abfe048bd35f60be6a8e9bf100a13be/demo/ab/openai-flask-trial-protocol.md">Preregistered protocol</a> · <a href="https://github.com/himanshu748/memory-pr/blob/cc8e2ef76b2819bcd899269784b10cbfc56d17ca/demo/ab/openai-flask-trial-results.json">Raw model receipts</a></p>
+    </div>
   </section>
   <ol class="guide-steps">
     <li>
