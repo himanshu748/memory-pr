@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -8,11 +8,16 @@ version = "0.1.0"
 description = "Pull requests for agent memory: review every change to a shared Markdown graph as graph facts, with Relate."
 readme = "README.md"
 requires-python = ">=3.10"
-license = { text = "MIT" }
+license = "MIT"
 dependencies = ["relate-db>=1.2,<2", "PyYAML>=6", "mcp>=1.12,<2", "tomli>=2; python_version < '3.11'"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.urls]
+Homepage = "https://github.com/himanshu748/memory-pr"
+Repository = "https://github.com/himanshu748/memory-pr"
+Issues = "https://github.com/himanshu748/memory-pr/issues"
 
 [project.scripts]
 mempr = "mempr.cli:main"
