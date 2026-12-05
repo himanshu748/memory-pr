@@ -106,7 +106,7 @@ mempr query "MATCH (f:Fact)-[:ABOUT]->(e:Entity) RETURN e.name, f.predicate, f.v
 mempr scan GoogleCloudPlatform/microservices-demo --months 12
 ```
 
-The command reads the repository at two commits, prints the literal values that moved, and reports the review before and after explicit supersession. In the December 5 cloud validation run it found 17 earlier facts and 12 newer values; the unsuperseded review blocked and the superseded review passed. Add `--json` for the complete graphs, reviews and source links. The scan reads public GitHub files and writes nothing.
+The command reads the repository at two commits, prints the literal values that moved, and reports the review before and after explicit supersession. In the December 5 cloud validation run it found 17 earlier facts and 12 newer values; the unsuperseded review blocked and the superseded review passed. Add `--json` for the complete graphs, reviews and source links. The scan reads public GitHub files and writes nothing. Anonymous GitHub API quota can be exhausted on a shared network; if the command reports a rate limit, set `GITHUB_TOKEN` and rerun it.
 
 ## 7. Replay the held-out evaluation
 

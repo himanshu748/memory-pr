@@ -4,6 +4,41 @@
 
 The commands and reports below record the results cited in the README.
 
+## Packaged CLI validation on 5 December 2026
+
+A fresh Python 3.10.12 virtual environment installed the public package with
+`pip install mempr==0.1.1`. PyPI listed the `0.1.1` wheel at 77,287 bytes and
+the source distribution at 109,291 bytes, both uploaded on 5 December 2026.
+
+From `/tmp`, outside the source checkout:
+
+```bash
+mempr demo
+```
+
+exited 0 and printed the expected blocked review: git merges cleanly, while the
+graph review reports the duplicate `verified` property, the three dropped links
+and three dropped properties, then ends with `Result: git would merge this. The
+graph review blocks it.`
+
+In the same installed environment, an authenticated scan of the public
+microservices demo also succeeded:
+
+```bash
+mempr scan GoogleCloudPlatform/microservices-demo --months 12
+```
+
+Output summary:
+
+```text
+GoogleCloudPlatform/microservices-demo: compared df963b2 with c7cb6d5
+learned 17 fact(s); 12 newer value(s) (12 changed, 0 newly observed); review blocked before supersession and passed after
+```
+
+The unauthenticated form can return `GitHub's rate limit was reached`; setting
+`GITHUB_TOKEN` is the supported way to use an authenticated GitHub API quota.
+The scan only reads public GitHub files and writes nothing.
+
 ## Fresh-clone judge path on 30 November 2026
 
 A `git clone --no-local` of `feat/judge-path` at `b16055b` used Python 3.13.15 and Node 24.22.1. After `mempr demo`, the clone was still at the same commit with only `feat/judge-path` as a local branch, no tags and no working-tree changes.
