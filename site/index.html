@@ -442,12 +442,14 @@
     <div class="setup">
       <p class="eyebrow">Local playground</p>
       <h3>Your machine. The same graph.</h3>
-      <p>Python 3.10+ and Git. No Docker, credentials, or package install.</p>
-      <pre aria-label="Commands to run the local playground"><code>git clone https://github.com/himanshu748/memory-pr.git
-cd memory-pr
-./quickstart.sh</code></pre>
-      <p class="setup-note">Opens the browser playground locally. The live repository scan needs network access; GitHub publishing is a separate, configured integration.</p>
+      <p>Python 3.10+ and Git. Start with the published CLI; no source checkout needed.</p>
+      <pre aria-label="Commands to run the packaged terminal proof"><code>python3 -m venv .venv
+. .venv/bin/activate
+pip install mempr
+mempr demo</code></pre>
+      <p class="setup-note">Runs the terminal proof outside the checkout. For the browser playground, clone the repository and run <code>./quickstart.sh</code>. The live repository scan needs network access; GitHub publishing is a separate, configured integration.</p>
       <nav aria-label="Setup guides">
+        <a href="https://pypi.org/project/mempr/0.1.1/">mempr 0.1.1 on PyPI <span aria-hidden="true">↗</span></a>
         <a href="https://github.com/himanshu748/memory-pr/blob/main/docs/action-setup.md">Require the GitHub check <span aria-hidden="true">↗</span></a>
         <a href="https://github.com/himanshu748/memory-pr/blob/main/docs/agents.md">Connect an agent through MCP <span aria-hidden="true">↗</span></a>
       </nav>
