@@ -134,3 +134,26 @@ def test_demo_stale_clone_needs_no_existing_tag(repo) -> None:
     result = run_demo(repo.path, "stale-clone")
     assert "git: merge is clean" in result.output
     assert "The graph review blocks it." in result.output
+
+
+def test_demo_packaged_vault_outside_a_repository(tmp_path) -> None:
+    result = run_demo(tmp_path, "stale-clone")
+    assert "git: merge is clean" in result.output
+    assert "The graph review blocks it." in result.output
+    assert result.blocked
+    assert result.merge_clean
+    assert not result.clone.exists()
+
+
+def test_packaged_demo_vault_matches_repository_memory() -> None:
+    root = Path(__file__).resolve().parents[1]
+
+    def files(relative: str) -> dict[str, bytes]:
+        base = root / relative
+        return {
+            str(path.relative_to(base)): path.read_bytes()
+            for path in base.rglob("*.md")
+            if path.is_file()
+        }
+
+    assert files("src/mempr/demo_memory") == files("memory")

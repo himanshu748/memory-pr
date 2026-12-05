@@ -30,7 +30,6 @@ path of the repository that holds `memory/`:
     "memory": {
       "command": "uvx",
       "args": [
-        "--from", "git+https://github.com/himanshu748/memory-pr",
         "mempr", "--repo", "/absolute/path/to/your/repo", "mcp"
       ]
     }
