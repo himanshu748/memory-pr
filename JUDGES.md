@@ -91,7 +91,15 @@ mempr query "MATCH (f:Fact)-[:ABOUT]->(e:Entity) RETURN e.name, f.predicate, f.v
 {"e.name": "checkout-web", "f.predicate": "runtime", "f.value": "node-22"}
 ```
 
-## 6. Replay the held-out evaluation
+## 6. Scan a real public repository
+
+```bash
+mempr scan GoogleCloudPlatform/microservices-demo --months 12
+```
+
+The command reads the repository at two commits, prints the literal values that moved, and reports the review before and after explicit supersession. In the December 5 cloud validation run it found 17 earlier facts and 12 newer values; the unsuperseded review blocked and the superseded review passed. Add `--json` for the complete graphs, reviews and source links. The scan reads public GitHub files and writes nothing.
+
+## 7. Replay the held-out evaluation
 
 The [preregistered PyPI handoff](demo/ab/held-out-evaluation.md) uses twelve release pairs not used in the earlier runtime trial. With the same strict citation policy in both arms, reviewed memory did not improve exact citations or reduce direct reads. The raw pairs show why: the recall response carries source IDs, not the exact URLs the policy required. This is a deterministic interface test, not another agent trial.
 
