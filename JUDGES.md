@@ -25,7 +25,16 @@ On the judge site, open [Commit explorer](https://memory-pr.vercel.app/#history)
 
 Start at the baseline, then step through the eight revisions using the commit controls. The proposals branch independently from the baseline; they are not successive production changes.
 
-Proves git merges a change the graph review blocks. The demo runs in a disposable clone and prints the review exactly as `mempr check` renders it.
+Proves git merges a change the graph review blocks. Install the published CLI once, then run the demo in a disposable clone; it prints the review exactly as `mempr check` renders it.
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install mempr
+mempr demo
+```
+
+Expected output:
 
 ```text
 Scenario stale-clone: works from an old clone; git merges cleanly but the graph loses a note.
