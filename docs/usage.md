@@ -14,9 +14,9 @@
    [#15](https://github.com/himanshu748/memory-pr/pull/15) contradicts the memory, so
    `memory-review` commented and blocks the merge.
    [#6](https://github.com/himanshu748/memory-pr/pull/6) passes.
-3. **On your machine:** clone, `pip install -e ".[dev]"`, then `pytest -q` and
-   `mempr recall payments-api`. The full commands are under
-   [Run it locally](#run-it-locally).
+3. **On your machine:** `pip install mempr`, then `mempr demo` for the packaged
+   terminal proof. For development, clone and `pip install -e ".[dev]"`; the full
+   commands are under [Run it locally](#run-it-locally).
 
 With write access (your own fork, for example) you can also open a new one: **Actions →
 demo-agent → Run workflow**, pick a scenario (`contradiction`, `hop`, `supersede`,

@@ -88,11 +88,11 @@ Prerequisites: Python 3.10+ and git. Node.js 22+ is needed only for the JavaScri
    ```bash
    python3 -m venv .venv
    source .venv/bin/activate
-   pip install -e .
+   pip install mempr
    mempr demo
    ```
 
-   The demo clones the repository into a temporary directory, makes one scripted memory edit there and leaves your working tree and branches untouched.
+   The demo builds a disposable git repository from the bundled memory vault, makes one scripted memory edit there and leaves your working tree and branches untouched.
 
 2. **Explore the graph in the browser.**
 

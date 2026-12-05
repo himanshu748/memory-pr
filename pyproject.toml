@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mempr"
-version = "0.1.0"
+version = "0.1.1"
 description = "Pull requests for agent memory: review every change to a shared Markdown graph as graph facts, with Relate."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -26,7 +26,7 @@ mempr = "mempr.cli:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-mempr = ["*.yaml", "SKILL.md"]
+mempr = ["*.yaml", "SKILL.md", "demo_memory/**/*.md"]
 
 [tool.ruff]
 line-length = 100

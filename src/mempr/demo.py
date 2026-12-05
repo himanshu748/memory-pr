@@ -7,6 +7,7 @@ import shutil
 import subprocess
 import tempfile
 from dataclasses import dataclass
+from importlib import resources
 from pathlib import Path
 
 from .check import review
@@ -79,6 +80,22 @@ def _prepare_stale_base(repo: Path) -> str:
     return stale
 
 
+def _has_demo_vault(source: Path) -> bool:
+    note = source / "memory" / "Fact" / f"{fact_name('payments-api', 'database', 'postgres-15')}.md"
+    return (source / ".git").exists() and note.exists()
+
+
+def _write_packaged_source(repo: Path) -> None:
+    repo.mkdir()
+    packaged = resources.files("mempr").joinpath("demo_memory")
+    with resources.as_file(packaged) as path:
+        shutil.copytree(path, repo / "memory")
+    proc = subprocess.run(["git", "init", "-q", str(repo)], capture_output=True, text=True)
+    if proc.returncode != 0:
+        raise DemoError(f"git init failed: {proc.stderr.strip()}")
+    _commit(repo, "memory: packaged demo baseline")
+
+
 def _clone_repo(source: Path, clone: Path) -> str:
     proc = subprocess.run(
         ["git", "clone", "--local", "--no-hardlinks", str(source), str(clone)],
@@ -101,6 +118,10 @@ def run_demo(source: Path, scenario: str = "stale-clone", keep: bool = False) ->
     clone = root / "repo"
     kept = keep
     try:
+        if not _has_demo_vault(source):
+            packaged_source = root / "packaged-source"
+            _write_packaged_source(packaged_source)
+            source = packaged_source
         _clone_repo(source, clone)
         start = BASE_BRANCH
         if scenario == "stale-clone":
