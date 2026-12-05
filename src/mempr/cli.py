@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -118,6 +119,61 @@ def cmd_mcp(args: argparse.Namespace) -> int:
     return 0
 
 
+def _scan_text(result: dict) -> str:
+    lines = [
+        f"{result['repo']}: compared {result['old']['sha'][:7]} with {result['head']['sha'][:7]}",
+        (
+            f"learned {result['learned']} fact(s); {result['proposed']} newer value(s); "
+            f"review {'blocked' if result['blocked'] else 'passed'} before supersession and "
+            f"{'blocked' if result['fixed']['blocked'] else 'passed'} after"
+        ),
+    ]
+    skipped_old = result["files_skipped"]["old"]
+    skipped_head = result["files_skipped"]["head"]
+    if skipped_old or skipped_head:
+        lines.append(
+            f"scan limit: skipped {skipped_old} eligible file(s) at the old commit "
+            f"and {skipped_head} at head"
+        )
+    for change in result["changed"][:10]:
+        lines.append(
+            f"changed {change['entity']} {change['predicate']}: {change['old']} -> {change['new']}"
+        )
+    if len(result["changed"]) > 10:
+        lines.append(f"... {len(result['changed']) - 10} more changed fact(s) in the JSON output")
+    for fact in result["unconfirmed"][:5]:
+        lines.append(
+            f"unconfirmed {fact['entity']} {fact['predicate']}: {fact['old']} ({fact['reason']})"
+        )
+    if len(result["unconfirmed"]) > 5:
+        lines.append(
+            f"... {len(result['unconfirmed']) - 5} more unconfirmed fact(s) in the JSON output"
+        )
+    lines.append("Use --json for the complete graphs, reviews, source links, and timings.")
+    return "\n".join(lines) + "\n"
+
+
+def cmd_scan(args: argparse.Namespace) -> int:
+    from .realrepo import RepoError, learn
+
+    try:
+        result = learn(
+            args.repository,
+            None if args.previous else args.months,
+            load_rules(None),
+            token=os.environ.get("GITHUB_TOKEN"),
+            qualify=args.qualify,
+        )
+    except RepoError as err:
+        sys.stderr.write(f"mempr scan: {err}\n")
+        return 2
+    if args.as_json:
+        print(json.dumps(result, indent=2, ensure_ascii=False))
+    else:
+        sys.stdout.write(_scan_text(result))
+    return 0
+
+
 def cmd_setup(args: argparse.Namespace) -> int:
     from .setup import AGENTS, setup
 
@@ -197,6 +253,30 @@ def build_parser() -> argparse.ArgumentParser:
     retract.add_argument("fact")
     retract.set_defaults(func=cmd_retract)
     export.add_parser(sub)
+
+    scan = sub.add_parser(
+        "scan", help="scan a public GitHub repository at two commits and review moved facts"
+    )
+    scan.add_argument("repository", metavar="owner/repo")
+    scan_time = scan.add_mutually_exclusive_group()
+    scan_time.add_argument(
+        "--months",
+        type=int,
+        default=12,
+        help="compare head with the first commit at least this many months old (default: 12)",
+    )
+    scan_time.add_argument(
+        "--previous", action="store_true", help="compare head with its first parent instead"
+    )
+    scan.add_argument(
+        "--qualify",
+        action="store_true",
+        help="qualify entity names with the repository so several scans can share one memory",
+    )
+    scan.add_argument(
+        "--json", dest="as_json", action="store_true", help="print the full result as JSON"
+    )
+    scan.set_defaults(func=cmd_scan)
 
     mcp = sub.add_parser("mcp", help="serve the memory to an agent over MCP (stdio)")
     mcp.add_argument("--base", default="origin/main", help="branch proposals start from")

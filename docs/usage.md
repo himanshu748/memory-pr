@@ -93,6 +93,13 @@ result = learn("tokio-rs/tokio", 12, load_rules(None))
 print(result["blocked"], [(c["entity"], c["old"], c["new"]) for c in result["changed"]])
 ```
 
+`mempr scan` prints the two commits, how many facts were learned, how many values moved,
+and whether the unsuperseded review blocked. `--json` prints the complete before/after graphs,
+reviews, source links and timings. `--previous` compares HEAD with its first parent instead of a
+monthly lookback; `--qualify` prefixes entity names with the repository so several scans can share
+one memory. Set `GITHUB_TOKEN` only if GitHub's anonymous rate limit is reached; the token is used
+for the GitHub API requests and is never printed.
+
 ## Run it locally
 
 No Docker. No API key. Python 3.10+ and git 2.38+. Use Node.js 22+ for the JavaScript tests.
@@ -118,6 +125,9 @@ mempr search postgres
 
 # Any Cypher, straight on the Markdown files
 mempr query "MATCH p = (f:Fact)-[:DERIVED_FROM*]->(r:Fact {name: 'payments-api--database--postgres-15'}) RETURN f.name AS fact, length(p) AS hops"
+
+# Scan a real public repository at two commits and review what moved
+mempr scan GoogleCloudPlatform/microservices-demo --months 12
 
 # Let an agent make a bad change on a branch, then review it
 python demo/agent.py run --scenario hop

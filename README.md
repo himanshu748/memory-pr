@@ -107,7 +107,15 @@ Prerequisites: Python 3.10+ and git. Node.js 22+ is needed only for the JavaScri
 
    It serves the playground: write a memory, open a pull request, watch the review block it, then search `postgres` and see the facts derived from it. No Docker, no credentials, no env vars.
 
-3. **Run the tests.**
+3. **Scan a real public repository.**
+
+   ```bash
+   mempr scan GoogleCloudPlatform/microservices-demo --months 12
+   ```
+
+   The command compares the repository at two commits, prints which literal values moved, and shows the review before and after explicit supersession. Add `--json` for the complete graphs and source links.
+
+4. **Run the tests.**
 
    ```bash
    ./test.sh
@@ -145,7 +153,7 @@ Built by [Himanshu Kumar](https://devpost.com/himanshu748) for the [Relate by Ne
 - **Held-out release metadata.** A preregistered deterministic consumer answered with exact values and URLs on 6 of 12 PyPI release pairs in each arm, with six direct source reads per arm. Recall returned source IDs rather than exact URLs, so the consumer could not cite recalled updates. [Protocol, scores and raw pairs](demo/ab/held-out-evaluation.md)
 - **Held-out follow-up after the citation fix.** Recall now adds verbatim `source_urls` and retains `sources` as graph IDs. On a separate preregistered set of 12 release pairs, the same deterministic policy using that field gave 9 exact answers with 3 direct reads in the reviewed arm, versus 6 exact answers with 6 direct reads in the historical arm. Updates were seeded and source access was controlled; neither round measures independent agent behavior. [Both rounds, raw outcomes and replay](demo/ab/held-out-round-2.md)
 - **Held-out repository history.** On 12 locked Flask packaging questions, the same deterministic policy scored 6 → 9 exact commit citations with 6 → 3 direct reads. That includes an unchanged dependency value that still needs a citation to the target commit. [Preregistration, limits, and raw outcomes](demo/ab/held-out-round-3.md)
-- **Real-source scan.** Across 50 public repositories, 154 of the 328 facts had changed values; reconstructed memory produced 154 blocking findings and passed after supersession. [Replay](docs/benchmarks.md#measured-on-50-real-repositories)
+- **Real-source scan.** Across 50 public repositories, 154 of the 328 facts had changed values; reconstructed memory produced 154 blocking findings and passed after supersession. Run one scan with `mempr scan owner/repo --months 12`. [Replay](docs/benchmarks.md#measured-on-50-real-repositories)
 
   | | |
   | --- | --- |
