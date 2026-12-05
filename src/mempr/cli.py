@@ -123,7 +123,9 @@ def _scan_text(result: dict) -> str:
     lines = [
         f"{result['repo']}: compared {result['old']['sha'][:7]} with {result['head']['sha'][:7]}",
         (
-            f"learned {result['learned']} fact(s); {result['proposed']} newer value(s); "
+            f"learned {result['learned']} fact(s); {result['proposed']} newer value(s) "
+            f"({len(result['changed'])} changed, "
+            f"{result['proposed'] - len(result['changed'])} newly observed); "
             f"review {'blocked' if result['blocked'] else 'passed'} before supersession and "
             f"{'blocked' if result['fixed']['blocked'] else 'passed'} after"
         ),

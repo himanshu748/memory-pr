@@ -58,8 +58,8 @@ def test_scan_prints_a_concise_review(monkeypatch, capsys):
     out = capsys.readouterr().out
     assert "acme/shop: compared aaaaaaa with bbbbbbb" in out
     assert (
-        "learned 5 fact(s); 2 newer value(s); review blocked before supersession and passed after"
-        in out
+        "learned 5 fact(s); 2 newer value(s) (1 changed, 1 newly observed); "
+        "review blocked before supersession and passed after" in out
     )
     assert "scan limit: skipped 0 eligible file(s) at the old commit and 2 at head" in out
     assert "changed web node: >=18 -> >=20" in out
