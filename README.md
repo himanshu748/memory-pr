@@ -1,14 +1,14 @@
 # memory-pr
 
 Review agent memory as pull requests and require evidence before accepting changes.
-[Try the live Flask model-trial evidence](https://memory-pr.vercel.app/#flask-openai-trial).
-[Judge proof and limits](PROOF.md).
+[Try the merge challenge](https://memory-pr.vercel.app/#walkthrough) ·
+[Judge guide](JUDGES.md) · [Proof and limits](PROOF.md)
 
 ## One edge changes the result
 
 Relate finds the same two `postgres` keyword matches in both copies of the sample vault. With the restore drill's `DERIVED_FROM` edge to the nightly backup, the drill also appears two hops away in connected recall, and review blocks retracting the backup. Remove just that edge: the drill drops out of connected recall, and the identical retraction passes the default review.
 
-[Run the one-edge check in your browser](https://memory-pr.vercel.app/#relationship-control), or run this from the repo root after [setup](#setup-and-run):
+[Run the one-edge check in your browser](https://memory-pr.vercel.app/#relationship-control), or run this from the repo root after [installing from the checkout](#reproduce-from-a-checkout):
 
 ```sh
 python demo/ab/relationship_control.py
@@ -20,17 +20,13 @@ Removing the edge is the control, not a repair. The same replay shows how to ret
 
 [![Watch the 1:57 demo](docs/browser-view.png)](https://youtu.be/z1qjJQhkVJ0)
 
-**[Inspect the blocked PR](https://github.com/himanshu748/memory-pr/pull/60) ·
-[Try the live playground](https://memory-pr.vercel.app/#walkthrough) ·
-[Judge guide](JUDGES.md)**
+**[Inspect the blocked PR](https://github.com/himanshu748/memory-pr/pull/60)**
 
 ![Git says clean; the graph loses the fact's links; the check blocks the PR](docs/hero.gif)
 
-Teams that run several coding agents on one repository keep a shared memory of project facts: which database a service uses, who owns it, what was derived from what. Agents edit that memory in parallel. Git merges their edits as text, so a merge can be clean while a fact loses its links, contradicts the fact it was derived from or rests on a retracted source. memory-pr stores the memory as a Relate graph in git and reviews every change to it as a pull request, in Cypher, before it merges.
-
 ## Use case
 
-memory-pr is for teams running more than one coding agent on a shared repository. Agents that share a project keep one memory: Markdown notes that Relate opens as a graph. A text diff cannot see graph damage, so a pull request can look perfect and still drop a fact's links, leave a fact attached to nothing or contradict an earlier fact. The relationships that matter are `ABOUT`, `ASSERTED_BY`, `SOURCE`, `SUPERSEDES` and `DERIVED_FROM`; variable-length `DERIVED_FROM` paths up to 6 hops are the ones a diff cannot follow.
+memory-pr is for teams running more than one coding agent on a shared repository. Agents edit the same Markdown vault, which Relate opens as a graph. A clean Git merge can still drop an evidence link or leave a downstream procedure resting on a retracted fact. Memory PR checks the proposed merge in Cypher before it lands, following `DERIVED_FROM` paths up to six hops. It checks recorded relationships, not whether the source still reflects production.
 
 ## How it uses Relate
 
@@ -81,51 +77,71 @@ Search uses Cypher `CONTAINS` plus graph traversal, not a full-text index or vec
 
 ## Setup and run
 
-Prerequisites: Python 3.10+ and git. Node.js 22+ is needed only for the JavaScript tests.
+For the commands below, use Bash, Git, and Python 3.10+ with `venv` and `pip`. Node.js 22+ is needed only for the JavaScript tests.
 
-1. **See it block a merge in the terminal (about a minute).**
+### Try the published CLI without cloning
 
-   ```bash
-   python3 -m venv .venv
-   source .venv/bin/activate
-   pip install mempr
-   mempr demo
-   ```
+From an empty directory:
 
-   The demo builds a disposable git repository from the bundled memory vault, makes one scripted memory edit there and leaves your working tree and branches untouched.
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install mempr
+mempr demo
+```
 
-2. **Explore the graph in the browser.**
+Look for `git: merge is clean` followed by `Memory review: blocked`. A blocked
+merge is the expected result: the demo uses a disposable Git repository and
+does not touch your branches.
 
-   [Commit explorer](https://memory-pr.vercel.app/#history) lets you step
-   through eight Relate snapshots from the demo's Git history. Start with
-   the CockroachDB proposal and compare the replacement fact's source with
-   the stale derivations flagged by the proposed-merge review.
+### Reproduce from a checkout
 
-   ```bash
-   ./quickstart.sh
-   ```
+Use the checkout's own code for the local replays and sample vault above,
+rather than the published CLI used in step 1:
 
-   It serves the playground: write a memory, open a pull request, watch the review block it, then search `postgres` and see the facts derived from it. No Docker, no credentials, no env vars.
+```sh
+git clone https://github.com/himanshu748/memory-pr.git
+cd memory-pr
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -e .
+python demo/ab/relationship_control.py
+```
 
-3. **Scan a real public repository.**
+The JSON shows `linked`: 2 hops, blocked; `detached`: no path, passed;
+and `retired`: 2 hops, passed with the dependency preserved. The replay
+uses the bundled vault and needs no API key, Docker, or model.
 
-   ```bash
-   mempr scan GoogleCloudPlatform/microservices-demo --months 12
-   ```
+**Explore the graph locally.** From the checkout, run `./quickstart.sh` and
+open [the local merge challenge](http://127.0.0.1:8619/#walkthrough). That
+challenge replays a real Git merge and exported review; the one-edge control
+runs Relate live in the tab. [Commit explorer](https://memory-pr.vercel.app/#history)
+shows the eight snapshots and lets you inspect the CockroachDB proposal's
+new source and stale downstream facts.
 
-   The command compares the repository at two commits, prints which literal values moved, and shows the review before and after explicit supersession. Add `--json` for the complete graphs and source links.
+**Scan a public repository (network required).**
 
-4. **Run the tests.**
+```bash
+mempr scan GoogleCloudPlatform/microservices-demo --months 12
+```
 
-   ```bash
-   ./test.sh
-   ```
+The scan compares two commits, prints which literal values moved, and shows the
+review before and after explicit supersession. Add `--json` for graphs and
+source links. If GitHub rate-limits unauthenticated requests, set
+`GITHUB_TOKEN` to your own token before retrying. The demos above do not
+need it.
 
-   The script creates a Python virtualenv and runs the Python and JavaScript suites. The JavaScript suite can also run without npm dependencies:
+**Run the tests.**
 
-   ```bash
-   node --test tests/js/*.test.mjs
-   ```
+```bash
+./test.sh
+```
+
+The script creates a Python virtualenv and runs the Python and JavaScript suites. The JavaScript suite can also run without npm dependencies:
+
+```bash
+node --test tests/js/*.test.mjs
+```
 
 ## What to look at
 
