@@ -1,14 +1,14 @@
 # memory-pr
 
 Review agent memory as pull requests and require evidence before accepting changes.
-[Try the live Flask model-trial evidence](https://memory-pr.vercel.app/#flask-openai-trial).
-[Judge proof and limits](PROOF.md).
+[Try the merge challenge](https://memory-pr.vercel.app/#walkthrough) ·
+[Judge guide](JUDGES.md) · [Proof and limits](PROOF.md)
 
 ## One edge changes the result
 
 Relate finds the same two `postgres` keyword matches in both copies of the sample vault. With the restore drill's `DERIVED_FROM` edge to the nightly backup, the drill also appears two hops away in connected recall, and review blocks retracting the backup. Remove just that edge: the drill drops out of connected recall, and the identical retraction passes the default review.
 
-[Run the one-edge check in your browser](https://memory-pr.vercel.app/#relationship-control), or run this from the repo root after [setup](#setup-and-run):
+[Run the one-edge check in your browser](https://memory-pr.vercel.app/#relationship-control), or run this from the repo root after [installing from the checkout](#reproduce-from-a-checkout):
 
 ```sh
 python demo/ab/relationship_control.py
@@ -115,17 +115,35 @@ Prerequisites: Python 3.10+ and git. Node.js 22+ is needed only for the JavaScri
 
    The command compares the repository at two commits, prints which literal values moved, and shows the review before and after explicit supersession. Add `--json` for the complete graphs and source links.
 
-4. **Run the tests.**
+### Reproduce from a checkout
 
-   ```bash
-   ./test.sh
-   ```
+Use the checkout's own code for the local replays and sample vault above,
+rather than the published CLI used in step 1:
 
-   The script creates a Python virtualenv and runs the Python and JavaScript suites. The JavaScript suite can also run without npm dependencies:
+```sh
+git clone https://github.com/himanshu748/memory-pr.git
+cd memory-pr
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -e .
+python demo/ab/relationship_control.py
+```
 
-   ```bash
-   node --test tests/js/*.test.mjs
-   ```
+The JSON shows `linked`: 2 hops, blocked; `detached`: no path, passed;
+and `retired`: 2 hops, passed with the dependency preserved. The replay
+uses the bundled vault and needs no API key, Docker, or model.
+
+**Run the tests.**
+
+```bash
+./test.sh
+```
+
+The script creates a Python virtualenv and runs the Python and JavaScript suites. The JavaScript suite can also run without npm dependencies:
+
+```bash
+node --test tests/js/*.test.mjs
+```
 
 ## What to look at
 

@@ -9,7 +9,7 @@
 
 Both sample vaults return the same two `postgres` keyword matches. With the restore drill's `DERIVED_FROM` edge to the nightly backup, Relate finds the drill two hops away and blocks the backup retraction. Remove only that edge: the drill drops out of connected recall, and the same retraction passes the default review.
 
-[Try the one-edge check in your browser](https://memory-pr.vercel.app/#relationship-control), or run it from the repo root after [setup](README.md#setup-and-run). The local replay checks both outcomes without network access, a model, or credentials. The browser check also exposes the exact matching rows and the live Cypher witness path, with a downloadable JSON receipt.
+[Try the one-edge check in your browser](https://memory-pr.vercel.app/#relationship-control), or run it from the repo root after [installing from the checkout](README.md#reproduce-from-a-checkout). The local replay checks both outcomes without network access, a model, or credentials. The browser check also exposes the exact matching rows and the live Cypher witness path, with a downloadable JSON receipt.
 
 ```sh
 python demo/ab/relationship_control.py
