@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { apiBase, compare, fetchRepoReview, fetchServerReview, MAX_MERGED, repoCoverage, serverLine, serverRequest } from '../../site/server-check.js';
+import { apiBase, compare, fetchRepoReview, fetchServerReview, isRateLimited, MAX_MERGED, repoCoverage, serverLine, serverRequest } from '../../site/server-check.js';
 
 const draft = (value) => ({ agent: 'visitor', entity: 'payments-api', predicate: 'database', value, source: 'docs/design.md' });
 
@@ -152,4 +152,26 @@ test('a repository review preserves the selected time window and API errors', as
     json: async () => ({ error: 'No supported facts found' }),
   }));
   await assert.rejects(fetchRepoReview('', 'owner/repository', 'previous'), /No supported facts found/);
+});
+
+test('an exhausted GitHub quota reads as a temporary rate limit, not a broken page', async (t) => {
+  t.mock.method(globalThis, 'fetch', async () => ({
+    ok: false,
+    status: 503,
+    json: async () => ({ error: "GitHub's rate limit was reached; try again in a few minutes" }),
+  }));
+  await assert.rejects(fetchRepoReview('', 'owner/repository', '12'), (error) => {
+    assert.equal(error.rateLimited, true);
+    assert.match(error.message, /rate limit was reached/);
+    assert.match(error.message, /temporary GitHub quota/);
+    return true;
+  });
+});
+
+test('rate-limit detection does not swallow other server errors', () => {
+  assert.equal(isRateLimited(429, ''), true);
+  assert.equal(isRateLimited(503, "GitHub's rate limit was reached"), true);
+  assert.equal(isRateLimited(403, 'API rate limit exceeded'), true);
+  assert.equal(isRateLimited(503, 'GitHub did not answer'), false);
+  assert.equal(isRateLimited(422, 'rate limit'), false);
 });

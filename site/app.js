@@ -1919,6 +1919,7 @@ function wireAgentComparison(starting) {
 
 // ---------------------------------------------------------------- real repository
 
+const PINNED_SCAN = 'https://github.com/himanshu748/memory-pr/blob/0610b9212543fa844a0566507c797d2ba9686f9d/docs/real-repos.json#L2-L14';
 const REAL_PICKS = ['GoogleCloudPlatform/microservices-demo', 'open-telemetry/opentelemetry-demo', 'tokio-rs/tokio'];
 const real = { body: null, fixed: false, view: null, busy: false, error: '' };
 const short7 = (sha) => esc(String(sha).slice(0, 7));
@@ -1984,7 +1985,10 @@ function renderReal() {
     return;
   }
   if (real.error) {
-    out.innerHTML = `<p class="real-error">${esc(real.error)}</p>`;
+    const pinned = real.rateLimited
+      ? ` <a href="${PINNED_SCAN}" target="_blank" rel="noopener">Read the pinned scan results instead</a>.`
+      : '';
+    out.innerHTML = `<p class="real-error">${esc(real.error)}${pinned}</p>`;
     return;
   }
   const b = real.body;
@@ -2076,13 +2080,16 @@ async function learnReal(repo, period) {
     return renderReal();
   }
   const ask = (real.ask = (real.ask || 0) + 1);
-  Object.assign(real, { busy: true, error: '', fixed: false });
+  Object.assign(real, { busy: true, error: '', rateLimited: false, fixed: false });
   renderReal();
   try {
     const body = await fetchRepoReview(API, repo, period);
     if (ask === real.ask) real.body = body;
   } catch (err) {
-    if (ask === real.ask) real.error = `Could not read ${repo}: ${err.message}`;
+    if (ask === real.ask) {
+      real.error = `Could not read ${repo}: ${err.message}`;
+      real.rateLimited = Boolean(err.rateLimited);
+    }
   }
   if (ask !== real.ask) return;
   real.busy = false;
