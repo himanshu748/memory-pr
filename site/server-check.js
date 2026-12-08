@@ -84,6 +84,17 @@ export function repoCoverage(body) {
   return `Scan limit reached. Baseline: read ${old} of ${old + skipped.old} eligible files. Latest: read ${head} of ${head + skipped.head}.`;
 }
 
+/** Shown when GitHub's API quota is exhausted, so a judge knows the page itself is not broken. */
+export const RATE_LIMIT_TEXT =
+  "GitHub's API rate limit was reached, so the live scan could not read the repository. " +
+  'This is a temporary GitHub quota, not a review failure. Wait a few minutes and try again.';
+
+/** True when the server or GitHub reports an exhausted API quota. */
+export function isRateLimited(status, message) {
+  if (status === 429) return true;
+  return (status === 503 || status === 403) && /rate limit/i.test(String(message || ''));
+}
+
 /** Read a public repository, allowing time for the server's 15-second deadline. */
 export async function fetchRepoReview(api, repo, period) {
   const query = new URLSearchParams({ repo });
@@ -95,6 +106,11 @@ export async function fetchRepoReview(api, repo, period) {
     const response = await fetch(`${api}/api/learn?${query}`, { signal: request.signal });
     if (response.ok) return await response.json();
     const body = await response.json().catch(() => null);
+    if (isRateLimited(response.status, body?.error)) {
+      const limited = new Error(RATE_LIMIT_TEXT);
+      limited.rateLimited = true;
+      throw limited;
+    }
     throw new Error(body?.error || `the server answered ${response.status}`);
   } catch (error) {
     if (request.signal.aborted) throw new Error('The scan did not respond in 20 seconds. Try again.', { cause: error });

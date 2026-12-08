@@ -4,6 +4,26 @@
 
 The commands and reports below record the results cited in the README.
 
+## Clean-room judge path on 8 December 2026
+
+Fresh virtual environments created with `uv venv -p <version>` installed the
+published package with `pip install mempr` (resolved `mempr` 0.1.1 and
+`relate-db` 1.5.0), then ran the commands from the judge guide outside the
+source checkout (`mempr demo`) and inside it (`mempr search postgres`).
+
+| Python | `pip install mempr` | `mempr demo` | `mempr search postgres` |
+| --- | --- | --- | --- |
+| 3.10.22 | ok | exit 0; `git: merge is clean`; `This merge would silently drop 3 links, 3 properties` | exit 0; `2 match(es), 3 connected fact(s) for 'postgres'.` |
+| 3.12.16 | ok | exit 0; same output | exit 0; same output |
+| 3.13.5 | ok | exit 0; same output | exit 0; same output |
+
+From the source checkout on Python 3.13.5 and Node.js 24.22.1, `./test.sh` ran
+41 JavaScript tests (41 passed) and `pytest -q` (369 passed); `ruff check .`
+reported no problems. The live page at https://memory-pr.vercel.app/ loaded in
+headless Chrome with no page errors, and `/api/health` answered
+`{"ok": true, "relate": "1.5.0", "facts": 14, "notes": 22}`. This run covers
+installation and the scripted demo only; it is not a new agent trial.
+
 ## Packaged CLI validation on 5 December 2026
 
 A fresh Python 3.10.12 virtual environment installed the public package with

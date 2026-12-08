@@ -1,8 +1,8 @@
-# 90-second video script
+# Video script
 
 [Back to README](../README.md)
 
-Shot list. Narration in quotes; actions in plain text. Total 90 s.
+Original 90-second shot list. The published demo ([youtu.be/z1qjJQhkVJ0](https://youtu.be/z1qjJQhkVJ0)) grew from it and runs 1:57, inside the contest's 2-minute limit. Narration in quotes; actions in plain text.
 Film the local page (`./quickstart.sh`) after this branch is deployed, or the live
 page once Vercel has the same build. Pull request
 [#60](https://github.com/himanshu748/memory-pr/pull/60) is unchanged: git still calls
