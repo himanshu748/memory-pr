@@ -126,11 +126,15 @@ def lint(vault: Path) -> tuple[list[FileIssue], set[str]]:
 
 
 @contextmanager
-def open_vault(vault: Path, *, in_place: bool = False) -> Iterator[relate.Connection]:
+def open_vault(
+    vault: Path, *, in_place: bool = False, exclude: set[str] | None = None
+) -> Iterator[relate.Connection]:
     """Open a vault with Relate's Markdown store.
 
     Reads work on a throwaway copy so that Relate's sidecar and regenerated index
-    files never touch the checkout; `in_place=True` is for writes.
+    files never touch the checkout; `in_place=True` is for writes. `exclude` names
+    vault-relative Markdown files that lint has already found unreadable; leaving
+    them out lets Relate open the rest of the vault instead of rejecting it all.
     """
     previous = os.environ.get("RELATE_SNAPSHOT_FORMAT")
     os.environ["RELATE_SNAPSHOT_FORMAT"] = "markdown"
@@ -143,6 +147,10 @@ def open_vault(vault: Path, *, in_place: bool = False) -> Iterator[relate.Connec
             shutil.copytree(
                 vault, target, ignore=shutil.ignore_patterns(".relate", ".cypherlite.*")
             )
+            for rel in exclude or set():
+                path = target / rel
+                if path.is_file():
+                    path.unlink()
         conn = relate.connect(str(target))
         try:
             yield conn
@@ -200,11 +208,16 @@ MARK_STUB = "MATCH (n) WHERE labels(n)[0] + '/' + n.name IN $stubs SET n.stub = 
 
 
 def load(vault: Path, rules: list[Any] | None = None) -> Graph:
-    """Lint the files, load them with Relate, and run `rules` on the loaded graph."""
+    """Lint the files, load the readable ones with Relate, and run `rules` on the graph."""
     issues, ids = lint(vault)
     if not ids:
         return Graph(frozenset(), frozenset(), tuple(issues))
-    with open_vault(vault) as conn:
+    unreadable = {
+        issue.path
+        for issue in issues
+        if issue.kind in {"duplicate_key", "bad_frontmatter", "conflict_marker"}
+    }
+    with open_vault(vault, exclude=unreadable) as conn:
         triples, stubs = extract(conn, ids)
         findings: dict[str, list[dict[str, Any]]] = {}
         if rules:
