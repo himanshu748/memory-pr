@@ -9162,7 +9162,6 @@
       ],
       "label": "Fact",
       "props": {
-       "body": "payments-api database: postgres-15",
        "name": "payments-api--database--postgres-15"
       },
       "text": "---\ntype: Fact\nverified: by-auditor\nname: payments-api--database--postgres-15\npredicate: database\nstatus: active\nvalue: postgres-15\nverified: by-auditor\nABOUT:\n  - \"[[Entity/payments-api]]\"\nASSERTED_BY:\n  - \"[[Agent/scout]]\"\nSOURCE:\n  - \"[[Source/demo-project-services-payments-api-service-yaml]]\"\n---\n\npayments-api database: postgres-15\n"
@@ -9530,7 +9529,7 @@
    },
    "author": "auditor-agent",
    "blocked": true,
-   "comment": "<!-- mempr-review -->\n## Memory review: blocked (2 problems)\n\nThis pull request adds **1 property** and removes **nothing** in the memory graph.\n\n### 1. This merge would silently drop 3 links, 4 properties\nGit reports a clean merge, but these facts exist before the merge and are gone after it, although neither branch removed them:\n- lost `Fact/payments-api--database--postgres-15` -[:ABOUT]-> `Entity/payments-api`\n- lost `Fact/payments-api--database--postgres-15` -[:ASSERTED_BY]-> `Agent/scout`\n- lost `Fact/payments-api--database--postgres-15` -[:SOURCE]-> `Source/demo-project-services-payments-api-service-yaml`\n- lost `Fact/payments-api--database--postgres-15`.predicate = `database`\n- lost `Fact/payments-api--database--postgres-15`.status = `active`\n- lost `Fact/payments-api--database--postgres-15`.value = `postgres-15`\n- lost `Fact/payments-api--database--postgres-15`.verified = `by-auditor`\n\n### 2. Broken note `Fact/payments-api--database--postgres-15.md`\nKey `verified` is set twice (lines 3 and 8); Relate reads this note as empty.\n\n### Warnings\n- Fact has no author: Fact/payments-api--database--postgres-15 has no `ASSERTED_BY` link.\n\n<details><summary>Cypher for the rules that fired</summary>\n\n### `unattributed-fact`\n\n```cypher\nMATCH (f:Fact)\nWHERE NOT (f)-[:ASSERTED_BY]->(:Agent)\nRETURN f.name AS fact\nORDER BY fact\n```\n\n</details>\n\n<details><summary>Graph changes in this pull request</summary>\n\n- added `Fact/payments-api--database--postgres-15`.verified = `by-auditor`\n\n</details>\n\n<sub>Checked by mempr with Relate: base `35ddba2`, head `fe67b2d`, common ancestor `242ea07`. Each rule is a Cypher query over the merged graph.</sub>\n",
+   "comment": "<!-- mempr-review -->\n## Memory review: blocked (2 problems)\n\nThis pull request adds **1 property** and removes **nothing** in the memory graph.\n\n### 1. This merge would silently drop 3 links, 5 properties\nGit reports a clean merge, but these facts exist before the merge and are gone after it, although neither branch removed them:\n- lost `Fact/payments-api--database--postgres-15` -[:ABOUT]-> `Entity/payments-api`\n- lost `Fact/payments-api--database--postgres-15` -[:ASSERTED_BY]-> `Agent/scout`\n- lost `Fact/payments-api--database--postgres-15` -[:SOURCE]-> `Source/demo-project-services-payments-api-service-yaml`\n- lost `Fact/payments-api--database--postgres-15`.body = `payments-api database: postgres-15`\n- lost `Fact/payments-api--database--postgres-15`.predicate = `database`\n- lost `Fact/payments-api--database--postgres-15`.status = `active`\n- lost `Fact/payments-api--database--postgres-15`.value = `postgres-15`\n- lost `Fact/payments-api--database--postgres-15`.verified = `by-auditor`\n\n### 2. Broken note `Fact/payments-api--database--postgres-15.md`\nKey `verified` is set twice (lines 3 and 8); Relate reads this note as empty.\n\n### Warnings\n- Fact has no author: Fact/payments-api--database--postgres-15 has no `ASSERTED_BY` link.\n\n<details><summary>Cypher for the rules that fired</summary>\n\n### `unattributed-fact`\n\n```cypher\nMATCH (f:Fact)\nWHERE NOT (f)-[:ASSERTED_BY]->(:Agent)\nRETURN f.name AS fact\nORDER BY fact\n```\n\n</details>\n\n<details><summary>Graph changes in this pull request</summary>\n\n- added `Fact/payments-api--database--postgres-15`.verified = `by-auditor`\n\n</details>\n\n<sub>Checked by mempr with Relate: base `35ddba2`, head `fe67b2d`, common ancestor `242ea07`. Each rule is a Cypher query over the merged graph.</sub>\n",
    "description": "works from an old clone; git merges cleanly but the graph loses a note",
    "id": "agent/auditor-stale-clone",
    "problems": [
@@ -9561,7 +9560,7 @@
      ],
      "severity": "block",
      "text": "Git reports a clean merge, but these facts are gone after it although neither branch removed them.",
-     "title": "This merge would silently drop 3 links, 4 properties"
+     "title": "This merge would silently drop 3 links, 5 properties"
     },
     {
      "kind": "file_issue",
@@ -9598,6 +9597,12 @@
     "base": "35ddba271f8aca29a414265124450c737b03e92c",
     "blocked": true,
     "dropped": [
+     [
+      "prop",
+      "Fact/payments-api--database--postgres-15",
+      "body",
+      "\"payments-api database: postgres-15\""
+     ],
      [
       "prop",
       "Fact/payments-api--database--postgres-15",
