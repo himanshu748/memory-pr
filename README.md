@@ -188,15 +188,6 @@ Built by [Himanshu Kumar](https://devpost.com/himanshu748) for the [Relate by Ne
 
 300 generated PR attempts per arm across five seeds, using actual local Git merges. These are final-state totals, **not per-PR accuracy or independent agent runs**. [Raw comparison](https://github.com/himanshu748/memory-pr/blob/0610b9212543fa844a0566507c797d2ba9686f9d/docs/benchmark.json#L1-L40) · [Method and reproduction](docs/benchmarks.md#simulated-benchmark-300-pull-requests).
 
-**Limits:** the original Devin A/B trial used one session for both arms; the 300-PR simulation uses generated proposals, not independent agent runs.
-
-- **Hand off reviewed repository changes.** In a four-session replication, each session answered all four directives correctly; reviewed-context sessions opened one primary manifest each. [Details](docs/EVIDENCE.md#details-behind-the-readme-evidence)
-- **Agent reads follow the reviewed branch.** An end-to-end MCP test follows one session from a blocked contradiction through a corrected, merged fact. [Details](docs/agents.md#read-from-the-reviewed-branch)
-- **Inspect what would be affected before changing a fact.** Run `python demo/explain_fact.py` to see the bundled backup job's source, database dependency, and downstream restore drill. [Judge walkthrough and real output](JUDGES.md#4-explain-the-backup-fact-before-changing-it). This reads the recorded links at a Git revision; it does not verify live source data.
-- **Agent trials.** The sequential Devin proposals differed. In the [fresh A/B trial (#63)](https://github.com/himanshu748/memory-pr/issues/63), independent Codex sessions recalled different facts but both chose MongoDB after checking the code; both passed the service probe and graph review. No outcome advantage was observed in that trial. [Transcripts and CI runs](docs/EVIDENCE.md#fresh-independent-agent-trial)
-- **Held-out release metadata.** A preregistered deterministic consumer answered with exact values and URLs on 6 of 12 PyPI release pairs in each arm, with six direct source reads per arm. Recall returned source IDs rather than exact URLs, so the consumer could not cite recalled updates. [Protocol, scores and raw pairs](demo/ab/held-out-evaluation.md)
-- **Held-out follow-up after the citation fix.** Recall now adds verbatim `source_urls` and retains `sources` as graph IDs. On a separate preregistered set of 12 release pairs, the same deterministic policy using that field gave 9 exact answers with 3 direct reads in the reviewed arm, versus 6 exact answers with 6 direct reads in the historical arm. Updates were seeded and source access was controlled; neither round measures independent agent behavior. [Both rounds, raw outcomes and replay](demo/ab/held-out-round-2.md)
-- **Held-out repository history.** On 12 locked Flask packaging questions, the same deterministic policy scored 6 → 9 exact commit citations with 6 → 3 direct reads. That includes an unchanged dependency value that still needs a citation to the target commit. [Preregistration, limits, and raw outcomes](demo/ab/held-out-round-3.md)
 - **Real-source scan.** Across 50 public repositories, 154 of the 328 facts had changed values; reconstructed memory produced 154 blocking findings and passed after supersession. Run one scan with `mempr scan owner/repo --months 12`. [Replay](docs/benchmarks.md#measured-on-50-real-repositories)
 
   | | |
@@ -204,13 +195,12 @@ Built by [Himanshu Kumar](https://devpost.com/himanshu748) for the [Relate by Ne
   | Repositories read | 50 |
   | Wrong facts blocked, then 0 once superseded | 154 |
 
+- **Held-out citation replays.** After recall began returning exact source URLs, two preregistered rounds each moved from 6/12 to 9/12 exact citations and from 6 to 3 direct reads. These are seeded deterministic replays, not independent agent behavior. [All three rounds](docs/EVIDENCE.md#held-out-replays-and-model-runs)
+- **Independent OpenAI model check.** GPT‑5.4 mini scored 8/12 exact with historical memory and 10/12 with reviewed memory on locked Flask cases, a seeded-update comparison. [Protocol, raw results and cost](docs/EVIDENCE.md#independent-openai-model-run)
+- **Agent trials and handoffs.** Recorded Devin and Codex runs, a four-session handoff replication and an end-to-end MCP test. [Details](docs/EVIDENCE.md#details-behind-the-readme-evidence)
 - **Tests.** Current and historical pytest and JavaScript test counts are in the [evidence log](docs/EVIDENCE.md#test-count).
 
-### Independent OpenAI model run (same vendor as the build tooling)
-
-**Run 1** gave GPT‑5.4 mini two locked repository handoffs: **1/2 exact with reviewed memory**, **0/2 without memory**. Three of four replies failed the required output format, so this run does not establish an accuracy difference. [Run 1 receipt](demo/ab/openai-repo-results.json). **Run 2** was preregistered after those failures. It used the same model and scorer, but enforced the JSON shape and used 12 different, previously locked Flask cases. All 24 replies met the schema. The historical arm scored **8/12 exact** and the reviewed arm **10/12**, with **6 archived source reads each**. Two historical and one reviewed exact answers lacked supplied target evidence; counting only exact answers with that evidence gives **6/12 and 9/12**, respectively. This is a seeded-update comparison, not independent update discovery or a measured reduction in reads. [Run 2 protocol](demo/ab/openai-flask-trial-protocol.md) · [Raw transcripts, usage, and scores](demo/ab/openai-flask-trial-results.json).
-
-The two OpenAI runs used **16,141 API-reported tokens** combined (14,609 input and 1,532 output). At [GPT‑5.4 mini's standard rates](https://developers.openai.com/api/docs/models/gpt-5.4-mini) of $0.75 per million input tokens and $4.50 per million output tokens, that is about **US$0.018** at uncached list prices. This is an estimate, not a billing receipt.
+**Limits:** the original Devin A/B trial used one session for both arms; the 300-PR simulation uses generated proposals, not independent agent runs. Graph review checks links and recorded values; it cannot certify that external facts are true.
 
 ## Docs
 

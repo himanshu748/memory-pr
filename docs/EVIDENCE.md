@@ -205,6 +205,24 @@ The paragraphs below are the detailed evidence text formerly inline in the READM
 - **303 pytest cases and 23 standalone JavaScript tests passed** on 27 Nov 2026.
   See the [test output](#test-count).
 
+## Held-out replays and model runs
+
+These results were previously listed in the README's Evidence section.
+
+- **Hand off reviewed repository changes.** In a four-session replication, each session answered all four directives correctly; reviewed-context sessions opened one primary manifest each. [Details](#details-behind-the-readme-evidence)
+- **Agent reads follow the reviewed branch.** An end-to-end MCP test follows one session from a blocked contradiction through a corrected, merged fact. [Details](agents.md#read-from-the-reviewed-branch)
+- **Inspect what would be affected before changing a fact.** Run `python demo/explain_fact.py` to see the bundled backup job's source, database dependency, and downstream restore drill. [Judge walkthrough and real output](../JUDGES.md#4-explain-the-backup-fact-before-changing-it). This reads the recorded links at a Git revision; it does not verify live source data.
+- **Agent trials.** The sequential Devin proposals differed. In the [fresh A/B trial (#63)](https://github.com/himanshu748/memory-pr/issues/63), independent Codex sessions recalled different facts but both chose MongoDB after checking the code; both passed the service probe and graph review. No outcome advantage was observed in that trial. [Transcripts and CI runs](#fresh-independent-agent-trial)
+- **Held-out release metadata.** A preregistered deterministic consumer answered with exact values and URLs on 6 of 12 PyPI release pairs in each arm, with six direct source reads per arm. Recall returned source IDs rather than exact URLs, so the consumer could not cite recalled updates. [Protocol, scores and raw pairs](../demo/ab/held-out-evaluation.md)
+- **Held-out follow-up after the citation fix.** Recall now adds verbatim `source_urls` and retains `sources` as graph IDs. On a separate preregistered set of 12 release pairs, the same deterministic policy using that field gave 9 exact answers with 3 direct reads in the reviewed arm, versus 6 exact answers with 6 direct reads in the historical arm. Updates were seeded and source access was controlled; neither round measures independent agent behavior. [Both rounds, raw outcomes and replay](../demo/ab/held-out-round-2.md)
+- **Held-out repository history.** On 12 locked Flask packaging questions, the same deterministic policy scored 6 → 9 exact commit citations with 6 → 3 direct reads. That includes an unchanged dependency value that still needs a citation to the target commit. [Preregistration, limits, and raw outcomes](../demo/ab/held-out-round-3.md)
+
+### Independent OpenAI model run
+
+OpenAI is also the vendor of one of the build tools (Codex). **Run 1** gave GPT‑5.4 mini two locked repository handoffs: **1/2 exact with reviewed memory**, **0/2 without memory**. Three of four replies failed the required output format, so this run does not establish an accuracy difference. [Run 1 receipt](../demo/ab/openai-repo-results.json). **Run 2** was preregistered after those failures. It used the same model and scorer, but enforced the JSON shape and used 12 different, previously locked Flask cases. All 24 replies met the schema. The historical arm scored **8/12 exact** and the reviewed arm **10/12**, with **6 archived source reads each**. Two historical and one reviewed exact answers lacked supplied target evidence; counting only exact answers with that evidence gives **6/12 and 9/12**, respectively. This is a seeded-update comparison, not independent update discovery or a measured reduction in reads. [Run 2 protocol](../demo/ab/openai-flask-trial-protocol.md) · [Raw transcripts, usage, and scores](../demo/ab/openai-flask-trial-results.json).
+
+The two OpenAI runs used **16,141 API-reported tokens** combined (14,609 input and 1,532 output). At [GPT‑5.4 mini's standard rates](https://developers.openai.com/api/docs/models/gpt-5.4-mini) of $0.75 per million input tokens and $4.50 per million output tokens, that is about **US$0.018** at uncached list prices. This is an estimate, not a billing receipt.
+
 ## Independent replay on 29 November 2026
 
 A fresh shallow clone at [`1fc5308`](https://github.com/himanshu748/memory-pr/commit/1fc5308782e1789e8baf971f8e5b1d631fce307a) reproduced three results from the checked-in fixtures. The run used an empty Python 3.12.14 virtual environment, `pip install -e .`, Relate DB 1.4.0 and MCP 1.30.0. Each script created disposable local state.
