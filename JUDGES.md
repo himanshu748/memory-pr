@@ -46,6 +46,8 @@ WHERE NOT (f)-[:ASSERTED_BY]->(:Agent)
 Result: git would merge this. The graph review blocks it.
 ```
 
+**Why PR #60 says "4 properties" and `mempr demo` says "3 properties".** Both run the same stale-clone edit: the base branch adds `verified: by-auditor` to the Postgres fact, and an agent working from an older clone stamps `verified` too, which leaves the key twice in the merged note so Relate reads it as empty. In PR #60 the agent is `auditor`, so both branches wrote the same value and `verified = by-auditor` is listed with the other lost properties: 3 links, 4 properties. In `mempr demo` the agent is `demo` and writes `verified: by-demo`, so the review reports that property separately under **Both branches changed the same property**, and the dropped list shows 3 links, 3 properties. Same rule and the same lost links; the fourth property is counted under a different finding.
+
 ## 3. `mempr search postgres`
 
 Proves connected recall. The restore drill never says postgres, but is returned two hops along `DERIVED_FROM`.

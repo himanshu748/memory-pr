@@ -4,6 +4,21 @@ Review agent memory as pull requests and require evidence before accepting chang
 [Try the merge challenge](https://memory-pr.vercel.app/#walkthrough) ·
 [Judge guide](JUDGES.md) · [Proof and limits](PROOF.md)
 
+## Judge in 60 seconds
+
+No account, API key, model or Docker. Pick one path:
+
+- **Browser (0 installs):** open the [merge challenge](https://memory-pr.vercel.app/#walkthrough) and click **Check Git merge**, **Check the graph**, **Replay the repair**. Relate runs in the page (WebAssembly).
+- **Terminal (Python 3.10+ and git, about a minute):**
+
+```sh
+python3 -m venv .venv && . .venv/bin/activate
+pip install mempr
+mempr demo                 # git: "merge is clean"; graph review: blocked
+```
+
+Expected: `git: merge is clean`, then `This merge would silently drop 3 links, 3 properties` and the Cypher of the rule that fired. From a clone, `mempr search postgres` returns the restore drill **2 hops** away along `DERIVED_FROM`, and `mempr query "MATCH (f:Fact)-[:ABOUT]->(e:Entity) RETURN e.name, f.predicate, f.value LIMIT 3"` reads the persistent [`memory/`](memory) store (Relate directory mode). More in the [judge guide](JUDGES.md).
+
 ## One edge changes the result
 
 Relate finds the same two `postgres` keyword matches in both copies of the sample vault. With the restore drill's `DERIVED_FROM` edge to the nightly backup, the drill also appears two hops away in connected recall, and review blocks retracting the backup. Remove just that edge: the drill drops out of connected recall, and the identical retraction passes the default review.
@@ -203,7 +218,7 @@ The two OpenAI runs used **16,141 API-reported tokens** combined (14,609 input a
 - [Try it / backend](docs/usage.md): the browser playground, real repositories, the API and how a page draft becomes a real GitHub PR
 - [Set up the GitHub Action](docs/action-setup.md) and require the memory review before merging
 - [Use it from an agent](docs/agents.md): `mempr setup`, the MCP tools, the skill and the composite Action for your own repo, plus the judge's scorecard map
-- [Benchmarks](docs/benchmarks.md) · [Evidence log](docs/EVIDENCE.md) · [90-second video script](docs/VIDEO.md)
+- [Benchmarks](docs/benchmarks.md) · [Evidence log](docs/EVIDENCE.md) · [Video script](docs/VIDEO.md)
 
 ## Disclosures
 
