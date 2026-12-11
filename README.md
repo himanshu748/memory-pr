@@ -158,6 +158,19 @@ The script creates a Python virtualenv and runs the Python and JavaScript suites
 node --test tests/js/*.test.mjs
 ```
 
+### API keys (optional)
+
+Nothing above needs a key, and memory-pr never calls an LLM at runtime. Two
+optional environment variables exist; set them in your own shell and never
+commit them:
+
+- `GITHUB_TOKEN`: your own GitHub token, only if `mempr scan` hits GitHub's
+  anonymous rate limit.
+- `OPENAI_API_KEY`: only to re-run the recorded OpenAI evidence trials
+  (`demo/ab/openai_repo_trial.py` and `demo/ab/openai_flask_trial.py`).
+  Provider: OpenAI. Model: `gpt-5.4-mini-2026-03-17`. Both scripts accept
+  `--dry-run`, which needs no key.
+
 ## What to look at
 
 Git reports no merge conflicts for [demo PR #60](https://github.com/himanshu748/memory-pr/pull/60). The `memory-review` check reports 3 lost links and 4 lost properties. On `main`, the required check fails on the contradiction in [PR #15](https://github.com/himanshu748/memory-pr/pull/15) and passes on [PR #6](https://github.com/himanshu748/memory-pr/pull/6). Inspect the check, then reproduce the review in the [live playground](https://memory-pr.vercel.app/) without an account or API key.
