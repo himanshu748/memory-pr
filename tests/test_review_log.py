@@ -7,12 +7,15 @@ import json
 import threading
 import urllib.error
 import urllib.request
+from functools import partial
 from http.server import HTTPServer
 from pathlib import Path
+from unittest.mock import Mock
 
 import pytest
 
-from mempr import review_log
+from mempr import playground_pr, review_log
+from mempr.rules import Rule
 
 ROOT = Path(__file__).resolve().parent.parent
 NEON = "postgresql://user:secret@ep-example-123.ap-southeast-1.aws.neon.tech/neondb?sslmode=require"
@@ -91,6 +94,49 @@ def reviews_server():
     httpd = serve("reviews")
     yield f"http://127.0.0.1:{httpd.server_port}"
     httpd.shutdown()
+
+
+@pytest.fixture
+def github(monkeypatch):
+    def dispatch(method, path, token=None, body=None):
+        if method == "POST":
+            return 204, None
+        if "/runs?" in path:
+            return 200, {"workflow_runs": []}
+        return 200, []
+
+    fake = Mock(side_effect=dispatch)
+    monkeypatch.setenv("GITHUB_DISPATCH_TOKEN", "not-a-real-token")
+    monkeypatch.setattr(
+        playground_pr, "open_request", partial(playground_pr.open_request, github=fake)
+    )
+    return fake
+
+
+@pytest.fixture
+def pull_requests_server(monkeypatch, github):
+    module = load("pull-requests")
+    rules = module.rules()
+    # The strict GitHub draft format always supplies an author. Use a custom rule
+    # to exercise warnings, including multiple findings for the same rule.
+    rules.append(
+        Rule(
+            id="visitor-warning",
+            severity="warn",
+            title="Visitor warning",
+            message="Review {fact} ({reason}).",
+            cypher=(
+                "MATCH (f:Fact) WHERE f.value IN ['mysql-8', 'team-platform'] "
+                "UNWIND [1, 2] AS reason RETURN f.name AS fact, reason"
+            ),
+        )
+    )
+    monkeypatch.setattr(module, "rules", lambda: rules)
+    httpd = HTTPServer(("127.0.0.1", 0), module.handler)
+    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+    yield f"http://127.0.0.1:{httpd.server_port}/api/pull-requests"
+    httpd.shutdown()
+    httpd.server_close()
 
 
 def call(url: str, body=None):
@@ -193,6 +239,75 @@ def test_rejected_drafts_are_not_logged(review_server, neon, monkeypatch):
     monkeypatch.setenv("NEON_DATABASE_URL", NEON)
     status, _ = call(review_server, {"nope": 1})
     assert status == 422
+    assert neon.calls == []
+
+
+@pytest.mark.parametrize(
+    ("draft", "blocked_count", "warning_count", "rules"),
+    [
+        (MYSQL, 1, 2, ["contradiction"]),
+        (OWNER | {"entity": "new-service", "value": "team-platform"}, 0, 2, []),
+        (OWNER, 0, 0, []),
+    ],
+)
+def test_pull_request_audit_counts(
+    pull_requests_server, neon, monkeypatch, draft, blocked_count, warning_count, rules
+):
+    monkeypatch.setenv("NEON_DATABASE_URL", NEON)
+    status, body = call(pull_requests_server, {"draft": draft})
+    assert status == 200
+    ident = body["id"]
+    branch = f"playground/{ident}"
+    blocked = blocked_count > 0
+    assert body == {
+        "id": ident,
+        "branch": branch,
+        "state": "queued",
+        "expected": {"blocked": blocked, "rules": rules},
+    }
+    assert neon.queries == [review_log.CREATE_TABLE, review_log.INSERT]
+    insert = neon.calls[-1][2]
+    assert insert["params"] == [
+        "/api/pull-requests",
+        "playground_pr",
+        "blocked" if blocked else "passed",
+        blocked,
+        blocked_count,
+        warning_count,
+        json.dumps(rules),
+        json.dumps({"id": ident, "branch": branch}),
+    ]
+    # Neither the draft nor finding details or credentials leave in the SQL payload.
+    assert draft["value"] not in json.dumps(insert)
+    assert draft["source"] not in json.dumps(insert)
+    assert "secret" not in json.dumps(insert)
+
+
+def test_stateless_pull_request_makes_no_database_call(pull_requests_server, neon):
+    status, body = call(pull_requests_server, {"draft": MYSQL})
+    assert status == 200
+    assert body["expected"] == {"blocked": True, "rules": ["contradiction"]}
+    assert neon.calls == []
+
+
+def test_pull_request_log_failure_does_not_change_response(pull_requests_server, monkeypatch):
+    monkeypatch.setenv("DATABASE_URL", NEON)
+    fake = FakeNeon(fail=TimeoutError("database down"))
+    monkeypatch.setattr(review_log, "_http", fake)
+    status, body = call(pull_requests_server, {"draft": MYSQL})
+    assert status == 200
+    assert body["state"] == "queued"
+    assert body["expected"] == {"blocked": True, "rules": ["contradiction"]}
+    assert len(fake.calls) == 1
+
+
+def test_failed_pull_request_dispatch_is_not_logged(
+    pull_requests_server, github, neon, monkeypatch
+):
+    monkeypatch.setenv("NEON_DATABASE_URL", NEON)
+    github.side_effect = lambda method, *args: (401, None) if method == "POST" else (200, [])
+    status, _ = call(pull_requests_server, {"draft": MYSQL})
+    assert status == 502
     assert neon.calls == []
 
 
