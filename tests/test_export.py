@@ -122,6 +122,38 @@ def test_cli_writes_json(repo, tmp_path, monkeypatch):
     assert [p["id"] for p in data["pulls"]] == ["agent/bad"]
 
 
+@pytest.mark.parametrize("destination", ["directory", "missing_parent"])
+def test_cli_reports_unwritable_destination(repo, tmp_path, monkeypatch, capsys, destination):
+    monkeypatch.chdir(repo.path)
+    if destination == "directory":
+        out = tmp_path / "existing"
+        out.mkdir()
+    else:
+        out = tmp_path / "missing" / "out.json"
+
+    assert main(["export", "--out", str(out)]) == 2
+    captured = capsys.readouterr()
+    assert captured.out == ""
+    assert len(captured.err.splitlines()) == 1
+    assert "mempr export: cannot write" in captured.err
+    assert repr(str(out)) in captured.err
+    if destination == "missing_parent":
+        assert not out.parent.exists()
+
+
+def test_cli_preserves_utf8_on_success(repo, tmp_path, monkeypatch, capsys):
+    repo.add("checkout-web", "description", "shop", statement="A café storefront.")
+    repo.commit("add non-ASCII note")
+    monkeypatch.chdir(repo.path)
+    out = tmp_path / "out.json"
+
+    assert main(["export", "--out", str(out)]) == 0
+    assert "café".encode() in out.read_bytes()
+    assert json.loads(out.read_text(encoding="utf-8"))["format"] == 1
+    captured = capsys.readouterr()
+    assert captured.out == captured.err == ""
+
+
 def _build_site():
     spec = importlib.util.spec_from_file_location("build_site", ROOT / "demo" / "build_site.py")
     module = importlib.util.module_from_spec(spec)
