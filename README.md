@@ -8,7 +8,7 @@ Review agent memory as pull requests and require evidence before accepting chang
 [![CI](https://github.com/himanshu748/memory-pr/actions/workflows/ci.yml/badge.svg)](https://github.com/himanshu748/memory-pr/actions/workflows/ci.yml)
 [Contribute](CONTRIBUTING.md) · [Good first issues](https://github.com/himanshu748/memory-pr/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) · [Action setup](docs/action-setup.md) · [CLI guide](docs/usage.md)
 
-Install the published CLI with `pip install mempr`. For changes under development, [install from a checkout](#reproduce-from-a-checkout).
+Install the published CLI with `pip install mempr`, then [review a first change in your own local Git repository](docs/first-review.md). The published 0.1.3 release supports the terminal demo and core review; newer development commands such as `serve`, `explain` and `check --summary` require [installing from a checkout](#reproduce-from-a-checkout).
 
 [Try the merge challenge](https://memory-pr.vercel.app/#walkthrough) ·
 [Judge guide](JUDGES.md) · [Proof and limits](PROOF.md)
@@ -32,7 +32,7 @@ For a single trusted operator on loopback. [Setup, API and verification](docs/se
 No account, API key, model or Docker. Pick one path:
 
 - **Browser (0 installs):** open the [merge challenge](https://memory-pr.vercel.app/#walkthrough) and click **Check Git merge**, **Check the graph**, **Replay the repair**. Relate runs in the page (WebAssembly).
-- **Terminal (Python 3.10+ and git, about a minute):**
+- **Terminal (Python 3.10+ and Git 2.38+, about a minute):**
 
 ```sh
 python3 -m venv .venv && . .venv/bin/activate
@@ -40,7 +40,7 @@ pip install mempr
 mempr demo                 # git: "merge is clean"; graph review: blocked
 ```
 
-Expected: `git: merge is clean`, then `This merge would silently drop 3 links, 3 properties` and the Cypher of the rule that fired. From a clone, `mempr search postgres` returns the restore drill **2 hops** away along `DERIVED_FROM`, and `mempr query "MATCH (f:Fact)-[:ABOUT]->(e:Entity) RETURN e.name, f.predicate, f.value LIMIT 3"` reads the persistent [`memory/`](memory) store (Relate directory mode). More in the [judge guide](JUDGES.md).
+Expected: `git: merge is clean`, then `Memory review: blocked`, with a report of the links and properties the merge would lose. From a clone, `mempr search postgres` returns the restore drill **2 hops** away along `DERIVED_FROM`, and `mempr query "MATCH (f:Fact)-[:ABOUT]->(e:Entity) RETURN e.name, f.predicate, f.value LIMIT 3"` reads the persistent [`memory/`](memory) store (Relate directory mode). More in the [judge guide](JUDGES.md).
 
 ## One edge changes the result
 
@@ -115,7 +115,7 @@ Search uses Cypher `CONTAINS` plus graph traversal, not a full-text index or vec
 
 ## Setup and run
 
-For the commands below, use Bash, Git, and Python 3.10+ with `venv` and `pip`. Node.js 22+ is needed only for the JavaScript tests.
+For the commands below, use Bash, Git 2.38+, and Python 3.10+ with `venv` and `pip`. Node.js 22+ is needed only for the JavaScript tests.
 
 ### Try the published CLI without cloning
 
