@@ -58,6 +58,35 @@ the review is available in the job summary. No extra GitHub secret is needed.
 | `github-token` | `${{ github.token }}` | Supply a different token only if your repository requires it for comments. |
 | `python-version` | `3.12` | Select a different supported Python version on the runner. |
 
+### Read the review code after a failure
+
+The pinned revision above predates the `review-code` output. To use it, replace
+the action step after checkout with these steps and substitute the full SHA of
+a revision that declares `review-code` for `<commit-sha>`. With comments disabled,
+the job only needs `contents: read`.
+
+```yaml
+      - uses: himanshu748/memory-pr@<commit-sha>
+        id: memory
+        with:
+          comment: "false"
+      - name: Report the review result
+        if: always()
+        env:
+          REVIEW_CODE: ${{ steps.memory.outputs.review-code }}
+        run: |
+          case "$REVIEW_CODE" in
+            0) echo "Memory review passed" ;;
+            1) echo "Memory review blocked the merge" ;;
+            2) echo "Memory review could not run. Check the refs and review log." ;;
+            *) echo "No recognized review code. Check the action log." ;;
+          esac
+```
+
+`always()` lets the reporting step run even when the action fails. Leave
+`continue-on-error` off the action so codes `1` and `2` still fail the job.
+If setup fails before the review step writes a code, the output can be empty.
+
 ## 3. Verify and require the check
 
 1. Open a pull request that adds a properly sourced fact for a new entity or

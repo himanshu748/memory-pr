@@ -38,6 +38,10 @@ inputs:
     description: Python version for mempr.
     required: false
     default: "3.12"
+outputs:
+  review-code:
+    description: "Exit code from mempr check: 0 passed, 1 blocked, 2 could not run."
+    value: ${{ steps.review.outputs.code }}
 runs:
   using: composite
   steps:
