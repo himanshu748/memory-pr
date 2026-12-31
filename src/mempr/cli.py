@@ -434,7 +434,17 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     if getattr(args, "summary", False) and (args.json or args.out):
         parser.error("--summary cannot be combined with --json or --out")
-    return args.func(args)
+    try:
+        return args.func(args)
+    except (FileNotFoundError, NotADirectoryError) as err:
+        # Only diagnose the vault itself, never a missing file inside it or in scratch space.
+        if args.command not in {"recall", "search", "query"} or err.filename != str(_vault(args)):
+            raise
+        sys.stderr.write(
+            f"mempr {args.command}: no memory folder at {err.filename}\n"
+            f"Use --repo PATH or --vault FOLDER before '{args.command}' to select a vault.\n"
+        )
+        return 2
 
 
 if __name__ == "__main__":
