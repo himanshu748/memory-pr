@@ -518,6 +518,7 @@ td { font-family: var(--mono); font-size: 13px; }
 .search-form input { flex: 1; min-width: 12rem; font: inherit; font-family: var(--mono); font-size: 15px; color: var(--ink); background: var(--surface); border: 1px solid var(--ink); border-radius: 4px; padding: 9px 12px; min-height: 42px; }
 .search-form button { background: var(--ink); color: var(--base); border: 1px solid var(--ink); border-radius: 999px; padding: 9px 18px; font: inherit; font-size: 15px; cursor: pointer; }
 .search-form button:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+#search-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .search-hits { list-style: none; padding: 0; margin: 0 0 var(--s3); display: flex; flex-direction: column; gap: 6px; }
 .search-hits li { font-size: 14.5px; }
 .search-hits em { font-style: normal; color: var(--muted); font-family: var(--mono); font-size: 12px; margin-left: 6px; }

@@ -878,25 +878,37 @@ function runQuery() {
 
 function runSearch(text) {
   const result = $('result');
+  const status = $('search-status');
+  const announce = (message) => {
+    // Give consecutive searches with the same counts distinct live text.
+    status.textContent = status.textContent === message ? `Search update. ${message}` : message;
+  };
+  $('timing').textContent = '';
   const q = text.trim();
   // Search the shared memory. A pull request's merged graph can be the damaged one,
   // and that is the wrong place to ask what the agents know.
   const memoryView = views.find((v) => !v.pull) || view;
-  openView(memoryView);
-  renderTarget(memoryView, 'search');
-  if (!memoryView.db) {
-    result.innerHTML = '<p class="outcome-empty">Relate is still loading. Try the search again in a moment.</p>';
-    return;
-  }
   if (q.length < 2) {
+    announce('Type at least two characters.');
     result.innerHTML = '<p class="outcome-empty">Type at least two characters. No model and no key: this is a keyword plus the derivation path.</p>';
     return;
   }
   let hits, connected;
   try {
+    openView(memoryView);
+    renderTarget(memoryView, 'search');
+    if (!memoryView.db) {
+      const message = engine === 'starting'
+        ? 'Relate is still loading. Try the search again in a moment.'
+        : 'Search is unavailable in this browser.';
+      announce(message);
+      result.innerHTML = `<p class="outcome-empty">${message}</p>`;
+      return;
+    }
     hits = run(memoryView.db, LEXICAL, { q }).rows;
     connected = hits.length ? run(memoryView.db, NEIGHBORHOOD, { names: hits.map((hit) => hit.fact) }).rows : [];
   } catch (err) {
+    announce('Search failed. Try again.');
     result.innerHTML = `<pre class="error">${esc(err.message)}</pre>`;
     return;
   }
@@ -914,7 +926,9 @@ function runSearch(text) {
     const node = cy.getElementById(`Fact/${row.fact}`);
     if (node.length) node.addClass('hit').removeClass('hidden');
   }
-  $('timing').textContent = `${plural(hits.length, 'match', 'matches')}, ${plural(connected.length, 'connected fact', 'connected facts')}`;
+  const counts = `${plural(hits.length, 'match', 'matches')}, ${plural(connected.length, 'connected fact', 'connected facts')}`;
+  $('timing').textContent = counts;
+  announce(hits.length ? `${counts}.` : 'Nothing matches. Try another word.');
   result.innerHTML =
     (items.length ? `<ul class="search-hits">${items.join('')}</ul>` : '<p class="outcome-empty">Nothing matches. Try another word.</p>') +
     '<details class="cypher" open><summary>Cypher for this search</summary>' +

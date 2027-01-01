@@ -413,6 +413,7 @@
       <input id="search-q" placeholder="postgres, kafka, service.yaml" spellcheck="false" aria-label="Search the memory">
       <button type="submit">Search</button>
     </form>
+    <p id="search-status" role="status" aria-live="polite" aria-atomic="true"></p>
     <p class="hint">Keyword match, then the facts up to six hops along <code>DERIVED_FROM</code>. No model and no key. Searching for <code>postgres</code> also returns the restore drill, which never says that word.</p>
     <p class="hint"><strong>This box can write.</strong> Run a write and the review reruns at once.</p>
     <div id="examples" class="examples"></div>
