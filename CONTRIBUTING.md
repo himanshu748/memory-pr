@@ -6,8 +6,10 @@ Check linked pull requests and recent comments before starting. For a larger cha
 
 ## Run a first review
 
-Fork the repository, clone your fork, and run the following from its root.
-Use Python 3.10 or later, Git, and Node.js 22 or later. Installing dependencies needs internet access. No model key, GitHub token or database is needed for the local tests.
+Fork the repository, clone your fork, and follow the steps for your shell from the checkout root.
+Use Python 3.10 or later, Git 2.38 or later, and Node.js 22 or later. Installing dependencies needs internet access. No model key, GitHub token or database is needed for the local tests.
+
+### POSIX shell
 
 ```sh
 python3 -m venv .venv
@@ -20,6 +22,28 @@ pytest -q tests/test_summary.py
 The first check should pass with zero changes. To see a blocked change, run
 `mempr demo`. It uses a disposable clone. If Git cannot find a base ref,
 verify it with `git rev-parse --verify origin/main` and fetch the missing history.
+
+### Windows PowerShell
+
+In a checkout such as `C:\Work Projects\memory-pr`, use `&` to run each quoted
+executable path. You can skip activation and leave your execution policy unchanged.
+
+```powershell
+python -m venv .venv
+$scripts = Join-Path $PWD '.venv\Scripts'
+& "$scripts\python.exe" -m pip install -e '.[dev]'
+& "$scripts\mempr.exe" check --base HEAD --head HEAD --summary
+$LASTEXITCODE
+& "$scripts\python.exe" -m pytest -q tests/test_summary.py
+$LASTEXITCODE
+```
+
+Comparing `HEAD` with itself should print `"blocked": false` with all counts zero.
+Read `$LASTEXITCODE` before running the next program. For `mempr check`, `0` means
+passed, `1` means blocked and `2` means the check could not run. The second
+`$LASTEXITCODE` belongs to pytest and should also be `0`.
+
+These steps were tested on Windows 11 with Windows PowerShell 5.1.
 
 ## Find the code
 

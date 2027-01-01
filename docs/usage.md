@@ -106,6 +106,11 @@ No Docker. No API key. Python 3.10+ and git 2.38+. Use Node.js 22+ for the JavaS
 The playground itself is [`quickstart.sh`](../quickstart.sh): Python's standard-library
 HTTP server, nothing to install.
 
+On Windows, [run a first review in PowerShell](../CONTRIBUTING.md#windows-powershell)
+without Bash. The `./quickstart.sh` and `./test.sh` scripts below use a POSIX shell
+and `python3`. `./test.sh` expects `.venv/bin/activate`, and the full Python suite
+calls `bash` in `tests/test_action.py`. Use a POSIX environment such as WSL for those steps.
+
 ```bash
 git clone https://github.com/himanshu748/memory-pr && cd memory-pr
 ./quickstart.sh                       # playground in the browser
