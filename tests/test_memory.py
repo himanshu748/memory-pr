@@ -39,6 +39,53 @@ def test_recall_of_unknown_entity_is_empty_and_writes_nothing(repo, capsys):
     assert repo.git("status", "--porcelain") == before
 
 
+@pytest.mark.parametrize(
+    "command",
+    [
+        ["recall", "payments-api"],
+        ["recall", "payments-api", "--json"],
+        ["search", "postgres"],
+        ["search", "postgres", "--json"],
+        ["query", "MATCH (f:Fact) RETURN f.name"],
+    ],
+    ids=["recall", "recall-json", "search", "search-json", "query"],
+)
+@pytest.mark.parametrize("use_file", [False, True], ids=["missing", "regular-file"])
+def test_cli_read_requires_a_vault_directory(tmp_path, capsys, command, use_file):
+    args = ["--repo", str(tmp_path)]
+    vault = tmp_path / "memory"
+    if use_file:
+        vault = tmp_path / "my notes"
+        vault.write_text("unchanged")
+        args.extend(["--vault", vault.name])
+
+    assert main([*args, *command]) == 2
+    out, err = capsys.readouterr()
+    assert out == ""
+    assert f"mempr {command[0]}: no memory folder at {vault}" in err
+    assert "--repo" in err and "--vault" in err and "Traceback" not in err
+    assert not (tmp_path / "memory").exists()
+    if use_file:
+        assert vault.read_text() == "unchanged"
+
+
+def test_short_search_still_gives_query_guidance_without_a_vault(tmp_path, capsys):
+    assert main(["--repo", str(tmp_path), "search", " p ", "--json"]) == 0
+    out, err = capsys.readouterr()
+    assert err == ""
+    assert "at least" in json.loads(out)["note"]
+
+
+def test_cli_read_does_not_misdiagnose_an_unrelated_missing_file(tmp_path, monkeypatch):
+    def missing_note(vault, entity):
+        return (vault / "missing.md").read_text()
+
+    (tmp_path / "memory").mkdir()
+    monkeypatch.setattr(memory, "recall", missing_note)
+    with pytest.raises(FileNotFoundError, match="missing.md"):
+        main(["--repo", str(tmp_path), "recall", "payments-api"])
+
+
 def test_recall_preserves_exact_url_of_current_source(repo):
     url = "https://example.com/Releases/v2?asset=README.md#Python"
     repo.add(
